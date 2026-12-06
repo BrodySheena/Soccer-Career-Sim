@@ -456,6 +456,43 @@ function renderAcademyPick(p) {
   p.querySelectorAll('.offer').forEach(b => b.onclick = () => joinAcademy(+b.dataset.i));
 }
 
+// ---------- formations ----------
+const FORMATIONS = {
+  '4-3-3':   [['GK'], ['LB', 'CB', 'CB', 'RB'], ['CM', 'CM', 'CM'], ['LW', 'ST', 'RW']],
+  '4-2-3-1': [['GK'], ['LB', 'CB', 'CB', 'RB'], ['CDM', 'CDM'], ['LM', 'CAM', 'RM'], ['ST']],
+  '4-4-2':   [['GK'], ['LB', 'CB', 'CB', 'RB'], ['LM', 'CM', 'CM', 'RM'], ['ST', 'ST']],
+  '3-5-2':   [['GK'], ['CB', 'CB', 'CB'], ['LM', 'CM', 'CDM', 'CM', 'RM'], ['CF', 'ST']],
+  '5-3-2':   [['GK'], ['LB', 'CB', 'CB', 'CB', 'RB'], ['CM', 'CDM', 'CM'], ['CF', 'ST']],
+  '4-1-4-1': [['GK'], ['LB', 'CB', 'CB', 'RB'], ['CDM'], ['LW', 'CM', 'CM', 'RW'], ['ST']],
+};
+const FORM_NAMES = Object.keys(FORMATIONS);
+const hashOf = s => [...s].reduce((h, ch) => (h * 33 + ch.charCodeAt(0)) % 9973, 7);
+
+// The club's usual shape; if you're starting, pick one that has a slot for your position
+function formationFor(club, includePos) {
+  const base = FORM_NAMES[hashOf(club.name) % FORM_NAMES.length];
+  if (!includePos || FORMATIONS[base].flat().includes(includePos)) return base;
+  const fit = FORM_NAMES.filter(f => FORMATIONS[f].flat().includes(includePos));
+  return fit.length ? fit[hashOf(club.name) % fit.length] : base;
+}
+
+// Pick the starting XI: best available player for each slot, with you in your own slot
+function buildXI(formation, youStart) {
+  const rows = FORMATIONS[formation];
+  const avail = (P.squadList || []).slice().sort((a, b) => b.ovr - a.ovr);
+  const taken = new Set();
+  let mePlaced = !youStart;
+  return rows.map(row => row.map(slot => {
+    if (!mePlaced && slot === P.pos) { mePlaced = true; return { name: P.name, pos: P.pos, ovr: P.ovr, you: true, slot }; }
+    let p = avail.find(x => !taken.has(x.name) && x.pos === slot);
+    if (!p) p = avail.find(x => !taken.has(x.name) && POS[x.pos].cs === POS[slot].cs);
+    if (!p) p = avail.find(x => !taken.has(x.name));
+    if (!p) return { name: '—', pos: slot, ovr: 0, slot };
+    taken.add(p.name);
+    return { ...p, slot, outOfPos: p.pos !== slot };
+  }));
+}
+
 // ---------- match-by-match seasons ----------
 const SEASON_LENGTH = { youth: 25, senior: 38 };
 let viewSeason = null; // which past season's table is shown
@@ -553,64 +590,122 @@ function playOne() {
 
   if (mine) {
     const home = mine.h === me, gf = home ? mine.gh : mine.ga, ga = home ? mine.ga : mine.gh;
+    const opp = home ? mine.a : mine.h;
     const share = mins / 90;
     const lvl = S.youth ? clamp((P.ovr - 38) / 28, .2, 1.6) : clamp((P.ovr - 48) / 36, .15, 1.5);
     const events = [];
     const minute = () => ri(status === 'sub' ? 90 - mins + 1 : 1, status === 'start' ? mins : 90);
-    let g = 0, as = 0, shots = 0, yel = 0, red = 0;
 
-    const opp = home ? mine.a : mine.h;
-    // your side's goals: who scored, and were you involved?
+    // ---- line up the XI first, so goals and cards can be pinned to real players ----
+    const formation = formationFor(P.club, status === 'start' ? P.pos : null);
+    const xi = buildXI(formation, status === 'start');
+    const flat = xi.flat();
+    flat.forEach(pl => { pl.g = 0; pl.as = 0; pl.yel = 0; pl.red = 0; pl.off = null; pl.goalMins = []; pl.assistMins = []; });
+    const mePl = flat.find(pl => pl.you) || null;
+    const outfield = flat.filter(pl => pl.pos !== 'GK' && !pl.you);
+    const cap = [...flat].filter(pl => pl.pos !== 'GK').sort((x, y) => y.ovr - x.ovr)[0];
+    if (cap) cap.captain = true;
+    if (mePl && mins < 90) mePl.off = mins;
+    shuffle(outfield).slice(0, ri(2, 3)).forEach(pl => { pl.off = ri(58, 86); });
+
+    const onAt = (pl, m) => pl.you
+      ? (status === 'start' ? m <= mins : m >= 90 - mins)
+      : (pl.off == null || m <= pl.off);
+    const weighted = (m, key) => {
+      const live = flat.filter(pl => !pl.you && onAt(pl, m));
+      const w = live.map(pl => POS[pl.pos][key] * (1 + (pl.ovr - 60) / 40) + .01);
+      let r = Math.random() * w.reduce((x, y) => x + y, 0);
+      for (let i = 0; i < live.length; i++) { r -= w[i]; if (r <= 0) return live[i]; }
+      return live[0] || flat[0];
+    };
+
+    // ---- your side's goals: scorer, assister, and whether that was you ----
     for (let i = 0; i < gf; i++) {
       const m = ri(1, 90);
-      const onPitch = status === 'start' ? m <= mins : m >= 90 - mins;
+      const youOn = mins > 0 && onAt({ you: true }, m);
       const x = Math.random();
-      if (onPitch && x < clamp(pos.g * lvl * .78, 0, .62)) {
-        g++;
-        events.push([m, `⚽ <b>You</b> score${Math.random() < .55 ? ` — assist ${pickScorer(false)}` : ''}`, 'me']);
-      } else if (onPitch && x < clamp((pos.g + pos.a) * lvl * .8, 0, .85)) {
-        as++;
-        events.push([m, `⚽ ${pickScorer(true)} scores — <b>your</b> assist`, 'me']);
+      let scorer, assist = null;
+      if (youOn && mePl && x < clamp(POS[P.pos].g * lvl * .78, 0, .62)) {
+        scorer = mePl;
+        if (Math.random() < .6) assist = weighted(m, 'a');
+      } else if (youOn && mePl && x < clamp((POS[P.pos].g + POS[P.pos].a) * lvl * .8, 0, .85)) {
+        scorer = weighted(m, 'g');
+        assist = mePl;
       } else {
-        events.push([m, `⚽ ${pickScorer(true)} scores for ${me}`, 'us']);
+        scorer = weighted(m, 'g');
+        if (Math.random() < .6) { const t = weighted(m, 'a'); if (t !== scorer) assist = t; }
       }
+      scorer.g++; scorer.goalMins.push(m);
+      if (assist) { assist.as++; assist.assistMins.push(m); }
+      const nm = pl => pl.you ? '<b>You</b>' : esc(pl.name);
+      events.push({ m, kind: 'goal', side: 'us', me: scorer.you || (assist && assist.you),
+        text: `⚽ ${nm(scorer)} score${scorer.you ? '' : 's'}${assist ? ` — assist ${nm(assist)}` : ''}` });
     }
-    for (let i = 0; i < ga; i++) events.push([ri(1, 90), `⚽ Goal for ${opp}`, 'them']);
+    for (let i = 0; i < ga; i++) events.push({ m: ri(1, 90), kind: 'goal', side: 'them', text: `⚽ Goal for ${opp}` });
+
+    let g = mePl ? mePl.g : 0, as = mePl ? mePl.as : 0, shots = 0, yel = 0, red = 0;
+    const played = mins > 0;
 
     if (played) {
-      shots = g + poisson(clamp(pos.g * 5.5 * lvl * share, 0, 5));
-      if (Math.random() < (pos.cs || P.pos === 'CDM' ? .16 : .09) * share * 1.6) { yel = 1; events.push([minute(), '🟨 <b>You</b> are booked', 'me']); }
-      if (Math.random() < .0022 * share * 2) { red = 1; S.suspended = ri(1, 3); events.push([minute(), `🟥 <b>You</b> are sent off — ${S.suspended} match ban`, 'me']); }
-      const cs = !!pos.cs && ga === 0 && mins >= 60;
-      let rating = 6.55 + clamp((P.ovr - S.teamStr) / 18, -1, 1.2)
-        + g * (1.05 - pos.g * .5) + as * .55 + (cs ? .45 : 0)
+      shots = g + poisson(clamp(POS[P.pos].g * 5.5 * lvl * share, 0, 5));
+      if (Math.random() < (POS[P.pos].cs || P.pos === 'CDM' ? .16 : .09) * share * 1.6) {
+        yel = 1; if (mePl) { mePl.yel = 1; mePl.yelAt = minute(); }
+        events.push({ m: mePl ? mePl.yelAt : minute(), kind: 'card', side: 'us', text: '🟨 <b>You</b> are booked', me: true });
+      }
+      if (Math.random() < .0022 * share * 2) {
+        red = 1; S.suspended = ri(1, 3);
+        if (mePl) { mePl.red = 1; mePl.redAt = minute(); }
+        events.push({ m: mePl ? mePl.redAt : minute(), kind: 'card', side: 'us', text: `🟥 <b>You</b> are sent off — ${S.suspended} match ban`, me: true });
+      }
+    }
+    // a couple of bookings elsewhere on the pitch
+    shuffle(outfield).slice(0, ri(0, 2)).forEach(pl => { pl.yel = 1; pl.yelAt = ri(10, 88); });
+
+    const cs = !!POS[P.pos].cs && ga === 0 && mins >= 60;
+    let rating = null, motm = false;
+    if (played) {
+      rating = 6.55 + clamp((P.ovr - S.teamStr) / 18, -1, 1.2)
+        + g * (1.05 - POS[P.pos].g * .5) + as * .55 + (cs ? .45 : 0)
         + (gf > ga ? .25 : gf < ga ? -.3 : 0) - yel * .2 - red * 1.4
-        + (pos.cs ? -Math.max(0, ga - 1) * .22 : 0) + rnd(-.45, .45);
+        + (POS[P.pos].cs ? -Math.max(0, ga - 1) * .22 : 0) + rnd(-.45, .45);
       if (mins < 25) rating = 6.5 + (rating - 6.5) * .5;
       rating = +clamp(rating, 4.2, 10).toFixed(1);
-      const motm = rating >= 8.0 && mins >= 60 && gf >= ga;
+      motm = rating >= 8.0 && mins >= 60 && gf >= ga;
       S.apps++; S.mins += mins; S.goals += g; S.assists += as; S.shots += shots;
       S.yel += yel; S.red += red; if (cs) S.cs++; if (status === 'start') S.starts++;
       if (motm) S.motm++;
       S.ratings.push(rating);
       if (Math.random() < .006 * (1 + share)) { S.injured = ri(2, 9); S.injuries++; }
-      const tot = P.totals;
-      const notes = [];
-      if (g >= 3) notes.push(`🎩 A hat-trick! The ${me} fans are chanting your name.`);
-      else if (g === 2) notes.push('⚡ Two goals — your best display in a while.');
-      if (motm) notes.push('🏅 You were named man of the match.');
-      if (red) notes.push('😤 An early bath leaves your manager fuming.');
-      else if (rating >= 8 && !motm) notes.push('👏 A standout performance.');
-      else if (rating < 5.5 && mins >= 60) notes.push('😬 A rough afternoon — the manager was not impressed.');
-      const careerGoals = tot.goals + S.goals + g, careerApps = tot.apps + S.apps + 1;
-      [10, 25, 50, 100, 150, 200].forEach(n => { if (careerGoals === n) notes.push(`🎯 Career goal number ${n}.`); });
-      [50, 100, 200, 300, 400].forEach(n => { if (careerApps === n) notes.push(`📅 Career appearance number ${n}.`); });
-      S.last = { opp, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating, md: S.round + 1, notes,
-        events: events.sort((x, y) => x[0] - y[0]), ...matchStats(strOf[me], strOf[opp], gf, ga) };
-    } else {
-      S.last = { opp, home, gf, ga, status, mins: 0, md: S.round + 1,
-        events: events.sort((x, y) => x[0] - y[0]), ...matchStats(strOf[me], strOf[opp], gf, ga) };
     }
+
+    // ---- ratings for everyone, with the event bumps kept separate so they can tick up live ----
+    flat.forEach(pl => {
+      const bump = pl.g * 1.0 + pl.as * .65 - pl.yel * .25 - pl.red * 1.3;
+      const base = pl.you && rating != null
+        ? rating - bump
+        : clamp(6.5 + (pl.ovr - S.teamStr) / 20 + (gf > ga ? .3 : gf < ga ? -.3 : 0)
+            + (pl.pos === 'GK' || POS[pl.pos].cs ? (ga === 0 ? .35 : -Math.max(0, ga - 1) * .2) : 0) + rnd(-.55, .7), 4.5, 9.4);
+      pl.base = +base.toFixed(2);
+      pl.rating = +clamp(base + bump, 4.2, 10).toFixed(1);
+      pl.played = pl.you ? played : true;
+    });
+    const best = flat.filter(pl => pl.played).sort((x, y) => y.rating - x.rating)[0];
+    if (best) best.motm = true;
+
+    const tot = P.totals;
+    const notes = [];
+    if (g >= 3) notes.push(`🎩 A hat-trick! The ${me} fans are chanting your name.`);
+    else if (g === 2) notes.push('⚡ Two goals — your best display in a while.');
+    if (motm) notes.push('🏅 You were named man of the match.');
+    if (red) notes.push('😤 An early bath leaves your manager fuming.');
+    else if (rating >= 8 && !motm) notes.push('👏 A standout performance.');
+    else if (rating != null && rating < 5.5 && mins >= 60) notes.push('😬 A rough afternoon — the manager was not impressed.');
+    const careerGoals = tot.goals + S.goals, careerApps = tot.apps + S.apps;
+    [10, 25, 50, 100, 150, 200].forEach(n => { if (careerGoals === n) notes.push(`🎯 Career goal number ${n}.`); });
+    [50, 100, 200, 300, 400].forEach(n => { if (careerApps === n) notes.push(`📅 Career appearance number ${n}.`); });
+
+    S.last = { opp, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating, md: S.round + 1, notes, formation, xi,
+      events: events.sort((x, y) => x.m - y.m), ...matchStats(strOf[me], strOf[opp], gf, ga) };
     S.form.push(gf > ga ? 'W' : gf < ga ? 'L' : 'D');
     if (S.form.length > 6) S.form.shift();
   }
@@ -629,10 +724,35 @@ function matchStats(mine, theirs, gf, ga) {
   };
 }
 
-function playMatch() { playOne(); if (P.cur.round >= P.cur.rounds.length) finishSeason(); else render(); }
-function simRest() { while (P.cur.round < P.cur.rounds.length) playOne(); finishSeason(); }
+const SPEEDS = { 1: 90, 2: 45, 4: 20, 0: 0 };
+let playTimer = null;
+
+function stopClock() { if (playTimer) { clearInterval(playTimer); playTimer = null; } if (P.cur) P.cur.live = null; }
+
+function playMatch() {
+  stopClock();
+  playOne();
+  const S = P.cur;
+  const ms = SPEEDS[P.speed == null ? 2 : P.speed];
+  if (!ms || !S.last) return afterMatch();
+  S.live = { min: 0 };
+  render();
+  playTimer = setInterval(() => {
+    if (!P.cur || !P.cur.live) return stopClock();
+    S.live.min += 1;
+    if (S.live.min > 92) { stopClock(); afterMatch(); } else renderPanel();
+  }, ms);
+}
+
+function afterMatch() {
+  if (P.cur.round >= P.cur.rounds.length) finishSeason(); else render();
+}
+
+function setSpeed(v) { P.speed = v; renderPanel(); }
+function simRest() { stopClock(); while (P.cur.round < P.cur.rounds.length) playOne(); finishSeason(); }
 // Play up to the halfway point of the season and stop there
 function simHalf() {
+  stopClock();
   const half = Math.floor(P.cur.rounds.length / 2);
   while (P.cur.round < half) playOne();
   render();
@@ -651,6 +771,61 @@ function finishSeason() {
   if (S.youth) finishAcademy(stats); else finishSenior(stats);
 }
 
+const ratingClass = (r, motm) => motm ? 'motm' : r >= 7 ? 'hi' : r >= 6 ? 'mid' : 'lo';
+
+// Live rating: form builds through the match, goals and cards land when they happen
+function liveRating(pl, min) {
+  if (!pl.played) return null;
+  const t = clamp(min / 90, 0, 1);
+  let r = 6.5 + ((pl.base == null ? pl.rating : pl.base) - 6.5) * t;
+  r += (pl.goalMins || []).filter(m => m <= min).length * 1.0;
+  r += (pl.assistMins || []).filter(m => m <= min).length * .65;
+  if (pl.yel && min >= (pl.yelAt || 0)) r -= .25;
+  if (pl.red && min >= (pl.redAt || 0)) r -= 1.3;
+  return +clamp(r, 4.2, 10).toFixed(1);
+}
+
+function pitchHTML(L, min) {
+  if (!L || !L.xi) return '';
+  const full = min == null || min >= 90;
+  const at = full ? 90 : min;
+  const flat = L.xi.flat();
+  const liveBest = flat.filter(pl => pl.played).map(pl => ({ pl, r: liveRating(pl, at) }))
+    .sort((x, y) => y.r - x.r)[0];
+  const rows = L.xi.slice().reverse(); // forwards at the top, keeper at the bottom
+  return `<div class="pitch">
+    <div class="pitch-tag">${L.formation}</div>
+    ${rows.map(row => `<div class="pl-row">${row.map(pl => {
+      const r = liveRating(pl, at);
+      const isMotm = liveBest && liveBest.pl === pl && r >= 7;
+      const g = (pl.goalMins || []).filter(m => m <= at).length, as = (pl.assistMins || []).filter(m => m <= at).length;
+      const off = pl.off != null && (full || min >= pl.off);
+      const yel = pl.yel && (full || min >= (pl.yelAt || 0));
+      const red = pl.red && (full || min >= (pl.redAt || 0));
+      return `<div class="pl ${pl.you ? 'you' : ''}">
+        ${off ? `<div class="sub-off">${pl.off}'</div>` : '<div class="sub-off empty"></div>'}
+        <div class="shirt">${pl.slot}${pl.captain ? '<u>C</u>' : ''}
+          ${r != null ? `<i class="${ratingClass(r, isMotm)}">${r.toFixed(1)}</i>` : ''}
+          ${g || as || yel || red ? `<em>${'⚽'.repeat(Math.min(g, 3))}${as ? '👟' : ''}${red ? '🟥' : yel ? '🟨' : ''}</em>` : ''}
+        </div>
+        <div class="pl-name">${esc((pl.name || '').split(' ').slice(-1)[0])}${pl.you ? ' ●' : ''}</div>
+      </div>`;
+    }).join('')}</div>`).join('')}
+  </div>`;
+}
+
+// Team stats, scaled to how far the match has run
+function liveStats(L, min) {
+  const t = clamp(min / 90, 0, 1);
+  const sh = L.shots.map(v => Math.round(v * t)), sot = L.sot.map(v => Math.round(v * t));
+  const poss = Math.round(50 + (L.poss - 50) * Math.min(1, t * 2.2));
+  return `<div class="mstats">
+    <div><b>${L.home ? poss : 100 - poss}%</b><span>Possession</span><b>${L.home ? 100 - poss : poss}%</b></div>
+    <div><b>${L.home ? sh[0] : sh[1]}</b><span>Shots</span><b>${L.home ? sh[1] : sh[0]}</b></div>
+    <div><b>${L.home ? sot[0] : sot[1]}</b><span>On target</span><b>${L.home ? sot[1] : sot[0]}</b></div>
+  </div>`;
+}
+
 function renderMatchday(p) {
   const S = P.cur, pos = POS[P.pos], L = S.last, total = S.rounds.length;
   const name = P.club.name + (S.youth ? ' Academy' : '');
@@ -658,6 +833,29 @@ function renderMatchday(p) {
   const odds = selectionOdds(S.gap, S.youth);
   const tbl = sortTable(S.table);
   const posOf = n => tbl.findIndex(r => r.name === n) + 1;
+  const spd = P.speed == null ? 2 : P.speed;
+  const speedBar = `<div class="speeds">${[[1, '1×'], [2, '2×'], [4, '4×'], [0, 'Instant']]
+    .map(([v, t]) => `<button class="sp ${spd === v ? 'on' : ''}" data-sp="${v}">${t}</button>`).join('')}</div>`;
+
+  // ---- live match in progress ----
+  if (S.live && L) {
+    const shown = L.events.filter(e => e.m <= S.live.min);
+    const us = shown.filter(e => e.kind === 'goal' && e.side === 'us').length;
+    const them = shown.filter(e => e.kind === 'goal' && e.side === 'them').length;
+    const clock = Math.min(S.live.min, 90);
+    return void (p.innerHTML = `<h3>${seasonLabel(P.year)} · ${name} <span class="muted">(${S.role})</span></h3>
+      <div class="live">
+        <div class="clock">${clock}'${clock >= 90 ? ' FT' : ''}</div>
+        <div class="live-score">${L.home ? `${name} <b>${us}–${them}</b> ${L.opp}` : `${L.opp} <b>${them}–${us}</b> ${name}`}</div>
+        <div class="muted">${L.status === 'start' ? `You started · on for ${Math.min(clock, L.mins)}'` : L.status === 'sub' ? (clock >= 90 - L.mins ? `You came on (${Math.max(0, clock - (90 - L.mins))}' played)` : 'You are on the bench') : L.status === 'injured' ? '🤕 Out injured' : L.status === 'suspended' ? '🚫 Suspended' : 'Unused substitute'}</div>
+      </div>
+      ${liveStats(L, clock)}
+      ${shown.length ? `<ul class="timeline">${shown.map(e => `<li class="tl-${e.me ? 'me' : e.side}"><span>${e.m}'</span>${e.text}</li>`).join('')}</ul>` : '<p class="muted">No goals yet…</p>'}
+      ${pitchHTML(L, clock)}
+      <div class="match-speed"><span class="muted">Match speed</span>${speedBar}</div>`) || wireSpeeds(p);
+  }
+
+  // ---- between matches ----
   const nextFx = S.round < total && S.rounds[S.round].find(([h, a]) => h === P.club.name || a === P.club.name);
   const myPos = posOf(P.club.name), myRow = tbl.find(r => r.name === P.club.name);
   const leader = tbl[0], gapTop = leader.pts - myRow.pts, down = tbl[tbl.length - 3];
@@ -668,6 +866,7 @@ function renderMatchday(p) {
   const nextLine = nextFx
     ? `<p class="next-fx">Up next · Matchday ${S.round + 1} · ${nextFx[0] === P.club.name ? 'vs' : 'away at'} <b>${nextFx[0] === P.club.name ? nextFx[1] : nextFx[0]}</b> <span class="muted">(${ord(posOf(nextFx[0] === P.club.name ? nextFx[1] : nextFx[0]))} in the table)</span></p>`
     : '';
+
   let match = `<p class="muted">Kick-off is here. You're rated ${P.ovr} against a squad rated ${Math.round(S.teamStr)} — the manager sees you as a ${S.role.toLowerCase()}.</p>`;
   if (L) {
     const res = L.gf > L.ga ? 'W' : L.gf < L.ga ? 'L' : 'D';
@@ -683,9 +882,11 @@ function renderMatchday(p) {
         <div><b>${L.home ? L.shots[0] : L.shots[1]}</b><span>Shots</span><b>${L.home ? L.shots[1] : L.shots[0]}</b></div>
         <div><b>${L.home ? L.sot[0] : L.sot[1]}</b><span>On target</span><b>${L.home ? L.sot[1] : L.sot[0]}</b></div>
       </div>
-      ${L.events.length ? `<ul class="timeline">${L.events.map(([m, t, who]) => `<li class="tl-${who || 'us'}"><span>${m}'</span>${t}</li>`).join('')}</ul>` : ''}
-      ${(L.notes || []).length ? `<ul class="events">${L.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}`;
+      ${L.events.length ? `<ul class="timeline">${L.events.map(e => `<li class="tl-${e.me ? 'me' : e.side}"><span>${e.m}'</span>${e.text}</li>`).join('')}</ul>` : ''}
+      ${(L.notes || []).length ? `<ul class="events">${L.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
+      ${pitchHTML(L, null)}`;
   }
+
   p.innerHTML = `<h3>${seasonLabel(P.year)} · ${name} <span class="muted">(${S.role})</span></h3>
     <p class="muted">Matchday ${S.round} of ${total}${S.injured ? ` · 🤕 injured for ${S.injured} more` : ''}${S.suspended ? ` · 🚫 banned for ${S.suspended} more` : ''}
       · starts ${Math.round(odds.start * 100)}% of the time${S.form.length ? ` · form ${S.form.join('')}` : ''}</p>
@@ -701,6 +902,7 @@ function renderMatchday(p) {
     </div>
     ${race}
     ${nextLine}
+    <div class="match-speed"><span class="muted">Match speed</span>${speedBar}</div>
     <div class="actions"><button id="nextBtn" class="primary">Play next match</button>
       ${S.round < Math.floor(total / 2) ? '<button id="halfBtn" class="ghost">Sim to mid-season</button>' : ''}
       <button id="restBtn" class="ghost">Sim to end of season</button>
@@ -709,6 +911,11 @@ function renderMatchday(p) {
   const hb = $('#halfBtn'); if (hb) hb.onclick = simHalf;
   $('#restBtn').onclick = simRest;
   $('#clubBtn').onclick = openClub;
+  wireSpeeds(p);
+}
+
+function wireSpeeds(p) {
+  p.querySelectorAll('.sp').forEach(b => b.onclick = () => setSpeed(+b.dataset.sp));
 }
 
 function renderTable() {

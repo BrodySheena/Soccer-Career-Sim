@@ -40,7 +40,8 @@ button{font:inherit;cursor:pointer}
 .big{font-size:1.1rem;padding:14px}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--muted);padding:12px 18px;border-radius:10px}
 .grid{display:grid;grid-template-columns:280px 1fr 380px;gap:18px;align-items:start}
-@media(max-width:1150px){.grid{grid-template-columns:280px 1fr}.table-card{grid-column:1/-1}}
+@media(max-width:1150px){.grid{grid-template-columns:280px 1fr}.table-card{grid-column:1/-1}
+.table-card{align-self:start}}
 @media(max-width:800px){.grid{grid-template-columns:1fr}}
 .player-card{text-align:center;background:linear-gradient(160deg,#1c2b4d,#121b2e 60%)}
 .ovr{font-size:4rem;font-weight:800;color:var(--gold);line-height:1}
@@ -65,7 +66,7 @@ dt{color:var(--muted)}dd{font-weight:600;text-align:right}
 .offer:hover{border-color:var(--gold)}
 .offer span{color:var(--muted);font-size:.82rem}
 .offer em{color:var(--gold);font-style:normal;font-size:.8rem;margin-top:4px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .trophies{display:flex;flex-wrap:wrap;gap:10px}
 .trophy{background:#2a2410;border:1px solid #5c4a12;color:var(--gold);padding:8px 12px;border-radius:10px;font-weight:600;font-size:.9rem}
 .trophy .count{color:#fff;margin-right:6px}
@@ -109,8 +110,8 @@ td.hon{white-space:normal;color:var(--gold);min-width:160px}
 .match .score{font-size:1.05rem}
 .res{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .res-W{background:#14532d;color:#86efac}.res-D{background:#3f3f46;color:#e4e4e7}.res-L{background:#5b1a1a;color:#fca5a5}
-.lt-wrap{max-height:620px;overflow-y:auto}
-.lt{font-size:.82rem}
+.lt-wrap{overflow-x:auto}
+.lt{font-size:.82rem;width:100%}
 .lt th,.lt td{padding:6px 6px}
 .lt tr.me td{background:#123222;color:#b6f3cd;font-weight:600}
 .small{font-size:.78rem;margin-top:8px}
@@ -140,3 +141,28 @@ td.hon{white-space:normal;color:var(--gold);min-width:160px}
 .req-msg{background:#0d1526;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:.9rem}
 button[disabled]{opacity:.45;cursor:not-allowed}
 .race{background:#0d1526;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:9px 12px;margin:12px 0 0;font-size:.92rem}
+.live{background:#0d1526;border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;text-align:center}
+.clock{font-size:1.5rem;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.live-score{font-size:1.15rem;margin:4px 0}
+.speeds{display:flex;flex-wrap:wrap;gap:6px}
+.sp{background:#121b2e;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:7px;font-size:.8rem;font-weight:600;line-height:1}
+.sp:hover{border-color:#2f3e63;color:var(--text)}
+.sp.on{border-color:var(--green);color:#b6f3cd;background:#123222}
+.match-speed{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:16px 0 0;padding:10px 12px;background:#0d1526;border:1px solid var(--line);border-radius:10px;font-size:.85rem}
+.match-speed>span{margin-right:auto}
+.pitch{position:relative;margin:14px 0 0;background:repeating-linear-gradient(#10301d,#10301d 26px,#0e2a19 26px,#0e2a19 52px);border:1px solid #1d4a2e;border-radius:12px;padding:18px 6px 14px;display:flex;flex-direction:column;gap:16px}
+.pitch-tag{position:absolute;top:8px;right:10px;font-size:.72rem;color:#9fd9b4;letter-spacing:1px;font-weight:700}
+.pl-row{display:flex;justify-content:space-evenly;align-items:flex-end}
+.pl{width:60px;text-align:center}
+.shirt{position:relative;width:34px;height:34px;margin:0 auto;border-radius:50%;background:#0b1220;border:2px solid #2f6b47;color:#dff5e7;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pl.you .shirt{background:var(--green);color:#04210f;border-color:#8ef0b4;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.shirt i{position:absolute;top:-8px;right:-12px;font-style:normal;font-size:.62rem;font-weight:800;border-radius:5px;padding:2px 4px;line-height:1;background:#1f2a44;color:#e8edf7}
+.shirt i.hi{background:#1b9e4b;color:#fff}
+.shirt i.mid{background:#e08a2e;color:#20150a}
+.shirt i.lo{background:#c0392b;color:#fff}
+.shirt i.motm{background:#2f6fe4;color:#fff}
+.shirt em{position:absolute;bottom:-9px;left:-10px;font-style:normal;font-size:.58rem;background:#0b1220;border:1px solid #2f6b47;border-radius:9px;padding:1px 4px;line-height:1.2;white-space:nowrap}
+.shirt u{position:absolute;top:-7px;left:-9px;text-decoration:none;font-size:.52rem;font-weight:800;background:#e8edf7;color:#0b1220;border-radius:50%;width:13px;height:13px;display:flex;align-items:center;justify-content:center}
+.sub-off{font-size:.6rem;color:#fca5a5;height:12px;line-height:12px}
+.sub-off.empty{visibility:hidden}
+.pl-name{margin-top:9px;font-size:.66rem;color:#cfe9d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
