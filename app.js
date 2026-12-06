@@ -232,19 +232,20 @@ function recalcOvr() {
 const attrCap = () => clamp(P.pot + 8, 60, 99);
 
 // Spend one point. Only two attributes can be trained in a single off-season.
-function spendXP(k) {
-  if (!P.xp || P.attrs[k] >= attrCap()) return;
-  P.xpOn = P.xpOn || [];
-  if (!P.xpOn.includes(k)) {
-    // two attributes per pre-season, unless both of those are already maxed out
-    const stuck = P.xpOn.every(a => P.attrs[a] >= attrCap());
-    if (P.xpOn.length >= 2 && !stuck) return;
-    if (stuck) P.xpOn = [];
-    P.xpOn.push(k);
-  }
-  P.attrs[k]++; P.xp--;
-  recalcOvr();
-  render();
+// Spend points however you like: any attribute, any amount, and you can take them back
+function spendXP(k, n = 1) {
+  P.xpSpent = P.xpSpent || {};
+  const cap = attrCap();
+  let moved = 0;
+  while (moved < n && P.xp > 0 && P.attrs[k] < cap) { P.attrs[k]++; P.xp--; moved++; }
+  if (moved) { P.xpSpent[k] = (P.xpSpent[k] || 0) + moved; recalcOvr(); render(); }
+}
+
+function refundXP(k, n = 1) {
+  P.xpSpent = P.xpSpent || {};
+  let moved = 0;
+  while (moved < n && (P.xpSpent[k] || 0) > 0) { P.attrs[k]--; P.xp++; P.xpSpent[k]--; moved++; }
+  if (moved) { recalcOvr(); render(); }
 }
 
 // Decline eats away at the attributes that matter least to your game first
@@ -287,6 +288,7 @@ function initSetup() {
     document.querySelectorAll('.pos-btn').forEach(x => x.classList.toggle('active', x === b));
   };
   $('#start').onclick = startCareer;
+  $('#name').oninput = e => { e.target.classList.remove('err'); const w = $('#nameWarn'); if (w) w.hidden = true; };
   $('#leaguesBtn').onclick = openLeagues;
   $('#leaguesClose').onclick = closeLeagues;
   $('#leaguesModal').onclick = e => { if (e.target.id === 'leaguesModal') closeLeagues(); };
@@ -395,8 +397,16 @@ function openLeagues() {
 function closeLeagues() { const m = $('#leaguesModal'); if (m) m.hidden = true; }
 
 function startCareer() {
+  const nameInput = $('#name'), typed = nameInput.value.trim();
+  if (!typed) {
+    nameInput.classList.add('err');
+    const warn = $('#nameWarn');
+    if (warn) warn.hidden = false;
+    nameInput.focus();
+    return;
+  }
   const params = new URLSearchParams({
-    name: $('#name').value.trim() || 'Unknown Prospect',
+    name: typed,
     nation: chosenNation.name,
     pos: chosenPos,
   });
@@ -439,7 +449,7 @@ function initCareer() {
     totals: { apps: 0, mins: 0, goals: 0, assists: 0, cs: 0, caps: 0, intlGoals: 0, motm: 0, yel: 0, red: 0, earned: 0 },
   };
   P.attrs = initAttrs(P.ovr, P.pos);
-  P.xp = 0; P.xpOn = [];
+  P.xp = 0; P.xpSpent = {};
   recalcOvr();
   P.peak = P.ovr;
   P.offers = genAcademyOffers();
@@ -524,11 +534,15 @@ function finishAcademy(stats) {
   let grow = ri(3, 7) + (avg >= 7.3 ? 1 : 0) + (mins >= 1200 ? 1 : mins < 400 ? -1 : 0);
   grow = Math.max(0, Math.min(grow, Math.max(0, P.pot - P.ovr)));
   const pts = grow * 2;
-  P.xp = (P.xp || 0) + pts; P.xpOn = [];
+  P.xp = (P.xp || 0) + pts; P.xpSpent = {};
   if (pts) ev.push(`🧠 Training earned you ${pts} attribute points.`);
 
+  const ty = P.totals;
+  ty.apps += apps; ty.mins += mins; ty.goals += goals; ty.assists += assists; ty.cs += cs;
+  ty.motm += stats.motm; ty.yel += stats.yel; ty.red += stats.red;
   recalcOvr();
-  P.seasons.push({ label: seasonLabel(P.year), age: P.age, club: c.name, youth: true, role: 'Academy', ovr: ovrBefore, change: P.ovr - ovrBefore, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps: 0, ig: 0, honours, events: ev, table: stats.table });
+  const prevOvr = P.seasons.length ? P.seasons[P.seasons.length - 1].ovr : P.ovr;
+  P.seasons.push({ valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, youth: true, role: 'Academy', ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps: 0, ig: 0, honours, events: ev, table: stats.table });
   P.age++; P.year++;
 
   // Promotion to the first team: possible at any age if you're good enough
@@ -615,7 +629,9 @@ function startSeason() {
   const teamStr = c.str - off;
   const gap = P.ovr - teamStr;
   squad();
+  const valueStart = isCollege(P.club) || P.stage === 'academy' ? 0 : value();
   P.cur = {
+    valueStart,
     youth, gap, teamStr, teams, role: roleFor(gap, youth),
     rounds: buildSchedule(teams.map(t => t.name), youth ? SEASON_LENGTH.youth : SEASON_LENGTH.senior),
     round: 0,
@@ -844,6 +860,7 @@ function stopClock() { if (playTimer) { clearInterval(playTimer); playTimer = nu
 function playMatch() {
   stopClock();
   playOne();
+  renderProfile();
   const S = P.cur;
   const ms = SPEEDS[P.speed == null ? 2 : P.speed];
   if (!ms || !S.last) return afterMatch();
@@ -852,7 +869,7 @@ function playMatch() {
   playTimer = setInterval(() => {
     if (!P.cur || !P.cur.live) return stopClock();
     S.live.min += 1;
-    if (S.live.min > 92) { stopClock(); afterMatch(); } else renderPanel();
+    if (S.live.min > 92) { stopClock(); afterMatch(); } else { renderPanel(); renderProfile(); }
   }, ms);
 }
 
@@ -878,7 +895,7 @@ function finishSeason() {
   const stats = {
     apps: S.apps, starts: S.starts, mins: S.mins, goals: S.goals, assists: S.assists, cs: S.cs,
     shots: S.shots, yel: S.yel, red: S.red, motm: S.motm, avg, rank, role: S.role,
-    injuries: S.injuries, table,
+    injuries: S.injuries, table, valueStart: S.valueStart,
   };
   if (S.youth) finishAcademy(stats); else finishSenior(stats);
 }
@@ -1127,7 +1144,7 @@ function finishSenior(stats) {
   if (grow > 0) {
     grow = Math.min(grow, Math.max(0, P.pot - P.ovr));
     const pts = grow * 2;
-    P.xp = (P.xp || 0) + pts; P.xpOn = [];
+    P.xp = (P.xp || 0) + pts; P.xpSpent = {};
     if (pts) ev.push(`🧠 A season's work earned you ${pts} attribute points.`);
   } else if (grow < 0) {
     declineAttrs(-grow * 2);
@@ -1135,7 +1152,8 @@ function finishSenior(stats) {
   }
 
   recalcOvr();
-  P.seasons.push({ label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: ovrBefore, change: P.ovr - ovrBefore, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
+  const prevOvr = P.seasons.length ? P.seasons[P.seasons.length - 1].ovr : P.ovr;
+  P.seasons.push({ valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
 
   if (isCollege(c)) {
     P.collegeYears = (P.collegeYears || 0) + 1;
@@ -1300,35 +1318,43 @@ function requestLoan() {
 
 // ---------- rendering ----------
 
-function render() {
+function renderProfile() {
+  const el = $('#playerCard'); if (!el) return;
+  if (!P.attrs) { P.attrs = initAttrs(P.ovr, P.pos); }
   const c = P.club, pos = POS[P.pos], t = P.totals;
+  const live = P.cur;
+  const sApps = live ? live.apps : 0, sGoals = live ? live.goals : 0, sAs = live ? live.assists : 0, sMins = live ? live.mins : 0;
   const chip = (k, v) => `<div class="pb-stat"><span>${k}</span><b>${v}</b></div>`;
-  $('#playerCard').innerHTML = `
+  const rec = suggestedAttrs(P.seasons[P.seasons.length - 1]);
+  const where = P.retired ? 'Retired' : !c ? 'Unsigned'
+    : `<span class="club-cell">${badge(c)}${c.name}${P.stage === 'academy' ? ' Academy' : isCollege(c) ? ` · college yr ${P.collegeYears + 1}/4` : ''}</span>`
+      + (P.stage === 'academy' || isCollege(c) ? '' : ` · ${c.league}`);
+  el.innerHTML = `
     <div class="pb-id">
       <div class="ovr">${P.ovr}</div>
-      <div>
+      <div class="pb-who">
         <h2>${esc(P.name)} <span class="pos-tag">${P.pos}</span></h2>
-        <div class="meta"><span class="flag">${P.nation.flag}</span>${P.nation.name} · Age ${P.age} ·
-          ${P.retired ? 'Retired' : !c ? 'Unsigned' : `<span class="club-cell">${badge(c)}${c.name}${P.stage === 'academy' ? ' Academy' : isCollege(c) ? ` (yr ${P.collegeYears + 1}/4)` : ''}</span>`}
-          ${P.retired || !c || P.stage === 'academy' ? '' : ` · ${isCollege(c) ? 'College' : c.league}`}</div>
+        <div class="meta"><span class="flag">${P.nation.flag}</span>${P.nation.name} · Age ${P.age} · ${where}</div>
       </div>
     </div>
-    <div class="pb-attrs">
-      ${ATTRS.map(([k, label]) => `<div class="at ${suggestedAttrs(P.seasons.at(-1)).includes(k) ? 'rec' : ''}"><span>${k.toUpperCase()}</span><b>${P.attrs ? P.attrs[k] : '—'}</b></div>`).join('')}
-    </div>
-    <div class="pb-stats">
-      ${chip('Value', P.retired ? '—' : isCollege(c) || P.stage === 'academy' ? 'Amateur' : money(value()))}
-      ${chip('Wage', P.retired ? '—' : wage() ? `${cash(wage())}/wk` : 'Unpaid')}
-      ${chip('Earned', cash(t.earned))}
-      ${chip('Apps', t.apps)}
-      ${chip('Mins', t.mins.toLocaleString())}
-      ${chip('Goals', t.goals)}
-      ${chip('Assists', t.assists)}
-      ${pos.cs ? chip('Clean sheets', t.cs) : ''}
-      ${chip('MOTM', t.motm)}
+    <div class="pb-attrs">${ATTRS.map(([k]) =>
+      `<div class="at ${rec.includes(k) ? 'rec' : ''}"><span>${k.toUpperCase()}</span><b>${P.attrs[k]}</b></div>`).join('')}</div>
+    <div class="pb-stats"><div class="pb-label">Career</div>
+      ${chip('Value', P.retired ? '—' : isCollege(c) || P.stage === 'academy' ? 'Amateur' : `€${Math.round(value() * 1e6).toLocaleString()}`)}
+      ${chip('Wage', P.retired ? '—' : wage() ? `€${wage().toLocaleString()}/wk` : 'Unpaid')}
+      ${chip('Earned', `€${Math.round(t.earned).toLocaleString()}`)}
+      ${chip('Apps', t.apps + sApps)}
+      ${chip('Minutes', (t.mins + sMins).toLocaleString())}
+      ${chip('Goals', t.goals + sGoals)}
+      ${chip('Assists', t.assists + sAs)}
+      ${pos.cs ? chip('Clean sheets', t.cs + (live ? live.cs : 0)) : ''}
+      ${chip('MOTM', t.motm + (live ? live.motm : 0))}
       ${chip('Caps', `${t.caps} (${t.intlGoals})`)}
     </div>`;
+}
 
+function render() {
+  renderProfile();
   renderPanel();
   renderTable();
   renderTrophies();
@@ -1361,18 +1387,26 @@ function renderPanel() {
       <p class="muted">You're a 17-year-old ${pos.label.toLowerCase()} from ${P.nation.name}, just signed to your first pro contract in the ${P.club.league}. Every season you'll play, develop, and decide where your career goes next.</p>`;
   }
 
-  if (P.xp > 0 && P.attrs) {
+  if ((P.xp > 0 || Object.values(P.xpSpent || {}).some(v => v)) && P.attrs) {
     const rec = suggestedAttrs(last);
-    const picked = P.xpOn || [];
-    html += `<div class="train"><h4>🧠 Training · ${P.xp} point${P.xp === 1 ? '' : 's'} to spend</h4>
-      <p class="muted">Put them into one or two attributes. ${rec.length ? `Last season points to <b>${rec.map(k => ATTRS.find(a => a[0] === k)[1]).join('</b> and <b>')}</b>.` : ''}</p>
+    const spent = P.xpSpent || {};
+    const used = Object.values(spent).reduce((x, y) => x + y, 0);
+    html += `<div class="train"><h4>🧠 Training · <b class="xp">${P.xp}</b> point${P.xp === 1 ? '' : 's'} left</h4>
+      <p class="muted">Spread them however you like — one attribute or all six.${rec.length ? ` Last season points to <b>${rec.map(k => ATTRS.find(a => a[0] === k)[1]).join('</b>, <b>')}</b>.` : ''}</p>
       <div class="train-grid">${ATTRS.map(([k, label]) => {
         const maxed = P.attrs[k] >= attrCap();
-        const locked = picked.length >= 2 && !picked.includes(k);
-        return `<button class="tr ${rec.includes(k) ? 'rec' : ''} ${picked.includes(k) ? 'on' : ''}" data-at="${k}" ${maxed || locked ? 'disabled' : ''}>
-          <span>${label}</span><b>${P.attrs[k]}</b><em>${maxed ? 'max' : locked ? '—' : '+1'}</em></button>`;
+        return `<div class="tr ${rec.includes(k) ? 'rec' : ''} ${spent[k] ? 'on' : ''}">
+          <div class="tr-top"><span>${label}</span><b>${P.attrs[k]}${spent[k] ? ` <u>+${spent[k]}</u>` : ''}</b></div>
+          <div class="tr-btns">
+            <button class="xb" data-at="${k}" data-n="-1" ${spent[k] ? '' : 'disabled'}>−</button>
+            <button class="xb" data-at="${k}" data-n="1" ${maxed || !P.xp ? 'disabled' : ''}>+1</button>
+            <button class="xb" data-at="${k}" data-n="5" ${maxed || !P.xp ? 'disabled' : ''}>+5</button>
+            <button class="xb" data-at="${k}" data-n="99" ${maxed || !P.xp ? 'disabled' : ''}>Max</button>
+          </div>
+          ${maxed ? '<small class="muted">At your ceiling</small>' : ''}
+        </div>`;
       }).join('')}</div>
-      ${picked.length ? `<p class="muted small">Training ${picked.map(k => ATTRS.find(a => a[0] === k)[1]).join(' and ')} this pre-season.</p>` : ''}
+      ${used ? `<div class="actions"><button id="resetXp" class="ghost">Undo all (${used})</button></div>` : ''}
     </div>`;
   }
 
@@ -1391,7 +1425,8 @@ function renderPanel() {
     if (P.offers.length) {
       const kind = P.offers.some(o => o.loan) ? 'Loan clubs interested in you:' : 'Offers on the table — sign for one, or stay where you are:';
       html += `<p class="muted">${P.mustMove ? '' : kind}</p><div class="offers">${P.offers.map((o, i) => `
-        <button class="offer" data-i="${i}"><strong class="club-cell">${badge(o.club)}${o.club.name}</strong><span>${o.club.league} · Team rating ${o.club.str}</span>
+        <button class="offer" data-i="${i}"><strong class="club-cell">${badge(o.club)}${o.club.name}</strong>
+        <span><span class="flag">${flagFor(LEAGUE_COUNTRY[o.club.league])}</span>${o.club.league} · Team rating ${o.club.str}</span>
         <span>${o.loan ? 'Season-long loan' : o.college ? 'Scholarship · amateur, no wage' : o.fee ? `Fee: ${money(o.fee)}` : 'Free transfer'}</span><em>${o.loan ? 'Join on loan →' : o.college ? 'Commit & play season →' : 'Sign & play season →'}</em></button>`).join('')}</div>`;
     } else if (last) {
       html += '<p class="muted">No transfer offers this summer.</p>';
@@ -1404,7 +1439,11 @@ function renderPanel() {
   p.innerHTML = html;
 
   const sim = $('#simBtn'); if (sim) { if (P.released || P.mustMove) sim.remove(); else sim.onclick = simSeason; }
-  p.querySelectorAll('.tr').forEach(b => b.onclick = () => spendXP(b.dataset.at));
+  p.querySelectorAll('.xb').forEach(b => b.onclick = () => {
+    const n = +b.dataset.n;
+    n < 0 ? refundXP(b.dataset.at, 1) : spendXP(b.dataset.at, n);
+  });
+  const rx = $('#resetXp'); if (rx) rx.onclick = () => { Object.keys(P.xpSpent || {}).forEach(k => refundXP(k, 99)); };
   const cb = $('#clubBtn'); if (cb) cb.onclick = openClub;
   const ret = $('#retireBtn'); if (ret) ret.onclick = retire;
   p.querySelectorAll('.offer').forEach(b => b.onclick = () => takeOffer(+b.dataset.i));
@@ -1417,21 +1456,55 @@ function renderTrophies() {
     : '<p class="muted">No trophies yet.</p>';
 }
 
+let openSeason = null;
+
 function renderHistory() {
-  const rows = P.seasons.map((s, i) => `<tr class="${s.table ? 'clickable' : ''}${i === viewSeason ? ' viewing' : ''}" data-s="${i}">
-    <td>${s.label}<small>${s.age}</small></td>
-    <td><span class="club-cell">${badge(clubByName(s.club))}<span class="h-club">${s.club}${s.youth ? ' U18' : ''}</span></span>
-      ${s.honours.length ? `<div class="h-hon">🏆 ${s.honours.join(', ')}</div>` : ''}</td>
-    <td>${s.apps}</td><td>${s.goals}</td><td>${s.assists}</td><td>${s.avg || '—'}</td></tr>`).join('');
-  $('#history').innerHTML = `<thead><tr><th>Season</th><th>Club</th><th>Apps</th><th>G</th><th>A</th><th>Avg</th></tr></thead>
-    <tbody>${rows || '<tr><td colspan="6" class="muted">No seasons played yet.</td></tr>'}</tbody>`;
-  $('#history').querySelectorAll('tr.clickable').forEach(tr => tr.onclick = () => {
-    viewSeason = +tr.dataset.s;
-    renderTable(); renderHistory();
+  const cs = POS[P.pos].cs;
+  const rowClass = r => r >= 7.1 ? 'hi' : r >= 6.5 ? 'mid' : 'lo';
+  const rows = P.seasons.map((s, i) => i).reverse().map(i => {
+    const s = P.seasons[i], open = openSeason === i;
+    const season = `${s.label.split('/')[0]}/${+s.label.split('/')[0] + 1}`;
+    return `<div class="sr ${open ? 'open' : ''}">
+      <button class="sr-main" data-s="${i}">
+        <span class="sr-badge">${badge(clubByName(s.club))}</span>
+        <span class="sr-club"><b>${s.club}${s.youth ? ' U18' : ''}</b><small>${season}${isColl(s) ? ' · college' : ''}</small></span>
+        <span class="sr-caret">${open ? '▴' : '▾'}</span>
+        <span class="sr-n">${s.apps}</span>
+        <span class="sr-n">${s.goals}</span>
+        <span class="sr-n">${s.assists}</span>
+        <span class="sr-rate ${rowClass(s.avg)}">${s.avg ? s.avg.toFixed(2) : '—'}</span>
+      </button>
+      ${open ? `<div class="sr-more">
+        <div class="sr-grid">
+          <div><span>Minutes</span><b>${(s.mins || 0).toLocaleString()}</b></div>
+          <div><span>Starts</span><b>${s.starts || 0}</b></div>
+          <div><span>MOTM</span><b>${s.motm || 0}</b></div>
+          ${cs ? `<div><span>Clean sheets</span><b>${s.cs || 0}</b></div>` : ''}
+          <div><span>Overall</span><b>${s.ovr}${s.change ? ` <u class="${s.change > 0 ? 'up' : 'down'}">${s.change > 0 ? '+' : ''}${s.change}</u>` : ''}</b></div>
+          <div><span>Age</span><b>${s.age}</b></div>
+          <div><span>Caps</span><b>${s.caps || 0}</b></div>
+          <div><span>Cards</span><b>${s.yel || 0}🟨 ${s.red || 0}🟥</b></div>
+          <div class="wide"><span>Value at kick-off</span><b>${s.valueStart ? `€${Math.round(s.valueStart * 1e6).toLocaleString()}` : 'Amateur season'}</b></div>
+        </div>
+        ${s.honours.length ? `<div class="sr-hon">🏆 ${s.honours.join(' · ')}</div>` : ''}
+        ${s.table ? `<button class="ghost sr-tbl" data-t="${i}">Show ${s.label} league table</button>` : ''}
+      </div>` : ''}
+    </div>`;
+  }).join('');
+  $('#history').innerHTML = `<div class="sr-head"><span>Senior &amp; youth career</span><i>Apps</i><i>⚽</i><i>👟</i><i>★</i></div>${rows || '<p class="muted">No seasons played yet.</p>'}`;
+  $('#history').querySelectorAll('.sr-main').forEach(b => b.onclick = () => {
+    openSeason = openSeason === +b.dataset.s ? null : +b.dataset.s;
+    renderHistory();
+  });
+  $('#history').querySelectorAll('.sr-tbl').forEach(b => b.onclick = () => {
+    viewSeason = +b.dataset.t;
+    renderTable();
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'table'));
     $('#tableCard').hidden = false; $('#historyPane').hidden = true; $('#trophyPane').hidden = true;
   });
 }
+
+const isColl = s => { const c = clubByName(s.club); return c && isCollege(c) && !s.youth; };
 
 function renderEnding() {
   const t = P.totals, bd = P.trophies["Ballon d'Or"] || 0;

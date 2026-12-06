@@ -14,7 +14,8 @@
 <main>
   <section id="setup" class="card setup">
     <h2>Create your player</h2>
-    <label>Name<input id="name" maxlength="30" placeholder="Your player's name"></label>
+    <label>Name<input id="name" maxlength="30" placeholder="Your player's name" required>
+      <small id="nameWarn" class="warn" hidden>Give your player a name to start.</small></label>
     <div class="field-label">Nationality<div class="dd" id="nationPicker"></div></div>
     <div class="field-label">Position</div>
     <div id="positions" class="pos-grid"></div>
