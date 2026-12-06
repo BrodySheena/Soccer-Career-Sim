@@ -25,6 +25,7 @@ input{background:#0d1526;border:1px solid var(--line);color:var(--text);padding:
 .dd-opts{max-height:220px;overflow-y:auto}
 .dd-empty{color:var(--muted);font-size:.88rem;padding:8px 10px}
 .dd-opt{display:flex;align-items:center;width:100%;background:none;border:none;color:var(--text);padding:9px 10px;border-radius:7px;font-size:.95rem;text-align:left}
+.dd-opt[hidden]{display:none}
 .dd-opt:hover{background:#17223b}
 .dd-opt.sel{background:#123222;color:#b6f3cd;font-weight:600}
 .dd-opts::-webkit-scrollbar{width:9px}
@@ -75,3 +76,24 @@ td.hon{white-space:normal;color:var(--gold);min-width:160px}
 .ending{text-align:center}
 .legacy{font-size:2rem;font-weight:800;color:var(--gold);margin:8px 0}
 .ending .tiles{max-width:700px;margin:16px auto}
+
+.page-exit{animation:pageOut .35s ease-in forwards}
+.page-enter{animation:pageIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageOut{to{opacity:0;transform:translateY(-24px) scale(.97);filter:blur(4px)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page-exit,.page-enter{animation-duration:.01s}}
+
+.modal{position:fixed;inset:0;background:rgba(3,7,15,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal[hidden]{display:none}
+.modal-box{width:100%;max-width:620px;max-height:85vh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem}
+.lg-region{margin-bottom:16px}
+.lg-region h3{color:var(--green);font-size:.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.lg{background:#0d1526;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.lg summary{cursor:pointer;padding:11px 14px;display:flex;justify-content:space-between;gap:10px;list-style:none}
+.lg summary::-webkit-details-marker{display:none}
+.lg summary span{color:var(--muted);font-size:.85rem}
+.lg ul{list-style:none;padding:0 14px 10px}
+.lg li{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:.9rem}
+.lg li b{color:var(--gold)}

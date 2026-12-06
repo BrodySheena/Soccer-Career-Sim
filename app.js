@@ -110,6 +110,10 @@ function initSetup() {
     document.querySelectorAll('.pos-btn').forEach(x => x.classList.toggle('active', x === b));
   };
   $('#start').onclick = startCareer;
+  $('#leaguesBtn').onclick = openLeagues;
+  $('#leaguesClose').onclick = closeLeagues;
+  $('#leaguesModal').onclick = e => { if (e.target.id === 'leaguesModal') closeLeagues(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLeagues(); });
   document.addEventListener('click', e => {
     if (!e.target.closest('#nationPicker')) closeNationList();
   });
@@ -170,21 +174,58 @@ function closeNationList() {
   $('#nationToggle').classList.remove('open');
 }
 
+const REGION_NAMES = { UEFA: 'Europe', CONMEBOL: 'South America', CONCACAF: 'North America', AFC: 'Asia' };
+const SECOND_TIER = { 'Championship': 'England', '2. Bundesliga': 'Germany' };
+
+function openLeagues() {
+  const groups = {};
+  Object.entries(LEAGUES).forEach(([name, L]) => {
+    const region = L.region || 'UEFA';
+    (groups[region] = groups[region] || []).push(name);
+  });
+  $('#leaguesList').innerHTML = Object.entries(groups).map(([region, names]) => `
+    <div class="lg-region"><h3>${REGION_NAMES[region]}</h3>
+      ${names.map(n => {
+        const clubs = CLUBS.filter(c => c.league === n).sort((a, b) => b.str - a.str);
+        const tier = SECOND_TIER[n] ? `2nd division · ${SECOND_TIER[n]}` : 'Top division';
+        return `<details class="lg"><summary><strong>${n}</strong><span>${tier} · ${clubs.length} clubs</span></summary>
+          <ul>${clubs.map(c => `<li>${c.name}<b>${c.str}</b></li>`).join('')}</ul></details>`;
+      }).join('')}
+    </div>`).join('');
+  $('#leaguesModal').hidden = false;
+}
+
+function closeLeagues() { const m = $('#leaguesModal'); if (m) m.hidden = true; }
+
 function startCareer() {
-  const name = $('#name').value.trim() || 'Unknown Prospect';
-  const nation = chosenNation;
+  const params = new URLSearchParams({
+    name: $('#name').value.trim() || 'Unknown Prospect',
+    nation: chosenNation.name,
+    pos: chosenPos,
+  });
+  $('#start').disabled = true;
+  const setup = $('#setup');
+  setup.classList.add('page-exit');
+  setup.addEventListener('animationend', () => { location.href = 'career.html?' + params; }, { once: true });
+}
+
+function initCareer() {
+  const q = new URLSearchParams(location.search);
+  const nation = NATIONS.find(n => n.name === q.get('nation'));
+  const pos = q.get('pos');
+  if (!nation || !POS[pos]) { location.replace('index.html'); return; }
   const pot = clamp(ri(70, 80) + (Math.random() < .5 ? ri(0, 16) : 0), 70, 96);
   P = {
-    name, nation, pos: chosenPos, age: 17, year: 2026,
+    name: (q.get('name') || '').trim().slice(0, 30) || 'Unknown Prospect',
+    nation, pos, age: 17, year: 2026,
     ovr: ri(56, 64), pot, peak: 0,
     club: pick(CLUBS.filter(c => c.str >= 64 && c.str <= 73)),
     seasons: [], trophies: {}, offers: [], note: null,
     totals: { apps: 0, goals: 0, assists: 0, cs: 0, caps: 0, intlGoals: 0 },
   };
   P.peak = P.ovr;
-  $('#setup').hidden = true;
-  $('#career').hidden = false;
   render();
+  $('#career').classList.add('page-enter');
 }
 
 // ---------- simulation ----------
@@ -426,8 +467,8 @@ function renderEnding() {
       <div class="tile"><b>${trophyCount}</b><span>Team trophies</span></div>
       <div class="tile"><b>${bd}</b><span>Ballon d'Ors</span></div>
     </div>
-    <button class="primary" onclick="location.reload()">Start a new career</button>`;
+    <button class="primary" onclick="location.href='index.html'">Start a new career</button>`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-initSetup();
+if ($('#setup')) initSetup(); else initCareer();
