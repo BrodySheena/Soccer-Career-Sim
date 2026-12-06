@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Mode — Soccer Career Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚽ Career Mode</h1>
+  <p>Simulate a footballer's whole career, from 17-year-old prospect to retirement.</p>
+</header>
+<main>
+  <section id="setup" class="card setup">
+    <h2>Create your player</h2>
+    <label>Name<input id="name" maxlength="30" placeholder="Your player's name"></label>
+    <div class="field-label">Nationality<div class="dd" id="nationPicker"></div></div>
+    <div class="field-label">Position</div>
+    <div id="positions" class="pos-grid"></div>
+    <button id="start" class="primary big">Start Career</button>
+  </section>
+
+  <section id="ending" class="card ending" hidden></section>
+
+  <section id="career" hidden>
+    <div class="grid">
+      <aside id="playerCard" class="card player-card"></aside>
+      <div id="seasonPanel" class="card"></div>
+    </div>
+    <div class="card"><h3>Trophy Cabinet</h3><div id="trophies" class="trophies"></div></div>
+    <div class="card"><h3>Career History</h3><div class="table-wrap"><table id="history"></table></div></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
