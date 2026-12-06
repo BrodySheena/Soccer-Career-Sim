@@ -210,24 +210,36 @@ function closeNationList() {
   $('#nationToggle').classList.remove('open');
 }
 
-const REGION_NAMES = { UEFA: 'Europe', CONMEBOL: 'South America', CONCACAF: 'North America', AFC: 'Asia' };
-const SECOND_TIER = { 'Championship': 'England', '2. Bundesliga': 'Germany' };
+const LEAGUE_COUNTRY = {
+  'Premier League': 'England', 'Championship': 'England', 'La Liga': 'Spain', 'Bundesliga': 'Germany', '2. Bundesliga': 'Germany',
+  'Serie A': 'Italy', 'Ligue 1': 'France', 'Primeira Liga': 'Portugal', 'Eredivisie': 'Netherlands', 'Scottish Premiership': 'Scotland',
+  'Süper Lig': 'Turkey', 'Belgian Pro League': 'Belgium', 'Austrian Bundesliga': 'Austria', 'MLS': 'USA', 'Saudi Pro League': 'Saudi Arabia',
+  'Argentine Primera': 'Argentina', 'Brasileirão': 'Brazil',
+};
+const SECOND_TIER = ['Championship', '2. Bundesliga'];
+// League strength order, based on Opta Power Rankings league standings.
+const LEAGUE_RANK = ['Premier League', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1', 'Primeira Liga', 'Brasileirão', 'Belgian Pro League', 'Eredivisie',
+  'Championship', 'Argentine Primera', 'Süper Lig', 'Austrian Bundesliga', 'MLS', '2. Bundesliga', 'Scottish Premiership', 'Saudi Pro League'];
+const flagFor = country => (NATIONS.find(n => n.name === country) || {}).flag || '';
 
 function openLeagues() {
   const groups = {};
-  Object.entries(LEAGUES).forEach(([name, L]) => {
-    const region = L.region || 'UEFA';
-    (groups[region] = groups[region] || []).push(name);
-  });
-  $('#leaguesList').innerHTML = Object.entries(groups).map(([region, names]) => `
-    <div class="lg-region"><h3>${REGION_NAMES[region]}</h3>
+  const rank = name => LEAGUE_RANK.indexOf(name) + 1;
+  const avg = name => -rank(name);
+  Object.keys(LEAGUES).forEach(name => (groups[LEAGUE_COUNTRY[name]] = groups[LEAGUE_COUNTRY[name]] || []).push(name));
+  const best = country => Math.max(...groups[country].map(avg));
+  $('#leaguesList').innerHTML = Object.keys(groups).sort((a, b) => best(b) - best(a)).map(country => {
+    const flag = flagFor(country);
+    const names = groups[country].sort((a, b) => avg(b) - avg(a));
+    return `<div class="lg-region"><h3><span class="flag">${flag}</span>${country}</h3>
       ${names.map(n => {
         const clubs = CLUBS.filter(c => c.league === n).sort((a, b) => b.str - a.str);
-        const tier = SECOND_TIER[n] ? `2nd division · ${SECOND_TIER[n]}` : 'Top division';
-        return `<details class="lg"><summary><strong>${n}</strong><span>${tier} · ${clubs.length} clubs</span></summary>
+        const tier = SECOND_TIER.includes(n) ? '2nd division' : 'Top division';
+        return `<details class="lg"><summary><strong><span class="flag">${flag}</span>${n}</strong><span>${tier} · ${clubs.length} clubs · #${rank(n)}</span></summary>
           <ul>${clubs.map(c => `<li><span class="club-cell">${badge(c)}${c.name}</span><b>${c.str}</b></li>`).join('')}</ul></details>`;
       }).join('')}
-    </div>`).join('');
+    </div>`;
+  }).join('');
   $('#leaguesModal').hidden = false;
 }
 
