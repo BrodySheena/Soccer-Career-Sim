@@ -138,6 +138,46 @@ function badge(club, cls = '') {
   return `<span class="badge ${cls}" style="background:${bg}"><span class="ini">${initials(club.name)}</span><img src="logos/${slug(club.name)}.png" alt="" onerror="this.remove()"></span>`;
 }
 
+// ---------- squads ----------
+const FIRST = ['Luca','Mateo','Noah','Liam','Ethan','Diego','Hugo','Marco','Tobias','Jonas','Rafael','Andre','Kai','Felix','Mohamed','Youssef','Amir','Ibrahim','Samuel','Daniel','Oliver','Thomas','Lucas','Nico','Pablo','Sergio','Javier','Mario','Enzo','Theo','Jude','Harvey','Callum','Reece','Finn','Alfie','Dylan','Jack','Leo','Milos','Nikola','Stefan','Pavel','Jakub','Viktor','Ante','Mirko','Takumi','Sota','Min-jun','Ji-ho','Santiago','Bruno','Tiago','Joao','Emre','Arda','Kerem','Bram','Sven','Ruben','Lars','Magnus','Erik','Mikkel','Sean','Ryan','Cole','Tyler','Brandon'];
+const LAST = ['Rossi','Moretti','Bianchi','Silva','Santos','Costa','Fernandes','Garcia','Lopez','Torres','Morales','Herrera','Muller','Schmidt','Wagner','Becker','Hoffmann','Dubois','Martin','Bernard','Lefevre','Girard','Novak','Horvat','Petrovic','Jankovic','Kowalski','Nowak','Lewandowicz','Yilmaz','Demir','Kaya','Ozturk','Van Dijk','De Vries','Bakker','Visser','Jansen','Andersen','Nielsen','Larsen','Johansson','Lindqvist','Walsh','Murphy','Byrne','Kelly','Doyle','Hughes','Barnes','Carter','Fletcher','Hayes','Brooks','Reid','Adeyemi','Okafor','Mensah','Diallo','Traore','Keita','Toure','Haddad','Nakamura','Tanaka','Yamamoto','Park','Kim','Mendoza','Rivas'];
+const FORMATION = { GK: 3, RB: 2, CB: 4, LB: 2, CDM: 2, CM: 3, CAM: 2, RW: 2, LW: 2, RM: 1, LM: 1, CF: 1, ST: 3 };
+
+function buildSquad(club, youth) {
+  const base = club.str - (youth ? 22 : 0);
+  const used = new Set();
+  const list = [];
+  Object.entries(FORMATION).forEach(([pos, n]) => {
+    for (let i = 0; i < n; i++) {
+      let name;
+      do { name = `${pick(FIRST)} ${pick(LAST)}`; } while (used.has(name));
+      used.add(name);
+      const depth = i === 0 ? ri(0, 4) : i === 1 ? ri(-4, 1) : ri(-9, -3);
+      list.push({ name, pos, age: youth ? ri(15, 18) : ri(18, 35), ovr: clamp(base + depth, 40, 94) });
+    }
+  });
+  return list;
+}
+
+function squad() {
+  const youth = P.stage === 'academy';
+  if (!P.squadOf || P.squadOf !== P.club.name + (youth ? '-y' : '')) {
+    P.squadOf = P.club.name + (youth ? '-y' : '');
+    P.squadList = buildSquad(P.club, youth);
+  }
+  const me = { name: P.name, pos: P.pos, age: P.age, ovr: P.ovr, you: true };
+  return P.squadList.concat([me]).sort((a, b) => b.ovr - a.ovr);
+}
+
+// Who in the squad is likely to score / set one up
+function pickScorer(forGoal) {
+  const list = P.squadList || [];
+  const weights = list.map(p => (forGoal ? POS[p.pos].g : POS[p.pos].a) * (1 + (p.ovr - 60) / 40) + .01);
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < list.length; i++) { r -= weights[i]; if (r <= 0) return list[i].name; }
+  return list.length ? list[0].name : 'a teammate';
+}
+
 // ---------- state ----------
 let P = null;
 let chosenPos = 'ST';
@@ -273,6 +313,13 @@ function startCareer() {
   setup.addEventListener('animationend', () => { location.href = 'career.html?' + params; }, { once: true });
 }
 
+function wireClubModal() {
+  const m = $('#clubModal'); if (!m) return;
+  $('#clubClose').onclick = closeClub;
+  m.onclick = e => { if (e.target.id === 'clubModal') closeClub(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeClub(); });
+}
+
 function initCareer() {
   const q = new URLSearchParams(location.search);
   const nation = NATIONS.find(n => n.name === q.get('nation'));
@@ -285,10 +332,11 @@ function initCareer() {
     ovr: ri(46, 54), pot, peak: 0,
     club: null, stage: 'academy-pick',
     seasons: [], trophies: {}, offers: [], note: null, college: false, collegeYears: 0, wentPro: false,
-    totals: { apps: 0, mins: 0, goals: 0, assists: 0, cs: 0, caps: 0, intlGoals: 0, motm: 0, yel: 0, red: 0 },
+    totals: { apps: 0, mins: 0, goals: 0, assists: 0, cs: 0, caps: 0, intlGoals: 0, motm: 0, yel: 0, red: 0, earned: 0 },
   };
   P.peak = P.ovr;
   P.offers = genAcademyOffers();
+  wireClubModal();
   render();
   $('#career').classList.add('page-enter');
 }
@@ -298,6 +346,13 @@ function leagueRank(club, teamStr) {
   const mine = teamStr + rnd(-6, 6);
   return 1 + CLUBS.filter(x => x.league === club.league && x !== club).filter(x => x.str + rnd(-6, 6) > mine).length;
 }
+
+// Weekly wage: driven by your rating and the club's standing. Academy and college are unpaid.
+function wage(club = P.club) {
+  if (!club || isCollege(club) || P.stage === 'academy') return 0;
+  return Math.round(200 * Math.pow(1.175, P.ovr - 45) * (0.6 + (club.str - 60) / 25) / 100) * 100;
+}
+const cash = v => v >= 1e6 ? `€${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1000 ? `€${Math.round(v / 1000)}K` : `€${v}`;
 
 function value() {
   if (isCollege(P.club)) return 0;
@@ -338,6 +393,7 @@ function genAcademyOffers() {
 
 
 function joinAcademy(i) {
+  P.squadOf = null;
   P.club = P.offers[i].club;
   P.stage = 'academy';
   P.offers = [];
@@ -369,10 +425,12 @@ function finishAcademy(stats) {
   const ready = P.ovr >= c.str - 12 && avg >= 7.0;
   if (ready && Math.random() < clamp(.35 + (avg - 7) * .4 + (P.ovr - (c.str - 12)) * .05, .2, .95)) {
     P.stage = 'senior';
+    P.squadOf = null;
     P.wentPro = true;
     ev.push(`📈 Promoted to the ${c.name} first team at just ${P.age}!`);
   } else if (P.age >= 18) {
     P.stage = 'senior';
+    P.squadOf = null;
     if (P.ovr >= c.str - 16) {
       P.wentPro = true;
       ev.push(`📈 Turned 18 and signed your first pro contract with ${c.name}.`);
@@ -409,6 +467,7 @@ function startSeason() {
   const teams = CLUBS.filter(x => x.league === c.league).map(x => ({ name: x.name, str: x.str - off }));
   const teamStr = c.str - off;
   const gap = P.ovr - teamStr;
+  squad();
   P.cur = {
     youth, gap, teamStr, teams, role: roleFor(gap, youth),
     rounds: buildSchedule(teams.map(t => t.name), youth ? SEASON_LENGTH.youth : SEASON_LENGTH.senior),
@@ -500,21 +559,28 @@ function playOne() {
     const minute = () => ri(status === 'sub' ? 90 - mins + 1 : 1, status === 'start' ? mins : 90);
     let g = 0, as = 0, shots = 0, yel = 0, red = 0;
 
-    // your side's goals: were you involved?
+    const opp = home ? mine.a : mine.h;
+    // your side's goals: who scored, and were you involved?
     for (let i = 0; i < gf; i++) {
       const m = ri(1, 90);
       const onPitch = status === 'start' ? m <= mins : m >= 90 - mins;
       const x = Math.random();
-      if (onPitch && x < clamp(pos.g * lvl * .78, 0, .62)) { g++; events.push([m, `⚽ You scored (${g > 1 ? 'again' : 'assisted by a teammate'})`]); }
-      else if (onPitch && x < clamp((pos.g + pos.a) * lvl * .8, 0, .85)) { as++; events.push([m, '🅰️ You assisted the goal']); }
-      else events.push([m, `Goal for ${me}`]);
+      if (onPitch && x < clamp(pos.g * lvl * .78, 0, .62)) {
+        g++;
+        events.push([m, `⚽ <b>You</b> score${Math.random() < .55 ? ` — assist ${pickScorer(false)}` : ''}`, 'me']);
+      } else if (onPitch && x < clamp((pos.g + pos.a) * lvl * .8, 0, .85)) {
+        as++;
+        events.push([m, `⚽ ${pickScorer(true)} scores — <b>your</b> assist`, 'me']);
+      } else {
+        events.push([m, `⚽ ${pickScorer(true)} scores for ${me}`, 'us']);
+      }
     }
-    for (let i = 0; i < ga; i++) events.push([ri(1, 90), `Goal for ${home ? mine.a : mine.h}`]);
+    for (let i = 0; i < ga; i++) events.push([ri(1, 90), `⚽ Goal for ${opp}`, 'them']);
 
     if (played) {
       shots = g + poisson(clamp(pos.g * 5.5 * lvl * share, 0, 5));
-      if (Math.random() < (pos.cs || P.pos === 'CDM' ? .16 : .09) * share * 1.6) { yel = 1; events.push([minute(), '🟨 Yellow card']); }
-      if (Math.random() < .0022 * share * 2) { red = 1; S.suspended = ri(1, 3); events.push([minute(), `🟥 Sent off — ${S.suspended} match ban`]); }
+      if (Math.random() < (pos.cs || P.pos === 'CDM' ? .16 : .09) * share * 1.6) { yel = 1; events.push([minute(), '🟨 <b>You</b> are booked', 'me']); }
+      if (Math.random() < .0022 * share * 2) { red = 1; S.suspended = ri(1, 3); events.push([minute(), `🟥 <b>You</b> are sent off — ${S.suspended} match ban`, 'me']); }
       const cs = !!pos.cs && ga === 0 && mins >= 60;
       let rating = 6.55 + clamp((P.ovr - S.teamStr) / 18, -1, 1.2)
         + g * (1.05 - pos.g * .5) + as * .55 + (cs ? .45 : 0)
@@ -522,15 +588,28 @@ function playOne() {
         + (pos.cs ? -Math.max(0, ga - 1) * .22 : 0) + rnd(-.45, .45);
       if (mins < 25) rating = 6.5 + (rating - 6.5) * .5;
       rating = +clamp(rating, 4.2, 10).toFixed(1);
-      const motm = rating >= 8.4 && mins >= 60 && gf >= ga;
+      const motm = rating >= 8.0 && mins >= 60 && gf >= ga;
       S.apps++; S.mins += mins; S.goals += g; S.assists += as; S.shots += shots;
       S.yel += yel; S.red += red; if (cs) S.cs++; if (status === 'start') S.starts++;
       if (motm) S.motm++;
       S.ratings.push(rating);
       if (Math.random() < .006 * (1 + share)) { S.injured = ri(2, 9); S.injuries++; }
-      S.last = { opp: home ? mine.a : mine.h, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating, md: S.round + 1, events: events.sort((x, y) => x[0] - y[0]) };
+      const tot = P.totals;
+      const notes = [];
+      if (g >= 3) notes.push(`🎩 A hat-trick! The ${me} fans are chanting your name.`);
+      else if (g === 2) notes.push('⚡ Two goals — your best display in a while.');
+      if (motm) notes.push('🏅 You were named man of the match.');
+      if (red) notes.push('😤 An early bath leaves your manager fuming.');
+      else if (rating >= 8 && !motm) notes.push('👏 A standout performance.');
+      else if (rating < 5.5 && mins >= 60) notes.push('😬 A rough afternoon — the manager was not impressed.');
+      const careerGoals = tot.goals + S.goals + g, careerApps = tot.apps + S.apps + 1;
+      [10, 25, 50, 100, 150, 200].forEach(n => { if (careerGoals === n) notes.push(`🎯 Career goal number ${n}.`); });
+      [50, 100, 200, 300, 400].forEach(n => { if (careerApps === n) notes.push(`📅 Career appearance number ${n}.`); });
+      S.last = { opp, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating, md: S.round + 1, notes,
+        events: events.sort((x, y) => x[0] - y[0]), ...matchStats(strOf[me], strOf[opp], gf, ga) };
     } else {
-      S.last = { opp: home ? mine.a : mine.h, home, gf, ga, status, mins: 0, md: S.round + 1, events: events.sort((x, y) => x[0] - y[0]) };
+      S.last = { opp, home, gf, ga, status, mins: 0, md: S.round + 1,
+        events: events.sort((x, y) => x[0] - y[0]), ...matchStats(strOf[me], strOf[opp], gf, ga) };
     }
     S.form.push(gf > ga ? 'W' : gf < ga ? 'L' : 'D');
     if (S.form.length > 6) S.form.shift();
@@ -538,8 +617,26 @@ function playOne() {
   S.round++;
 }
 
+// Team-level match stats, so the scoreline has some texture around it
+function matchStats(mine, theirs, gf, ga) {
+  const poss = Math.round(clamp(50 + (mine - theirs) * 1.6 + rnd(-7, 7), 28, 72));
+  const sh = [gf + poisson(6 + (poss - 50) / 7), ga + poisson(6 - (poss - 50) / 7)].map(v => Math.max(v, 1));
+  return {
+    poss,
+    shots: sh,
+    sot: [gf + poisson(2.1), ga + poisson(2.1)].map((v, i) =>
+      clamp(v, [gf, ga][i], Math.max([gf, ga][i], Math.round(sh[i] * 0.55)))),
+  };
+}
+
 function playMatch() { playOne(); if (P.cur.round >= P.cur.rounds.length) finishSeason(); else render(); }
 function simRest() { while (P.cur.round < P.cur.rounds.length) playOne(); finishSeason(); }
+// Play up to the halfway point of the season and stop there
+function simHalf() {
+  const half = Math.floor(P.cur.rounds.length / 2);
+  while (P.cur.round < half) playOne();
+  render();
+}
 
 function finishSeason() {
   const S = P.cur; P.cur = null;
@@ -559,6 +656,18 @@ function renderMatchday(p) {
   const name = P.club.name + (S.youth ? ' Academy' : '');
   const avg = S.ratings.length ? (S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length).toFixed(2) : '—';
   const odds = selectionOdds(S.gap, S.youth);
+  const tbl = sortTable(S.table);
+  const posOf = n => tbl.findIndex(r => r.name === n) + 1;
+  const nextFx = S.round < total && S.rounds[S.round].find(([h, a]) => h === P.club.name || a === P.club.name);
+  const myPos = posOf(P.club.name), myRow = tbl.find(r => r.name === P.club.name);
+  const leader = tbl[0], gapTop = leader.pts - myRow.pts, down = tbl[tbl.length - 3];
+  const race = S.round < 3 ? '' : myPos === 1 ? `<p class="race">🥇 Top of the league by ${myRow.pts - tbl[1].pts} point${myRow.pts - tbl[1].pts === 1 ? '' : 's'}.</p>`
+    : myPos <= 4 ? `<p class="race">🔥 ${ord(myPos)} place — ${gapTop} point${gapTop === 1 ? '' : 's'} behind ${leader.name}.</p>`
+    : myPos >= tbl.length - 2 ? `<p class="race">⚠️ ${ord(myPos)} and in the drop zone with ${total - S.round} to play.</p>`
+    : `<p class="race">${ord(myPos)} in the table · ${gapTop} behind ${leader.name} · ${Math.max(0, myRow.pts - down.pts)} clear of trouble.</p>`;
+  const nextLine = nextFx
+    ? `<p class="next-fx">Up next · Matchday ${S.round + 1} · ${nextFx[0] === P.club.name ? 'vs' : 'away at'} <b>${nextFx[0] === P.club.name ? nextFx[1] : nextFx[0]}</b> <span class="muted">(${ord(posOf(nextFx[0] === P.club.name ? nextFx[1] : nextFx[0]))} in the table)</span></p>`
+    : '';
   let match = `<p class="muted">Kick-off is here. You're rated ${P.ovr} against a squad rated ${Math.round(S.teamStr)} — the manager sees you as a ${S.role.toLowerCase()}.</p>`;
   if (L) {
     const res = L.gf > L.ga ? 'W' : L.gf < L.ga ? 'L' : 'D';
@@ -568,8 +677,14 @@ function renderMatchday(p) {
     const line = [L.g && `⚽ ${L.g}`, L.as && `🅰️ ${L.as}`, L.shots && `${L.shots} shots`, L.cs && '🧱 Clean sheet', L.yel && '🟨', L.red && '🟥'].filter(Boolean).join(' · ');
     match = `<div class="match"><span class="res res-${res}">${res}</span>
       <div><div class="score">${L.home ? `${name} <b>${L.gf}–${L.ga}</b> ${L.opp}` : `${L.opp} <b>${L.ga}–${L.gf}</b> ${name}`}</div>
-      <div class="muted">Matchday ${L.md} · ${you}</div>${line ? `<div class="muted">${line}</div>` : ''}</div></div>
-      ${L.events.length ? `<ul class="timeline">${L.events.map(([m, t]) => `<li><span>${m}'</span>${t}</li>`).join('')}</ul>` : ''}`;
+      <div class="muted">Matchday ${L.md} · ${L.home ? 'home' : 'away'} · ${you}</div>${line ? `<div class="muted">${line}</div>` : ''}</div></div>
+      <div class="mstats">
+        <div><b>${L.home ? L.poss : 100 - L.poss}%</b><span>Possession</span><b>${L.home ? 100 - L.poss : L.poss}%</b></div>
+        <div><b>${L.home ? L.shots[0] : L.shots[1]}</b><span>Shots</span><b>${L.home ? L.shots[1] : L.shots[0]}</b></div>
+        <div><b>${L.home ? L.sot[0] : L.sot[1]}</b><span>On target</span><b>${L.home ? L.sot[1] : L.sot[0]}</b></div>
+      </div>
+      ${L.events.length ? `<ul class="timeline">${L.events.map(([m, t, who]) => `<li class="tl-${who || 'us'}"><span>${m}'</span>${t}</li>`).join('')}</ul>` : ''}
+      ${(L.notes || []).length ? `<ul class="events">${L.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}`;
   }
   p.innerHTML = `<h3>${seasonLabel(P.year)} · ${name} <span class="muted">(${S.role})</span></h3>
     <p class="muted">Matchday ${S.round} of ${total}${S.injured ? ` · 🤕 injured for ${S.injured} more` : ''}${S.suspended ? ` · 🚫 banned for ${S.suspended} more` : ''}
@@ -584,9 +699,16 @@ function renderMatchday(p) {
       <div class="tile"><b>${avg}</b><span>Avg rating</span></div>
       <div class="tile"><b>${S.motm}</b><span>MOTM</span></div>
     </div>
-    <div class="actions"><button id="nextBtn" class="primary">Play next match</button><button id="restBtn" class="ghost">Sim to end of season</button></div>`;
+    ${race}
+    ${nextLine}
+    <div class="actions"><button id="nextBtn" class="primary">Play next match</button>
+      ${S.round < Math.floor(total / 2) ? '<button id="halfBtn" class="ghost">Sim to mid-season</button>' : ''}
+      <button id="restBtn" class="ghost">Sim to end of season</button>
+      <button id="clubBtn" class="ghost">Squad &amp; club</button></div>`;
   $('#nextBtn').onclick = playMatch;
+  const hb = $('#halfBtn'); if (hb) hb.onclick = simHalf;
   $('#restBtn').onclick = simRest;
+  $('#clubBtn').onclick = openClub;
 }
 
 function renderTable() {
@@ -613,6 +735,7 @@ function finishSenior(stats) {
   // season stats come from the matches you played
   const { apps, goals, assists, cs, avg, rank, role, mins } = stats;
   const gap = P.ovr - c.str;
+  if (wage()) ev.push(`💰 Earned ${cash(wage() * 52)} in wages this season (${cash(wage())}/wk).`);
   if (stats.injuries) {
     ev.push('🤕 Injuries kept you out for a spell this season.');
     if (Math.random() < .25) { P.ovr = Math.max(40, P.ovr - 2); ev.push('⚠️ It was a serious one — your rating dropped by 2.'); }
@@ -668,6 +791,7 @@ function finishSenior(stats) {
   const t = P.totals;
   t.apps += apps; t.mins += mins; t.goals += goals; t.assists += assists; t.cs += cs; t.caps += caps; t.intlGoals += ig;
   t.motm += stats.motm; t.yel += stats.yel; t.red += stats.red;
+  const paid = wage() * 52; t.earned += paid;
   const ovrBefore = P.ovr;
 
   // progression
@@ -697,6 +821,14 @@ function finishSenior(stats) {
   }
   P.age++; P.year++;
   P.forcedRetire = P.age >= 40 || (P.age >= 34 && P.ovr < 64);
+  P.reqDone = false; P.reqMsg = null;
+  if (P.loan) {
+    const parent = P.loan.parent;
+    P.loan = null;
+    P.club = parent;
+    P.squadOf = null;
+    P.note = `↩️ Loan over — back at ${parent.name}.`;
+  }
   if (P.leavingCollege) {
     P.leavingCollege = false;
     P.club = null;
@@ -724,23 +856,33 @@ function collegeOffers(avg) {
     .slice(0, n).map(club => ({ club, fee: 0, college: true }));
 }
 
-function genOffers(avg) {
-  if (Math.random() < .2) return [];
-  const lo = P.ovr - 7, hi = P.ovr + (avg >= 7.4 ? 6 : 3);
-  let pool = CLUBS.filter(c => c !== P.club && !isCollege(c) && c.str >= lo && c.str <= hi);
-  if (P.age >= 31) pool = pool.concat(CLUBS.filter(c => c !== P.club && ['MLS', 'Saudi Pro League'].includes(c.league)));
-  pool = [...new Set(shuffle(pool))].slice(0, ri(1, 3));
-  return pool.map(club => ({ club, fee: P.age >= 33 ? 0 : value() * rnd(.85, 1.35) }));
+// Three offers every summer, pitched at the level your season earned
+function genOffers(avg, n = 3) {
+  const form = clamp((avg - 6.9) * 4, -3, 5);      // a strong season gets you looked at by better clubs
+  const ageAdj = P.age >= 33 ? -6 : P.age >= 30 ? -2 : 0;
+  const centre = P.ovr + form + ageAdj;
+  const near = w => CLUBS.filter(c => c !== P.club && !isCollege(c) && Math.abs(c.str - centre) <= w);
+  let pool = near(5);
+  for (let w = 8; pool.length < n && w <= 20; w += 5) pool = near(w);
+  if (P.age >= 31) pool = pool.concat(CLUBS.filter(c => c !== P.club && ['MLS', 'Saudi Pro League'].includes(c.league) && c.str <= P.ovr + 4));
+  pool = [...new Set(shuffle(pool))];
+  if (!pool.length) return [];
+  return pool.slice(0, n).map(club => ({ club, fee: P.age >= 33 ? 0 : value() * rnd(.85, 1.35) }));
 }
 
 function takeOffer(i) {
   const o = P.offers[i];
-  if (o.college) {
+  P.squadOf = null;
+  if (o.loan) {
+    P.loan = { parent: P.club };
+    P.note = `🔁 Joined ${o.club.name} on a season-long loan from ${P.club.name}.`;
+  } else if (o.college) {
     P.college = true;
     P.note = `🎓 Committed to ${o.club.name} on a scholarship — amateur, no wages.`;
   } else {
     P.college = false;
     if (P.age >= 18) P.wentPro = true;
+    P.loan = null;
     P.note = `✍️ Signed for ${o.club.name}${o.fee ? ` in a ${money(o.fee)} transfer` : ' on a free transfer'}.`;
   }
   P.club = o.club;
@@ -752,6 +894,81 @@ function takeOffer(i) {
 function retire() {
   P.retired = true;
   render();
+}
+
+// ---------- club menu: squad, transfer and loan requests ----------
+function openClub() { $('#clubModal').hidden = false; renderClub(); }
+function closeClub() { const m = $('#clubModal'); if (m) m.hidden = true; }
+
+function canRequest() { return !P.cur && P.stage === 'senior' && !isCollege(P.club) && !P.retired && !P.mustMove; }
+
+function renderClub() {
+  const box = $('#clubBody'); if (!box) return;
+  const list = squad(), youth = P.stage === 'academy';
+  const rank = list.findIndex(p => p.you) + 1;
+  const avg = Math.round(list.slice(0, 11).reduce((s, p) => s + p.ovr, 0) / 11);
+  const order = Object.keys(POS);
+  const byPos = order.map(pos => [pos, list.filter(p => p.pos === pos)]).filter(([, v]) => v.length);
+  let req = '';
+  if (canRequest()) {
+    const loanOk = P.age <= 23 || (P.seasons.at(-1) || {}).mins < 1400;
+    req = `<div class="req">
+      <h4>Speak to the club</h4>
+      ${P.reqMsg ? `<p class="req-msg">${P.reqMsg}</p>` : '<p class="muted">Ask to move on, or to go out on loan for more game time.</p>'}
+      <div class="actions">
+        <button id="reqTransfer" class="primary" ${P.reqDone ? 'disabled' : ''}>Request a transfer</button>
+        <button id="reqLoan" class="ghost" ${P.reqDone || !loanOk ? 'disabled' : ''}>Request a loan</button>
+      </div>
+      ${!loanOk ? '<p class="muted small">Loans are for younger players or anyone short of minutes.</p>' : ''}
+      ${P.loan ? `<p class="muted small">On loan from ${P.loan.parent.name} — you return at the end of the season.</p>` : ''}
+    </div>`;
+  } else if (P.loan) {
+    req = `<p class="muted">On loan from ${P.loan.parent.name}.</p>`;
+  }
+  box.innerHTML = `<p class="muted"><span class="club-cell">${badge(P.club)}${P.club.name}${youth ? ' Academy' : ''}</span> · ${youth ? 'Academy squad' : P.club.league}
+    · first XI rated ${avg} · you are the ${ord(rank)} best rated player here</p>
+    ${byPos.map(([pos, v]) => `<div class="sq-group"><h4>${POS[pos].label}</h4>
+      ${v.map(p => `<div class="sq-row ${p.you ? 'me' : ''}"><span class="sq-pos">${p.pos}</span><span class="sq-name">${esc(p.name)}${p.you ? ' (you)' : ''}</span><span class="muted">${p.age}</span><b>${p.ovr}</b></div>`).join('')}
+    </div>`).join('')}
+    ${req}`;
+  const t = $('#reqTransfer'); if (t) t.onclick = requestTransfer;
+  const l = $('#reqLoan'); if (l) l.onclick = requestLoan;
+}
+
+function requestTransfer() {
+  const last = P.seasons.at(-1) || { avg: 6.8 };
+  const chance = clamp(.3 + (P.ovr - P.club.str) * .05 + (last.avg - 6.9) * .35, .08, .92);
+  P.reqDone = true;
+  if (Math.random() < chance) {
+    let pool = CLUBS.filter(c => c !== P.club && !isCollege(c) && c.str >= P.ovr - 5 && c.str <= P.ovr + 7);
+    if (pool.length < 3) pool = pool.concat(CLUBS.filter(c => c !== P.club && !isCollege(c) && Math.abs(c.str - P.ovr) <= 12));
+    const offers = shuffle([...new Set(pool)]).slice(0, 3).map(club => ({ club, fee: value() * rnd(.9, 1.4) }));
+    P.offers = offers.concat(P.offers.filter(o => o.college));
+    P.reqMsg = `✅ ${P.club.name} agreed to let you go. ${offers.length} clubs have come in — pick one on your season screen, or stay put.`;
+  } else {
+    P.reqMsg = `❌ ${P.club.name} turned down your transfer request. You're staying for now.`;
+  }
+  render(); renderClub();
+}
+
+function requestLoan() {
+  P.reqDone = true;
+  const chance = clamp(.75 - (P.ovr - P.club.str) * .04, .2, .92);
+  if (Math.random() < chance) {
+    const region = LEAGUES[P.club.league].region || 'UEFA';
+    const country = LEAGUE_COUNTRY[P.club.league];
+    const base = CLUBS.filter(c => c !== P.club && !isCollege(c) && c.str >= P.ovr - 10 && c.str <= P.ovr + 2);
+    // Loans stay close to home: same country first, then the same continent
+    let pool = base.filter(c => LEAGUE_COUNTRY[c.league] === country);
+    if (pool.length < 3) pool = pool.concat(shuffle(base.filter(c => !pool.includes(c) && (LEAGUES[c.league].region || 'UEFA') === region)));
+    if (pool.length < 3) pool = pool.concat(shuffle(base.filter(c => !pool.includes(c))));
+    if (!pool.length) pool = CLUBS.filter(c => !isCollege(c) && c.str < P.club.str);
+    P.offers = shuffle(pool).slice(0, 3).map(club => ({ club, fee: 0, loan: true }));
+    P.reqMsg = `✅ ${P.club.name} agreed to a loan. ${P.offers.length} clubs want you for the season — pick one on your season screen.`;
+  } else {
+    P.reqMsg = `❌ ${P.club.name} want to keep you in the squad this season.`;
+  }
+  render(); renderClub();
 }
 
 // ---------- rendering ----------
@@ -771,6 +988,8 @@ function render() {
       <div><dt>League</dt><dd>${P.retired || !c ? '—' : P.stage === 'academy' ? 'Academy' : isCollege(c) ? `${c.league} (yr ${P.collegeYears + 1}/4)` : c.league}</dd></div>
       <div><dt>Potential</dt><dd>${potLabel()}</dd></div>
       <div><dt>Market value</dt><dd>${P.retired ? '—' : isCollege(c) ? 'Amateur (no wage)' : money(value())}</dd></div>
+      <div><dt>Wage</dt><dd>${P.retired ? '—' : wage() ? `${cash(wage())}/wk` : 'Unpaid'}</dd></div>
+      <div><dt>Career earnings</dt><dd>${cash(t.earned)}</dd></div>
       <div><dt>Appearances</dt><dd>${t.apps}</dd></div>
       <div><dt>Minutes played</dt><dd>${t.mins.toLocaleString()}</dd></div>
       <div><dt>Goals / Assists</dt><dd>${t.goals} / ${t.assists}</dd></div>
@@ -814,7 +1033,8 @@ function renderPanel() {
   html += `<div class="next"><h4>${seasonLabel(P.year)} season · Age ${P.age}</h4>`;
   if (P.stage === 'academy') {
     html += `<p class="muted">You're in the ${P.club.name} academy. Impress and you could be promoted to the first team before you turn 18.</p>
-      <div class="actions"><button id="simBtn" class="primary">Play season at ${P.club.name} Academy</button></div>`;
+      <div class="actions"><button id="simBtn" class="primary">Play season at ${P.club.name} Academy</button>
+        <button id="clubBtn" class="ghost">Squad &amp; club</button></div>`;
   } else if (P.forcedRetire) {
     html += `<p class="muted">Your body is telling you it's time. No clubs are calling anymore.</p>
       <div class="actions"><button id="retireBtn" class="primary">Retire</button></div>`;
@@ -823,19 +1043,22 @@ function renderPanel() {
       html += `<p class="muted">Your college eligibility is over — pick your first professional club:</p>`;
     }
     if (P.offers.length) {
-      html += `<p class="muted">${P.mustMove ? '' : 'Transfer offers on the table:'}</p><div class="offers">${P.offers.map((o, i) => `
+      const kind = P.offers.some(o => o.loan) ? 'Loan clubs interested in you:' : 'Offers on the table — sign for one, or stay where you are:';
+      html += `<p class="muted">${P.mustMove ? '' : kind}</p><div class="offers">${P.offers.map((o, i) => `
         <button class="offer" data-i="${i}"><strong class="club-cell">${badge(o.club)}${o.club.name}</strong><span>${o.club.league} · Team rating ${o.club.str}</span>
-        <span>${o.college ? 'Scholarship · amateur, no wage' : o.fee ? `Fee: ${money(o.fee)}` : 'Free transfer'}</span><em>${o.college ? 'Commit & play season →' : 'Sign & play season →'}</em></button>`).join('')}</div>`;
+        <span>${o.loan ? 'Season-long loan' : o.college ? 'Scholarship · amateur, no wage' : o.fee ? `Fee: ${money(o.fee)}` : 'Free transfer'}</span><em>${o.loan ? 'Join on loan →' : o.college ? 'Commit & play season →' : 'Sign & play season →'}</em></button>`).join('')}</div>`;
     } else if (last) {
       html += '<p class="muted">No transfer offers this summer.</p>';
     }
-    html += `<div class="actions">${P.mustMove ? '' : `<button id="simBtn" class="primary">${last ? `Stay at ${P.club.name}${isCollege(P.club) ? ` (yr ${P.collegeYears + 1}/4)` : ''} & play season` : 'Kick off first season'}</button>`}
+    html += `<div class="actions">${P.mustMove ? '' : `<button id="simBtn" class="primary">${last ? `Stay at ${P.club.name}${isCollege(P.club) ? ` (yr ${P.collegeYears + 1}/4)` : ''}${P.loan ? ' (on loan)' : ''} & play season` : 'Kick off first season'}</button>`}
+      <button id="clubBtn" class="ghost">Squad &amp; club</button>
       ${P.age >= 30 ? '<button id="retireBtn" class="ghost">Retire</button>' : ''}</div>`;
   }
   html += '</div>';
   p.innerHTML = html;
 
   const sim = $('#simBtn'); if (sim) { if (P.released || P.mustMove) sim.remove(); else sim.onclick = simSeason; }
+  const cb = $('#clubBtn'); if (cb) cb.onclick = openClub;
   const ret = $('#retireBtn'); if (ret) ret.onclick = retire;
   p.querySelectorAll('.offer').forEach(b => b.onclick = () => takeOffer(+b.dataset.i));
 }
@@ -869,6 +1092,7 @@ function renderEnding() {
       <div class="tile"><b>${P.peak}</b><span>Peak OVR</span></div>
       <div class="tile"><b>${t.apps}</b><span>Apps</span></div>
       <div class="tile"><b>${t.mins.toLocaleString()}</b><span>Minutes</span></div>
+      <div class="tile"><b>${cash(t.earned)}</b><span>Earned</span></div>
       <div class="tile"><b>${t.goals}</b><span>Goals</span></div>
       <div class="tile"><b>${t.assists}</b><span>Assists</span></div>
       <div class="tile"><b>${t.caps}</b><span>Caps</span></div>
