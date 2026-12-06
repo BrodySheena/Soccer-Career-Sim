@@ -56,6 +56,7 @@ const LEAGUES = {
   'Liga Portugal 2': { cup: 'Taça de Portugal', region: null },
   'Challenger Pro League': { cup: 'Belgian Cup', region: null },
   'Scottish Championship': { cup: 'Scottish Cup', region: null },
+  'NCAA Division I': { cup: 'College Cup', region: null, college: true },
 };
 const CONTINENTAL = { UEFA: 'Champions League', CONMEBOL: 'Copa Libertadores', AFC: 'AFC Champions League', CONCACAF: 'CONCACAF Champions Cup' };
 const CONFED_CUP = { UEFA: 'Euros', CONMEBOL: 'Copa América', CAF: 'AFCON', AFC: 'Asian Cup', CONCACAF: 'Gold Cup', OFC: 'OFC Nations Cup' };
@@ -89,7 +90,8 @@ const CLUB_DATA = {
   "Eerste Divisie": [["Heracles Almelo", 63, "#000000", "#FFFFFF"], ["NAC Breda", 63, "#FFE500", "#000000"], ["Volendam", 63, "#F37021", "#FFFFFF"], ["RKC Waalwijk", 63, "#FFE500", "#003DA5"], ["Almere City", 62, "#C8102E", "#000000"], ["De Graafschap", 62, "#003DA5", "#FFFFFF"], ["Roda JC", 62, "#FFE500", "#000000"], ["Emmen", 62, "#C8102E", "#FFFFFF"], ["Den Bosch", 61, "#003DA5", "#FFFFFF"], ["Dordrecht", 61, "#00843D", "#FFFFFF"], ["FC Eindhoven", 61, "#003DA5", "#C8102E"], ["Helmond Sport", 61, "#C8102E", "#000000"], ["TOP Oss", 61, "#C8102E", "#000000"], ["MVV Maastricht", 61, "#C8102E", "#FFFFFF"], ["Jong Ajax", 62, "#FFFFFF", "#D2122E"], ["Jong PSV", 62, "#ED1C24", "#FFFFFF"], ["Jong AZ", 61, "#E10014", "#FFFFFF"], ["Jong Utrecht", 61, "#C8102E", "#FFFFFF"], ["Vitesse", 61, "#FFE500", "#000000"], ["Jong Feyenoord", 61, "#E30613", "#FFFFFF"]],
   "Liga Portugal 2": [["Torreense", 64, "#00843D", "#FFFFFF"], ["Tondela", 64, "#FFE500", "#000000"], ["AFS", 63, "#FFE500", "#000000"], ["Chaves", 63, "#C8102E", "#003DA5"], ["Portimonense", 63, "#000000", "#FFFFFF"], ["Académica", 63, "#000000", "#FFFFFF"], ["Farense", 63, "#FFFFFF", "#000000"], ["Penafiel", 63, "#C8102E", "#FFE500"], ["Vizela", 62, "#C8102E", "#FFFFFF"], ["Leixões", 62, "#C8102E", "#FFFFFF"], ["Feirense", 62, "#003DA5", "#FFFFFF"], ["Felgueiras", 62, "#003DA5", "#FFFFFF"], ["Amarante", 61, "#C8102E", "#000000"], ["Lusitânia Lourosa", 61, "#FFE500", "#000000"], ["União de Leiria", 62, "#003DA5", "#FFFFFF"], ["Porto B", 63, "#00428C", "#FFFFFF"], ["Benfica B", 63, "#E83030", "#FFFFFF"], ["Sporting CP B", 63, "#008057", "#FFFFFF"]],
   "Challenger Pro League": [["Dender", 62, "#FFE500", "#000000"], ["Lokeren", 62, "#FFE500", "#000000"], ["Beerschot", 62, "#5B2C83", "#FFFFFF"], ["Seraing", 62, "#C8102E", "#00843D"], ["Patro Eisden", 62, "#FFE500", "#003DA5"], ["Lierse", 61, "#FFE500", "#000000"], ["Francs Borains", 61, "#00843D", "#FFFFFF"], ["Eupen", 61, "#000000", "#C8102E"], ["Virton", 61, "#FFE500", "#000000"], ["Hasselt", 61, "#00843D", "#FFFFFF"], ["RWDM", 61, "#FFFFFF", "#000000"], ["Jong Genk", 61, "#0054A6", "#FFFFFF"], ["RSCA Futures", 61, "#4F2D7F", "#FFFFFF"], ["Club NXT", 61, "#0067CE", "#000000"], ["Jong Gent", 61, "#005CA9", "#FFFFFF"]],
-  "Scottish Championship": [["Livingston", 61, "#FFE500", "#000000"], ["Partick Thistle", 61, "#C8102E", "#FFE500"], ["Dunfermline", 61, "#000000", "#FFFFFF"], ["Raith Rovers", 60, "#003DA5", "#FFFFFF"], ["Ayr United", 60, "#000000", "#FFFFFF"], ["Greenock Morton", 60, "#003DA5", "#FFFFFF"], ["Arbroath", 60, "#8A1538", "#FFFFFF"], ["Inverness CT", 60, "#003DA5", "#C8102E"], ["Queen's Park", 59, "#000000", "#FFFFFF"], ["Stenhousemuir", 59, "#C8102E", "#FFFFFF"]]
+  "Scottish Championship": [["Livingston", 61, "#FFE500", "#000000"], ["Partick Thistle", 61, "#C8102E", "#FFE500"], ["Dunfermline", 61, "#000000", "#FFFFFF"], ["Raith Rovers", 60, "#003DA5", "#FFFFFF"], ["Ayr United", 60, "#000000", "#FFFFFF"], ["Greenock Morton", 60, "#003DA5", "#FFFFFF"], ["Arbroath", 60, "#8A1538", "#FFFFFF"], ["Inverness CT", 60, "#003DA5", "#C8102E"], ["Queen's Park", 59, "#000000", "#FFFFFF"], ["Stenhousemuir", 59, "#C8102E", "#FFFFFF"]],
+  "NCAA Division I": [["Georgetown", 64, "#002147", "#8A8B8C"], ["SMU", 64, "#C8102E", "#002F6C"], ["Clemson", 63, "#F66733", "#522D80"], ["Indiana", 63, "#990000", "#FFFFFF"], ["Akron", 63, "#041E42", "#A89968"], ["Washington", 63, "#4B2E83", "#B7A57A"], ["North Carolina", 63, "#7BAFD4", "#FFFFFF"], ["Notre Dame", 62, "#0C2340", "#C99700"], ["Stanford", 62, "#8C1515", "#FFFFFF"], ["Creighton", 62, "#0000FF", "#FFFFFF"], ["Ohio State", 62, "#BB0000", "#666666"], ["Duke", 62, "#003087", "#FFFFFF"], ["Maryland", 62, "#E03A3E", "#FFD520"], ["Wake Forest", 62, "#9E7E38", "#000000"], ["Virginia", 62, "#232D4B", "#F84C1E"], ["NC State", 61, "#CC0000", "#FFFFFF"], ["Florida State", 61, "#782F40", "#CEB888"], ["Vanderbilt", 61, "#866D4B", "#000000"], ["South Carolina", 61, "#73000A", "#000000"], ["UCLA", 61, "#2D68C4", "#F2A900"]]
 };
 const CLUBS = Object.entries(CLUB_DATA).flatMap(([league, list]) => list.map(([name, str]) => ({ name, league, str })));
 
@@ -223,15 +225,17 @@ const LEAGUE_COUNTRY = {
   'Argentine Primera': 'Argentina', 'Brasileirão': 'Brazil',
   'Liga MX': 'Mexico', 'J1 League': 'Japan', 'K League 1': 'South Korea', 'Ekstraklasa': 'Poland', 'Serie B': 'Italy',
   'Segunda División': 'Spain', 'Ligue 2': 'France', 'Eerste Divisie': 'Netherlands', 'Liga Portugal 2': 'Portugal',
-  'Challenger Pro League': 'Belgium', 'Scottish Championship': 'Scotland',
+  'Challenger Pro League': 'Belgium', 'Scottish Championship': 'Scotland', 'NCAA Division I': 'USA',
 };
+const COLLEGE = 'NCAA Division I';
 const SECOND_TIER = ['Championship', '2. Bundesliga', 'Serie B', 'Segunda División', 'Ligue 2', 'Eerste Divisie',
   'Liga Portugal 2', 'Challenger Pro League', 'Scottish Championship'];
 // League strength order, based on Opta Power Rankings league standings.
 const LEAGUE_RANK = ['Premier League', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1', 'Primeira Liga', 'Brasileirão', 'Belgian Pro League', 'Eredivisie',
   'Championship', 'Argentine Primera', 'Liga MX', 'Süper Lig', 'Austrian Bundesliga', 'J1 League', 'MLS', 'Ekstraklasa', '2. Bundesliga', 'Serie B',
   'Segunda División', 'Scottish Premiership', 'Ligue 2', 'Saudi Pro League', 'K League 1', 'Liga Portugal 2', 'Eerste Divisie',
-  'Challenger Pro League', 'Scottish Championship'];
+  'Challenger Pro League', 'Scottish Championship', 'NCAA Division I'];
+const isCollege = club => club && club.league === COLLEGE;
 const flagFor = country => (NATIONS.find(n => n.name === country) || {}).flag || '';
 
 function openLeagues() {
@@ -246,7 +250,7 @@ function openLeagues() {
     return `<div class="lg-region"><h3><span class="flag">${flag}</span>${country}</h3>
       ${names.map(n => {
         const clubs = CLUBS.filter(c => c.league === n).sort((a, b) => b.str - a.str);
-        const tier = SECOND_TIER.includes(n) ? '2nd division' : 'Top division';
+        const tier = n === COLLEGE ? 'College (ages 18-21)' : SECOND_TIER.includes(n) ? '2nd division' : 'Top division';
         return `<details class="lg"><summary><strong><span class="flag">${flag}</span>${n}</strong><span>${tier} · ${clubs.length} clubs</span></summary>
           <ul>${clubs.map(c => `<li><span class="club-cell">${badge(c)}${c.name}</span><b>${c.str}</b></li>`).join('')}</ul></details>`;
       }).join('')}
@@ -280,8 +284,8 @@ function initCareer() {
     nation, pos, age: 15, year: 2026,
     ovr: ri(46, 54), pot, peak: 0,
     club: null, stage: 'academy-pick',
-    seasons: [], trophies: {}, offers: [], note: null,
-    totals: { apps: 0, goals: 0, assists: 0, cs: 0, caps: 0, intlGoals: 0 },
+    seasons: [], trophies: {}, offers: [], note: null, college: false, collegeYears: 0, wentPro: false,
+    totals: { apps: 0, mins: 0, goals: 0, assists: 0, cs: 0, caps: 0, intlGoals: 0, motm: 0, yel: 0, red: 0 },
   };
   P.peak = P.ovr;
   P.offers = genAcademyOffers();
@@ -296,6 +300,7 @@ function leagueRank(club, teamStr) {
 }
 
 function value() {
+  if (isCollege(P.club)) return 0;
   // Grows with overall: ~€50K at 50, ~€2M at 70, ~€15M at 80, ~€100M at 90
   return 0.05 * Math.pow(1.21, P.ovr - 50);
 }
@@ -306,22 +311,31 @@ const homeLeagues = () => Object.keys(LEAGUES).filter(l => LEAGUE_COUNTRY[l] ===
 // Six academy offers after summer trials. Talent sets the level; home-country clubs first,
 // mixing top and lower divisions, then clubs from the same region if needed.
 function genAcademyOffers() {
-  const home = homeLeagues();
+  const home = homeLeagues().filter(l => l !== COLLEGE);
   const target = 64 + (P.pot - 70) * 0.75 - (home.length ? 0 : 3);
-  const near = list => list.filter(c => Math.abs(c.str - target) <= 7);
-  let pool = home.length ? near(CLUBS.filter(c => home.includes(c.league))) : [];
-  // When the player's country has both a top and a second division, offer a mix of the two
-  const top = shuffle(pool.filter(c => !SECOND_TIER.includes(c.league)));
-  const low = shuffle(pool.filter(c => SECOND_TIER.includes(c.league)));
-  if (top.length >= 2 && low.length >= 2) pool = top.slice(0, 3).concat(low.slice(0, 3));
-  if (pool.length < 6) {
-    const region = { UEFA: 'UEFA', CONMEBOL: 'CONMEBOL', CONCACAF: 'CONCACAF', AFC: 'AFC' }[P.nation.confed] || 'UEFA';
-    const extra = shuffle(near(CLUBS.filter(c => !pool.includes(c) && (LEAGUES[c.league].region || 'UEFA') === region)));
-    pool = pool.concat(extra.slice(0, 6 - pool.length));
+  const notCollege = c => !isCollege(c);
+  const near = (list, w = 7) => list.filter(c => notCollege(c) && Math.abs(c.str - target) <= w);
+
+  // Players from a country with league football in the game only get offers from home clubs.
+  if (home.length) {
+    const homeClubs = CLUBS.filter(c => home.includes(c.league));
+    let pool = near(homeClubs);
+    // Widen the level band until there are six home clubs to choose from
+    for (let w = 10; pool.length < 6 && w <= 40; w += 6) pool = near(homeClubs, w);
+    if (pool.length < 6) pool = homeClubs.filter(notCollege);
+    const top = shuffle(pool.filter(c => !SECOND_TIER.includes(c.league)));
+    const low = shuffle(pool.filter(c => SECOND_TIER.includes(c.league)));
+    let picked = top.length >= 2 && low.length >= 2 ? top.slice(0, 3).concat(low.slice(0, 3)) : shuffle(pool).slice(0, 6);
+    return picked.slice(0, 6).sort((a, b) => b.str - a.str).map(club => ({ club }));
   }
-  if (pool.length < 6) pool = pool.concat(shuffle(CLUBS.filter(c => !pool.includes(c))).slice(0, 6 - pool.length));
-  return shuffle(pool).slice(0, 6).sort((a, b) => b.str - a.str).map(club => ({ club }));
+
+  // No league from the player's country: offers come from clubs in their confederation, then anywhere.
+  const region = { UEFA: 'UEFA', CONMEBOL: 'CONMEBOL', CONCACAF: 'CONCACAF', AFC: 'AFC' }[P.nation.confed] || 'UEFA';
+  let pool = shuffle(near(CLUBS.filter(c => (LEAGUES[c.league].region || 'UEFA') === region)));
+  if (pool.length < 6) pool = pool.concat(shuffle(CLUBS.filter(c => notCollege(c) && !pool.includes(c))).slice(0, 6 - pool.length));
+  return pool.slice(0, 6).sort((a, b) => b.str - a.str).map(club => ({ club }));
 }
+
 
 function joinAcademy(i) {
   P.club = P.offers[i].club;
@@ -336,35 +350,37 @@ function finishAcademy(stats) {
   const win = t => { honours.push(t); P.trophies[t] = (P.trophies[t] || 0) + 1; };
   if (P.note) { ev.push(P.note); P.note = null; }
 
-  const { apps, goals, assists, cs, avg, rank } = stats;
+  const { apps, goals, assists, cs, avg, rank, mins } = stats;
   if (stats.injuries) ev.push('🤕 Picked up an injury during the season.');
   if (rank === 1) { win('U18 League'); ev.push(`🏆 Won the academy league with ${c.name}!`); }
   else ev.push(`📊 ${c.name} Academy finished ${ord(rank)} in the academy league.`);
   if (c.str >= 75 && Math.random() < .12) { win('Youth Cup'); ev.push('🏆 Lifted the Youth Cup!'); }
 
   const ovrBefore = P.ovr;
-  let grow = ri(3, 7) + (avg >= 7.3 ? 1 : 0);
+  let grow = ri(3, 7) + (avg >= 7.3 ? 1 : 0) + (mins >= 1200 ? 1 : mins < 400 ? -1 : 0);
   grow = Math.min(grow, Math.max(0, P.pot - P.ovr));
   P.ovr = clamp(P.ovr + grow, 40, 99);
   P.peak = Math.max(P.peak, P.ovr);
 
-  P.seasons.push({ label: seasonLabel(P.year), age: P.age, club: c.name, youth: true, role: 'Academy', ovr: ovrBefore, change: P.ovr - ovrBefore, apps, goals, assists, cs, avg, caps: 0, ig: 0, honours, events: ev, table: stats.table });
+  P.seasons.push({ label: seasonLabel(P.year), age: P.age, club: c.name, youth: true, role: 'Academy', ovr: ovrBefore, change: P.ovr - ovrBefore, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps: 0, ig: 0, honours, events: ev, table: stats.table });
   P.age++; P.year++;
 
   // Promotion to the first team: possible at any age if you're good enough
   const ready = P.ovr >= c.str - 12 && avg >= 7.0;
   if (ready && Math.random() < clamp(.35 + (avg - 7) * .4 + (P.ovr - (c.str - 12)) * .05, .2, .95)) {
     P.stage = 'senior';
+    P.wentPro = true;
     ev.push(`📈 Promoted to the ${c.name} first team at just ${P.age}!`);
   } else if (P.age >= 18) {
     P.stage = 'senior';
     if (P.ovr >= c.str - 16) {
+      P.wentPro = true;
       ev.push(`📈 Turned 18 and signed your first pro contract with ${c.name}.`);
     } else {
       ev.push(`📄 ${c.name} released you at 18. Time to find a new club.`);
       let offers = genOffers(avg);
       if (!offers.length) offers = [...CLUBS].filter(x => x !== c).sort((a, b) => a.str - b.str).slice(0, 3).map(club => ({ club }));
-      P.offers = offers.map(o => ({ ...o, fee: 0 }));
+      P.offers = offers.map(o => ({ ...o, fee: 0 })).concat(collegeOffers(avg));
       P.released = true;
     }
   }
@@ -383,6 +399,7 @@ function renderAcademyPick(p) {
 }
 
 // ---------- match-by-match seasons ----------
+const SEASON_LENGTH = { youth: 25, senior: 38 };
 let viewSeason = null; // which past season's table is shown
 
 function simSeason() { startSeason(); }
@@ -390,19 +407,31 @@ function simSeason() { startSeason(); }
 function startSeason() {
   const c = P.club, youth = P.stage === 'academy', off = youth ? 22 : 0;
   const teams = CLUBS.filter(x => x.league === c.league).map(x => ({ name: x.name, str: x.str - off }));
-  const gap = P.ovr - (c.str - off);
-  const role = youth ? 'Academy' : gap >= -3 ? 'Starter' : gap >= -9 ? 'Rotation' : 'Bench';
+  const teamStr = c.str - off;
+  const gap = P.ovr - teamStr;
   P.cur = {
-    youth, role, gap, teams, rounds: makeFixtures(teams.map(t => t.name)), round: 0,
+    youth, gap, teamStr, teams, role: roleFor(gap, youth),
+    rounds: buildSchedule(teams.map(t => t.name), youth ? SEASON_LENGTH.youth : SEASON_LENGTH.senior),
+    round: 0,
     table: Object.fromEntries(teams.map(t => [t.name, { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }])),
-    apps: 0, goals: 0, assists: 0, cs: 0, ratings: [], injured: 0, injuries: 0, last: null,
+    apps: 0, starts: 0, mins: 0, goals: 0, assists: 0, cs: 0, shots: 0, yel: 0, red: 0, motm: 0,
+    ratings: [], injured: 0, injuries: 0, suspended: 0, last: null, form: [],
   };
   viewSeason = null;
   render();
 }
 
-// Double round-robin (circle method): everyone plays everyone home and away
-function makeFixtures(names) {
+const roleFor = (gap, youth) => youth ? 'Academy' : gap >= 1 ? 'Key player' : gap >= -4 ? 'Starter' : gap >= -9 ? 'Rotation' : gap >= -15 ? 'Squad player' : 'Fringe';
+
+// Double round-robin, then trimmed or extended so the player always gets the same number of matchdays
+function buildSchedule(names, target) {
+  const base = roundRobin(names);
+  let rounds = base.slice();
+  while (rounds.length < target) rounds = rounds.concat(shuffle(base.slice()));
+  return rounds.slice(0, target);
+}
+
+function roundRobin(names) {
   const t = shuffle(names); if (t.length % 2) t.push(null);
   const n = t.length, half = [];
   for (let r = 0; r < n - 1; r++) {
@@ -414,7 +443,7 @@ function makeFixtures(names) {
     half.push(round);
     t.splice(1, 0, t.pop());
   }
-  return half.concat(half.map(r => r.map(([a, b]) => [b, a])));
+  return half.concat(half.map(r => r.map(([x, y]) => [y, x])));
 }
 
 function poisson(l) { let k = 0, p = 1; const L = Math.exp(-l); do { k++; p *= Math.random(); } while (p > L); return k - 1; }
@@ -428,42 +457,83 @@ function recordResult(T, h, a, gh, ga) {
 const sortTable = T => Object.entries(T).map(([name, r]) => ({ name, ...r }))
   .sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || x.name.localeCompare(y.name));
 
+// How likely the manager is to pick you, based on how your rating compares to the team's
+function selectionOdds(gap, youth) {
+  const sig = x => 1 / (1 + Math.exp(-x));
+  const start = clamp(0.03 + 0.95 * sig((gap + (youth ? 8 : 4)) / 3), 0.01, 0.96);
+  const sub = clamp(0.10 + 0.42 * sig((gap + (youth ? 14 : 9)) / 4), 0.06, 0.55);
+  return { start, sub };
+}
+
 function playOne() {
   const S = P.cur, me = P.club.name, pos = POS[P.pos];
   const strOf = Object.fromEntries(S.teams.map(t => [t.name, t.str]));
-  let plays = false, started = false, wasInjured = false;
-  if (S.injured > 0) { S.injured--; wasInjured = true; }
+  const odds = selectionOdds(S.gap, S.youth);
+  let status = 'bench', mins = 0;
+  if (S.injured > 0) { S.injured--; status = 'injured'; }
+  else if (S.suspended > 0) { S.suspended--; status = 'suspended'; }
   else {
-    const pStart = S.youth ? .85 : { Starter: .88, Rotation: .45, Bench: .08 }[S.role];
-    const pSub = S.youth ? .1 : { Starter: .08, Rotation: .3, Bench: .3 }[S.role];
-    const r = Math.random(); started = r < pStart; plays = r < pStart + pSub;
+    const r = Math.random();
+    if (r < odds.start) { status = 'start'; mins = Math.random() < .3 ? ri(55, 85) : 90; }
+    else if (r < odds.start + odds.sub) { status = 'sub'; mins = ri(7, 35); }
   }
+  const played = mins > 0;
+
   let mine = null;
   for (const [h, a] of S.rounds[S.round]) {
     let sh = strOf[h], sa = strOf[a];
-    if (started && (h === me || a === me)) { const boost = clamp(S.gap, -6, 12) * .25; if (h === me) sh += boost; else sa += boost; }
+    if (status === 'start' && (h === me || a === me)) {
+      const boost = clamp(S.gap, -4, 10) * .22;
+      if (h === me) sh += boost; else sa += boost;
+    }
     const d = (sh - sa) / 10;
-    const gh = poisson(1.35 * Math.exp(d * .9) + .2), ga = poisson(1.35 * Math.exp(-d * .9));
+    const gh = poisson(1.32 * Math.exp(d * .85) + .22), ga = poisson(1.32 * Math.exp(-d * .85));
     recordResult(S.table, h, a, gh, ga);
     if (h === me || a === me) mine = { h, a, gh, ga };
   }
+
   if (mine) {
     const home = mine.h === me, gf = home ? mine.gh : mine.ga, ga = home ? mine.ga : mine.gh;
-    let g = 0, as = 0, cs = false, rating = null;
-    if (plays) {
-      const mins = started ? 1 : .35;
-      const lvl = S.youth ? clamp((P.ovr - 40) / 30, .2, 1.5) : clamp((P.ovr - 50) / 38, .15, 1.4);
-      for (let i = 0; i < gf; i++) {
-        const x = Math.random();
-        if (x < clamp(pos.g * lvl * mins / 1.3, 0, .7)) g++;
-        else if (x < clamp((pos.g + pos.a) * lvl * mins / 1.3, 0, .9)) as++;
-      }
-      cs = !!pos.cs && ga === 0 && started;
-      rating = +clamp(6.6 + clamp((P.ovr - strOf[me]) / 18, -1, 1.2) + g * .9 + as * .5 + (cs ? .5 : 0) + (gf > ga ? .3 : gf < ga ? -.3 : 0) + rnd(-.5, .5), 4.5, 10).toFixed(1);
-      S.apps++; S.goals += g; S.assists += as; if (cs) S.cs++; S.ratings.push(rating);
-      if (Math.random() < .007) { S.injured = ri(2, 8); S.injuries++; }
+    const share = mins / 90;
+    const lvl = S.youth ? clamp((P.ovr - 38) / 28, .2, 1.6) : clamp((P.ovr - 48) / 36, .15, 1.5);
+    const events = [];
+    const minute = () => ri(status === 'sub' ? 90 - mins + 1 : 1, status === 'start' ? mins : 90);
+    let g = 0, as = 0, shots = 0, yel = 0, red = 0;
+
+    // your side's goals: were you involved?
+    for (let i = 0; i < gf; i++) {
+      const m = ri(1, 90);
+      const onPitch = status === 'start' ? m <= mins : m >= 90 - mins;
+      const x = Math.random();
+      if (onPitch && x < clamp(pos.g * lvl * .78, 0, .62)) { g++; events.push([m, `⚽ You scored (${g > 1 ? 'again' : 'assisted by a teammate'})`]); }
+      else if (onPitch && x < clamp((pos.g + pos.a) * lvl * .8, 0, .85)) { as++; events.push([m, '🅰️ You assisted the goal']); }
+      else events.push([m, `Goal for ${me}`]);
     }
-    S.last = { opp: home ? mine.a : mine.h, home, gf, ga, plays, started, g, as, rating, wasInjured, md: S.round + 1 };
+    for (let i = 0; i < ga; i++) events.push([ri(1, 90), `Goal for ${home ? mine.a : mine.h}`]);
+
+    if (played) {
+      shots = g + poisson(clamp(pos.g * 5.5 * lvl * share, 0, 5));
+      if (Math.random() < (pos.cs || P.pos === 'CDM' ? .16 : .09) * share * 1.6) { yel = 1; events.push([minute(), '🟨 Yellow card']); }
+      if (Math.random() < .0022 * share * 2) { red = 1; S.suspended = ri(1, 3); events.push([minute(), `🟥 Sent off — ${S.suspended} match ban`]); }
+      const cs = !!pos.cs && ga === 0 && mins >= 60;
+      let rating = 6.55 + clamp((P.ovr - S.teamStr) / 18, -1, 1.2)
+        + g * (1.05 - pos.g * .5) + as * .55 + (cs ? .45 : 0)
+        + (gf > ga ? .25 : gf < ga ? -.3 : 0) - yel * .2 - red * 1.4
+        + (pos.cs ? -Math.max(0, ga - 1) * .22 : 0) + rnd(-.45, .45);
+      if (mins < 25) rating = 6.5 + (rating - 6.5) * .5;
+      rating = +clamp(rating, 4.2, 10).toFixed(1);
+      const motm = rating >= 8.4 && mins >= 60 && gf >= ga;
+      S.apps++; S.mins += mins; S.goals += g; S.assists += as; S.shots += shots;
+      S.yel += yel; S.red += red; if (cs) S.cs++; if (status === 'start') S.starts++;
+      if (motm) S.motm++;
+      S.ratings.push(rating);
+      if (Math.random() < .006 * (1 + share)) { S.injured = ri(2, 9); S.injuries++; }
+      S.last = { opp: home ? mine.a : mine.h, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating, md: S.round + 1, events: events.sort((x, y) => x[0] - y[0]) };
+    } else {
+      S.last = { opp: home ? mine.a : mine.h, home, gf, ga, status, mins: 0, md: S.round + 1, events: events.sort((x, y) => x[0] - y[0]) };
+    }
+    S.form.push(gf > ga ? 'W' : gf < ga ? 'L' : 'D');
+    if (S.form.length > 6) S.form.shift();
   }
   S.round++;
 }
@@ -476,7 +546,11 @@ function finishSeason() {
   const table = sortTable(S.table);
   const rank = table.findIndex(r => r.name === P.club.name) + 1;
   const avg = S.ratings.length ? +(S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length).toFixed(2) : 0;
-  const stats = { apps: S.apps, goals: S.goals, assists: S.assists, cs: S.cs, avg, rank, role: S.role, injuries: S.injuries, table };
+  const stats = {
+    apps: S.apps, starts: S.starts, mins: S.mins, goals: S.goals, assists: S.assists, cs: S.cs,
+    shots: S.shots, yel: S.yel, red: S.red, motm: S.motm, avg, rank, role: S.role,
+    injuries: S.injuries, table,
+  };
   if (S.youth) finishAcademy(stats); else finishSenior(stats);
 }
 
@@ -484,24 +558,31 @@ function renderMatchday(p) {
   const S = P.cur, pos = POS[P.pos], L = S.last, total = S.rounds.length;
   const name = P.club.name + (S.youth ? ' Academy' : '');
   const avg = S.ratings.length ? (S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length).toFixed(2) : '—';
-  let match = '<p class="muted">The season is about to kick off.</p>';
+  const odds = selectionOdds(S.gap, S.youth);
+  let match = `<p class="muted">Kick-off is here. You're rated ${P.ovr} against a squad rated ${Math.round(S.teamStr)} — the manager sees you as a ${S.role.toLowerCase()}.</p>`;
   if (L) {
     const res = L.gf > L.ga ? 'W' : L.gf < L.ga ? 'L' : 'D';
-    const you = L.wasInjured ? 'Out injured' : !L.plays ? 'Unused / not in squad'
-      : `${L.started ? 'Started' : 'Came off the bench'} · Rating <b>${L.rating}</b>${L.g ? ` · ⚽ ${L.g}` : ''}${L.as ? ` · 🅰️ ${L.as}` : ''}`;
+    const you = L.status === 'injured' ? '🤕 Out injured' : L.status === 'suspended' ? '🚫 Suspended'
+      : L.status === 'bench' ? 'Unused substitute'
+      : `${L.status === 'start' ? 'Started' : 'Substitute'} · ${L.mins}' · Rating <b>${L.rating}</b>${L.motm ? ' · 🏅 MOTM' : ''}`;
+    const line = [L.g && `⚽ ${L.g}`, L.as && `🅰️ ${L.as}`, L.shots && `${L.shots} shots`, L.cs && '🧱 Clean sheet', L.yel && '🟨', L.red && '🟥'].filter(Boolean).join(' · ');
     match = `<div class="match"><span class="res res-${res}">${res}</span>
       <div><div class="score">${L.home ? `${name} <b>${L.gf}–${L.ga}</b> ${L.opp}` : `${L.opp} <b>${L.ga}–${L.gf}</b> ${name}`}</div>
-      <div class="muted">Matchday ${L.md} · ${you}</div></div></div>`;
+      <div class="muted">Matchday ${L.md} · ${you}</div>${line ? `<div class="muted">${line}</div>` : ''}</div></div>
+      ${L.events.length ? `<ul class="timeline">${L.events.map(([m, t]) => `<li><span>${m}'</span>${t}</li>`).join('')}</ul>` : ''}`;
   }
   p.innerHTML = `<h3>${seasonLabel(P.year)} · ${name} <span class="muted">(${S.role})</span></h3>
-    <p class="muted">Matchday ${S.round} of ${total}${S.injured ? ` · 🤕 Injured for ${S.injured} more match${S.injured > 1 ? 'es' : ''}` : ''}</p>
+    <p class="muted">Matchday ${S.round} of ${total}${S.injured ? ` · 🤕 injured for ${S.injured} more` : ''}${S.suspended ? ` · 🚫 banned for ${S.suspended} more` : ''}
+      · starts ${Math.round(odds.start * 100)}% of the time${S.form.length ? ` · form ${S.form.join('')}` : ''}</p>
     ${match}
     <div class="tiles">
-      <div class="tile"><b>${S.apps}</b><span>Apps</span></div>
+      <div class="tile"><b>${S.apps}</b><span>Apps (${S.starts} st)</span></div>
+      <div class="tile"><b>${S.mins}</b><span>Minutes</span></div>
       <div class="tile"><b>${S.goals}</b><span>Goals</span></div>
       <div class="tile"><b>${S.assists}</b><span>Assists</span></div>
       ${pos.cs ? `<div class="tile"><b>${S.cs}</b><span>Clean sheets</span></div>` : ''}
       <div class="tile"><b>${avg}</b><span>Avg rating</span></div>
+      <div class="tile"><b>${S.motm}</b><span>MOTM</span></div>
     </div>
     <div class="actions"><button id="nextBtn" class="primary">Play next match</button><button id="restBtn" class="ghost">Sim to end of season</button></div>`;
   $('#nextBtn').onclick = playMatch;
@@ -530,7 +611,7 @@ function finishSenior(stats) {
   if (P.note) { ev.push(P.note); P.note = null; }
 
   // season stats come from the matches you played
-  const { apps, goals, assists, cs, avg, rank, role } = stats;
+  const { apps, goals, assists, cs, avg, rank, role, mins } = stats;
   const gap = P.ovr - c.str;
   if (stats.injuries) {
     ev.push('🤕 Injuries kept you out for a spell this season.');
@@ -585,7 +666,8 @@ function finishSenior(stats) {
 
   // record
   const t = P.totals;
-  t.apps += apps; t.goals += goals; t.assists += assists; t.cs += cs; t.caps += caps; t.intlGoals += ig;
+  t.apps += apps; t.mins += mins; t.goals += goals; t.assists += assists; t.cs += cs; t.caps += caps; t.intlGoals += ig;
+  t.motm += stats.motm; t.yel += stats.yel; t.red += stats.red;
   const ovrBefore = P.ovr;
 
   // progression
@@ -596,24 +678,56 @@ function finishSenior(stats) {
   else if (P.age <= 30) grow = ri(-2, 1);
   else if (P.age <= 33) grow = ri(-4, 0);
   else grow = ri(-6, -2);
-  if (role === 'Starter' && P.age <= 24) grow += 1;
-  if (role === 'Bench' && P.age <= 23) grow -= 1;
+  if (P.age <= 24 && mins >= 1800) grow += 1;
+  if (P.age <= 23 && mins < 600) grow -= 1;
   if (grow > 0) grow = Math.min(grow, Math.max(0, P.pot - P.ovr));
   P.ovr = clamp(P.ovr + grow, 40, 99);
   P.peak = Math.max(P.peak, P.ovr);
 
-  P.seasons.push({ label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: ovrBefore, change: P.ovr - ovrBefore, apps, goals, assists, cs, avg, caps, ig, honours, events: ev, table: stats.table });
+  P.seasons.push({ label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: ovrBefore, change: P.ovr - ovrBefore, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
 
+  if (isCollege(c)) {
+    P.collegeYears = (P.collegeYears || 0) + 1;
+    const done = P.collegeYears >= 4 || P.age >= 22;
+    if (done) {
+      ev.push(`🎓 ${P.collegeYears === 4 ? 'Finished your four years' : 'Aged out'} at ${c.name}. Time to turn pro.`);
+      P.college = false;
+      P.leavingCollege = true;
+    }
+  }
   P.age++; P.year++;
   P.forcedRetire = P.age >= 40 || (P.age >= 34 && P.ovr < 64);
-  P.offers = P.forcedRetire ? [] : genOffers(avg);
+  if (P.leavingCollege) {
+    P.leavingCollege = false;
+    P.club = null;
+    let pro = genOffers(avg);
+    if (!pro.length) pro = shuffle(CLUBS.filter(c => !isCollege(c) && Math.abs(c.str - P.ovr) <= 6)).slice(0, 3).map(club => ({ club, fee: 0 }));
+    P.offers = pro;
+    P.mustMove = true;
+  } else {
+    P.offers = P.forcedRetire ? [] : genOffers(avg).concat(collegeOffers(avg));
+  }
   render();
+}
+
+// ---------- NCAA Division I ----------
+// Amateur college soccer: ages 18-21, max 4 years, no wages or market value.
+// Americans who haven't turned pro get the most offers; foreign players get fewer.
+function collegeOffers(avg) {
+  if (P.collegeYears >= 4 || P.age < 18 || P.age > 21) return [];
+  const usa = P.nation.name === 'USA';
+  // Most offers: an American who hasn't turned pro yet. Fewest: a foreign player already signed pro.
+  const n = P.college ? 1 : usa ? (P.wentPro ? 1 : ri(3, 5)) : (P.wentPro ? 0 : ri(1, 2));
+  if (!n) return [];
+  const pool = CLUBS.filter(c => isCollege(c) && c !== P.club && Math.abs(c.str - (58 + (P.ovr - 55) * .35)) <= 6);
+  return shuffle(pool.length ? pool : CLUBS.filter(c => isCollege(c) && c !== P.club))
+    .slice(0, n).map(club => ({ club, fee: 0, college: true }));
 }
 
 function genOffers(avg) {
   if (Math.random() < .2) return [];
   const lo = P.ovr - 7, hi = P.ovr + (avg >= 7.4 ? 6 : 3);
-  let pool = CLUBS.filter(c => c !== P.club && c.str >= lo && c.str <= hi);
+  let pool = CLUBS.filter(c => c !== P.club && !isCollege(c) && c.str >= lo && c.str <= hi);
   if (P.age >= 31) pool = pool.concat(CLUBS.filter(c => c !== P.club && ['MLS', 'Saudi Pro League'].includes(c.league)));
   pool = [...new Set(shuffle(pool))].slice(0, ri(1, 3));
   return pool.map(club => ({ club, fee: P.age >= 33 ? 0 : value() * rnd(.85, 1.35) }));
@@ -621,9 +735,17 @@ function genOffers(avg) {
 
 function takeOffer(i) {
   const o = P.offers[i];
-  P.note = `✍️ Signed for ${o.club.name}${o.fee ? ` in a ${money(o.fee)} transfer` : ' on a free transfer'}.`;
+  if (o.college) {
+    P.college = true;
+    P.note = `🎓 Committed to ${o.club.name} on a scholarship — amateur, no wages.`;
+  } else {
+    P.college = false;
+    if (P.age >= 18) P.wentPro = true;
+    P.note = `✍️ Signed for ${o.club.name}${o.fee ? ` in a ${money(o.fee)} transfer` : ' on a free transfer'}.`;
+  }
   P.club = o.club;
   P.released = false;
+  P.mustMove = false;
   simSeason();
 }
 
@@ -646,13 +768,15 @@ function render() {
     <div class="meta"><span class="flag">${P.nation.flag}</span>${P.nation.name} · Age ${P.age}</div>
     <dl>
       <div><dt>Club</dt><dd>${P.retired ? 'Retired' : !c ? 'Unsigned' : `<span class="club-cell">${badge(c)}${c.name}${P.stage === 'academy' ? ' Academy' : ''}</span>`}</dd></div>
-      <div><dt>League</dt><dd>${P.retired || !c ? '—' : P.stage === 'academy' ? 'Academy' : c.league}</dd></div>
+      <div><dt>League</dt><dd>${P.retired || !c ? '—' : P.stage === 'academy' ? 'Academy' : isCollege(c) ? `${c.league} (yr ${P.collegeYears + 1}/4)` : c.league}</dd></div>
       <div><dt>Potential</dt><dd>${potLabel()}</dd></div>
-      <div><dt>Market value</dt><dd>${P.retired ? '—' : money(value())}</dd></div>
+      <div><dt>Market value</dt><dd>${P.retired ? '—' : isCollege(c) ? 'Amateur (no wage)' : money(value())}</dd></div>
       <div><dt>Appearances</dt><dd>${t.apps}</dd></div>
+      <div><dt>Minutes played</dt><dd>${t.mins.toLocaleString()}</dd></div>
       <div><dt>Goals / Assists</dt><dd>${t.goals} / ${t.assists}</dd></div>
       ${pos.cs ? `<div><dt>Clean sheets</dt><dd>${t.cs}</dd></div>` : ''}
       <div><dt>Caps (goals)</dt><dd>${t.caps} (${t.intlGoals})</dd></div>
+      <div><dt>Man of the match</dt><dd>${t.motm}</dd></div>
     </dl>`;
 
   renderPanel();
@@ -673,7 +797,8 @@ function renderPanel() {
     const ch = last.change > 0 ? `<b class="up">+${last.change}</b>` : last.change < 0 ? `<b class="down">${last.change}</b>` : '<b>0</b>';
     html += `<h3>${last.label} · ${last.club}${last.youth ? ' Academy' : ''} <span class="muted">(${last.role})</span></h3>
       <div class="tiles">
-        <div class="tile"><b>${last.apps}</b><span>Apps</span></div>
+        <div class="tile"><b>${last.apps}</b><span>Apps (${last.starts} st)</span></div>
+        <div class="tile"><b>${last.mins}</b><span>Minutes</span></div>
         <div class="tile"><b>${last.goals}</b><span>Goals</span></div>
         <div class="tile"><b>${last.assists}</b><span>Assists</span></div>
         ${pos.cs ? `<div class="tile"><b>${last.cs}</b><span>Clean sheets</span></div>` : ''}
@@ -694,20 +819,23 @@ function renderPanel() {
     html += `<p class="muted">Your body is telling you it's time. No clubs are calling anymore.</p>
       <div class="actions"><button id="retireBtn" class="primary">Retire</button></div>`;
   } else {
+    if (P.mustMove) {
+      html += `<p class="muted">Your college eligibility is over — pick your first professional club:</p>`;
+    }
     if (P.offers.length) {
-      html += `<p class="muted">Transfer offers on the table:</p><div class="offers">${P.offers.map((o, i) => `
+      html += `<p class="muted">${P.mustMove ? '' : 'Transfer offers on the table:'}</p><div class="offers">${P.offers.map((o, i) => `
         <button class="offer" data-i="${i}"><strong class="club-cell">${badge(o.club)}${o.club.name}</strong><span>${o.club.league} · Team rating ${o.club.str}</span>
-        <span>${o.fee ? `Fee: ${money(o.fee)}` : 'Free transfer'}</span><em>Sign & play season →</em></button>`).join('')}</div>`;
+        <span>${o.college ? 'Scholarship · amateur, no wage' : o.fee ? `Fee: ${money(o.fee)}` : 'Free transfer'}</span><em>${o.college ? 'Commit & play season →' : 'Sign & play season →'}</em></button>`).join('')}</div>`;
     } else if (last) {
       html += '<p class="muted">No transfer offers this summer.</p>';
     }
-    html += `<div class="actions"><button id="simBtn" class="primary">${last ? `Stay at ${P.club.name} & play season` : 'Kick off first season'}</button>
+    html += `<div class="actions">${P.mustMove ? '' : `<button id="simBtn" class="primary">${last ? `Stay at ${P.club.name}${isCollege(P.club) ? ` (yr ${P.collegeYears + 1}/4)` : ''} & play season` : 'Kick off first season'}</button>`}
       ${P.age >= 30 ? '<button id="retireBtn" class="ghost">Retire</button>' : ''}</div>`;
   }
   html += '</div>';
   p.innerHTML = html;
 
-  const sim = $('#simBtn'); if (sim) { if (P.released) sim.remove(); else sim.onclick = simSeason; }
+  const sim = $('#simBtn'); if (sim) { if (P.released || P.mustMove) sim.remove(); else sim.onclick = simSeason; }
   const ret = $('#retireBtn'); if (ret) ret.onclick = retire;
   p.querySelectorAll('.offer').forEach(b => b.onclick = () => takeOffer(+b.dataset.i));
 }
@@ -721,9 +849,9 @@ function renderTrophies() {
 
 function renderHistory() {
   const cs = POS[P.pos].cs;
-  const rows = P.seasons.map((s, i) => `<tr class="${s.table ? 'clickable' : ''}${i === viewSeason ? ' viewing' : ''}" data-s="${i}"><td>${s.label}</td><td>${s.age}</td><td><span class="club-cell">${badge(clubByName(s.club))}${s.club}${s.youth ? ' Academy' : ''}</span></td><td>${s.ovr}</td><td>${s.apps}</td><td>${s.goals}</td><td>${s.assists}</td>${cs ? `<td>${s.cs}</td>` : ''}<td>${s.avg}</td><td>${s.caps}</td><td class="hon">${s.honours.join(', ')}</td></tr>`).join('');
-  $('#history').innerHTML = `<thead><tr><th>Season</th><th>Age</th><th>Club</th><th>OVR</th><th>Apps</th><th>G</th><th>A</th>${cs ? '<th>CS</th>' : ''}<th>Avg</th><th>Caps</th><th>Honours</th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="11" class="muted">No seasons played yet.</td></tr>`}</tbody>`;
+  const rows = P.seasons.map((s, i) => `<tr class="${s.table ? 'clickable' : ''}${i === viewSeason ? ' viewing' : ''}" data-s="${i}"><td>${s.label}</td><td>${s.age}</td><td><span class="club-cell">${badge(clubByName(s.club))}${s.club}${s.youth ? ' Academy' : ''}</span></td><td>${s.ovr}</td><td>${s.apps}</td><td>${s.mins}</td><td>${s.goals}</td><td>${s.assists}</td>${cs ? `<td>${s.cs}</td>` : ''}<td>${s.avg}</td><td>${s.caps}</td><td class="hon">${s.honours.join(', ')}</td></tr>`).join('');
+  $('#history').innerHTML = `<thead><tr><th>Season</th><th>Age</th><th>Club</th><th>OVR</th><th>Apps</th><th>Mins</th><th>G</th><th>A</th>${cs ? '<th>CS</th>' : ''}<th>Avg</th><th>Caps</th><th>Honours</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="12" class="muted">No seasons played yet.</td></tr>`}</tbody>`;
   $('#history').querySelectorAll('tr.clickable').forEach(tr => tr.onclick = () => { viewSeason = +tr.dataset.s; renderTable(); renderHistory(); });
 }
 
@@ -740,6 +868,7 @@ function renderEnding() {
     <div class="tiles">
       <div class="tile"><b>${P.peak}</b><span>Peak OVR</span></div>
       <div class="tile"><b>${t.apps}</b><span>Apps</span></div>
+      <div class="tile"><b>${t.mins.toLocaleString()}</b><span>Minutes</span></div>
       <div class="tile"><b>${t.goals}</b><span>Goals</span></div>
       <div class="tile"><b>${t.assists}</b><span>Assists</span></div>
       <div class="tile"><b>${t.caps}</b><span>Caps</span></div>
