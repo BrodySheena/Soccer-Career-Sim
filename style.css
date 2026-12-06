@@ -241,3 +241,24 @@ input.err{border-color:#f87171}
 .sr-grid u.up{color:var(--green)}.sr-grid u.down{color:#f87171}
 .sr-hon{color:var(--gold);font-size:.8rem;margin-top:8px}
 .sr-tbl{margin-top:10px;width:100%;font-size:.82rem;padding:8px}
+
+input[type=range]{width:100%;accent-color:var(--green);background:none;border:none;padding:0}
+#startOvrVal{color:var(--green);font-size:1rem}
+.terms b{color:var(--green)}
+.offer u.tag{text-decoration:none;background:#2f6fe4;color:#fff;font-size:.6rem;padding:2px 6px;border-radius:6px;vertical-align:middle;letter-spacing:.5px;text-transform:uppercase}
+
+.aw-h{margin-bottom:10px}
+.aw-mvp{background:#2a2410;border:1px solid #5c4a12;color:#ffe9a8;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:.9rem}
+#awardBody h4{margin:16px 0 8px;color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.aw-head,.aw-row{display:grid;grid-template-columns:26px 1fr 34px 30px 30px 52px;gap:8px;align-items:center;padding:6px 8px}
+.aw-head{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.6px}
+.aw-row{background:#0d1526;border:1px solid var(--line);border-radius:8px;margin-bottom:4px;font-size:.86rem}
+.aw-row.me{background:#123222;border-color:var(--green)}
+.aw-n{color:var(--muted);text-align:center}
+.aw-who b{display:block;font-size:.9rem}
+.aw-who small{color:var(--muted);font-size:.72rem}
+.aw-s{text-align:center;font-variant-numeric:tabular-nums}
+.aw-r{text-align:center;font-weight:700;border-radius:6px;padding:4px 0;font-size:.8rem}
+.aw-r.hi{background:#4caf7d;color:#06220f}.aw-r.mid{background:#e0984a;color:#241404}.aw-r.lo{background:#c86a62;color:#2a0b08}
+.sr-btns{display:flex;gap:8px;margin-top:10px}
+.sr-btns button{flex:1;font-size:.8rem;padding:8px}

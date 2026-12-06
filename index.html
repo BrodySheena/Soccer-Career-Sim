@@ -17,6 +17,10 @@
     <label>Name<input id="name" maxlength="30" placeholder="Your player's name" required>
       <small id="nameWarn" class="warn" hidden>Give your player a name to start.</small></label>
     <div class="field-label">Nationality<div class="dd" id="nationPicker"></div></div>
+    <div class="field-label">Starting overall <b id="startOvrVal">52</b>
+      <input id="startOvr" type="range" min="40" max="70" value="52" step="1">
+      <small class="muted">Lower means a tougher climb. Higher means bigger academies come calling early.</small>
+    </div>
     <div class="field-label">Position</div>
     <div id="positions" class="pos-grid"></div>
     <button id="start" class="primary big">Start Career</button>
