@@ -94,6 +94,42 @@ const NATIONS = [
   ['American Samoa',44,'OFC','as'],['Cook Islands',46,'OFC','ck'],['Fiji',57,'OFC','fj'],['New Caledonia',56,'OFC','nc'],['New Zealand',68,'OFC','nz'],['Papua New Guinea',53,'OFC','pg'],['Samoa',48,'OFC','ws'],['Solomon Islands',55,'OFC','sb'],['Tahiti',55,'OFC','pf'],['Tonga',46,'OFC','to'],['Vanuatu',53,'OFC','vu'],
 ].map(([name, str, confed, cc]) => ({ name, str, confed, flag: flagOf(name, cc) }));
 
+
+// ---------- club badges ----------
+// Looks for logos/<club-slug>.png; falls back to an initials badge.
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const initials = name => {
+  const words = name.replace(/[^A-Za-zÀ-ÿ ]/g, '').split(' ').filter(Boolean);
+  return (words.length === 1 ? words[0][0] : words[0][0] + words[1][0]).toUpperCase();
+};
+// Club colours: [primary, secondary?]. One colour = solid circle, two = split circle.
+const CLUB_COLORS = {
+  'Real Madrid': ['#FFFFFF', '#FEBE10'], 'Barcelona': ['#A50044', '#004D98'], 'Atlético Madrid': ['#CB3524', '#FFFFFF'], 'Villarreal': ['#FFE667', '#005187'], 'Real Betis': ['#00954C', '#FFFFFF'], 'Real Sociedad': ['#0067B1', '#FFFFFF'], 'Sevilla': ['#FFFFFF', '#D71920'],
+  'Manchester City': ['#6CABDD', '#FFFFFF'], 'Liverpool': ['#C8102E'], 'Arsenal': ['#EF0107', '#FFFFFF'], 'Chelsea': ['#034694'], 'Manchester United': ['#DA291C', '#000000'], 'Newcastle': ['#241F20', '#FFFFFF'], 'Tottenham': ['#FFFFFF', '#132257'], 'Aston Villa': ['#670E36', '#95BFE5'], 'Brighton': ['#0057B8', '#FFFFFF'], 'Crystal Palace': ['#1B458F', '#C4122E'], 'West Ham': ['#7A263A', '#1BB1E7'], 'Sunderland': ['#EB172B', '#FFFFFF'],
+  'Bayern Munich': ['#DC052D', '#FFFFFF'], 'Bayer Leverkusen': ['#E32221', '#000000'], 'Borussia Dortmund': ['#FDE100', '#000000'], 'RB Leipzig': ['#FFFFFF', '#DD0741'], 'Eintracht Frankfurt': ['#000000', '#E1000F'], 'Stuttgart': ['#FFFFFF', '#E32219'], 'Hamburger SV': ['#0A3F86', '#FFFFFF'],
+  'Inter': ['#0068A8', '#000000'], 'Napoli': ['#12A0D7'], 'AC Milan': ['#FB090B', '#000000'], 'Juventus': ['#000000', '#FFFFFF'], 'Atalanta': ['#1E71B8', '#000000'], 'Roma': ['#8E1F2F', '#F0BC42'], 'Lazio': ['#87D8F7', '#FFFFFF'],
+  'Paris Saint-Germain': ['#004170', '#DA291C'], 'Monaco': ['#E7112B', '#FFFFFF'], 'Marseille': ['#FFFFFF', '#2FAEE0'], 'Lille': ['#E01E13', '#24215B'], 'Lyon': ['#FFFFFF', '#1D3C8F'],
+  'Benfica': ['#E83030', '#FFFFFF'], 'Porto': ['#00428C', '#FFFFFF'], 'Sporting CP': ['#008057', '#FFFFFF'], 'Braga': ['#E03A3E', '#FFFFFF'],
+  'PSV': ['#ED1C24', '#FFFFFF'], 'Ajax': ['#FFFFFF', '#D2122E'], 'Feyenoord': ['#E30613', '#FFFFFF'], 'AZ Alkmaar': ['#E10014', '#FFFFFF'],
+  'Celtic': ['#018749', '#FFFFFF'], 'Rangers': ['#1B458F', '#FFFFFF'], 'Aberdeen': ['#E2001A'],
+  'Galatasaray': ['#A90432', '#FDB912'], 'Fenerbahçe': ['#FFED00', '#163962'], 'Beşiktaş': ['#000000', '#FFFFFF'],
+  'Club Brugge': ['#0067CE', '#000000'], 'Anderlecht': ['#4F2D7F', '#FFFFFF'], 'Genk': ['#0054A6', '#FFFFFF'],
+  'RB Salzburg': ['#FFFFFF', '#D00434'], 'Sturm Graz': ['#000000', '#FFFFFF'], 'Rapid Wien': ['#00843D', '#FFFFFF'],
+  'Southampton': ['#D71920', '#FFFFFF'], 'Ipswich Town': ['#0044A9', '#FFFFFF'], 'Middlesbrough': ['#E11B22', '#FFFFFF'], 'Coventry City': ['#59CBE8', '#FFFFFF'], 'Norwich City': ['#FFF200', '#00A650'], 'Stoke City': ['#E03A3E', '#FFFFFF'],
+  'Schalke 04': ['#004D9D', '#FFFFFF'], 'Hertha Berlin': ['#005CA9', '#FFFFFF'], 'Kaiserslautern': ['#E2001A', '#FFFFFF'],
+  'Inter Miami': ['#F7B5CD', '#231F20'], 'LAFC': ['#000000', '#C39E6D'], 'LA Galaxy': ['#00245D', '#FFD200'], 'Columbus Crew': ['#FEDD00', '#000000'], 'Seattle Sounders': ['#5D9741', '#005595'],
+  'Al Hilal': ['#0D4EA6', '#FFFFFF'], 'Al Nassr': ['#FFD700', '#1E3A8A'], 'Al Ittihad': ['#FFD100', '#000000'],
+  'River Plate': ['#FFFFFF', '#E30613'], 'Boca Juniors': ['#103F79', '#F3B229'], 'Racing Club': ['#6CACE4', '#FFFFFF'],
+  'Flamengo': ['#C4161C', '#000000'], 'Palmeiras': ['#006437', '#FFFFFF'], 'Botafogo': ['#000000', '#FFFFFF'], 'Santos': ['#FFFFFF', '#000000'],
+};
+const clubByName = name => CLUBS.find(c => c.name === name);
+function badge(club, cls = '') {
+  if (!club) return '';
+  const [c1, c2] = CLUB_COLORS[club.name] || ['#334155'];
+  const bg = c2 ? `linear-gradient(90deg, ${c1} 50%, ${c2} 50%)` : c1;
+  return `<span class="badge ${cls}" style="background:${bg}"><span class="ini">${initials(club.name)}</span><img src="logos/${slug(club.name)}.png" alt="" onerror="this.remove()"></span>`;
+}
+
 // ---------- state ----------
 let P = null;
 let chosenPos = 'ST';
@@ -189,7 +225,7 @@ function openLeagues() {
         const clubs = CLUBS.filter(c => c.league === n).sort((a, b) => b.str - a.str);
         const tier = SECOND_TIER[n] ? `2nd division · ${SECOND_TIER[n]}` : 'Top division';
         return `<details class="lg"><summary><strong>${n}</strong><span>${tier} · ${clubs.length} clubs</span></summary>
-          <ul>${clubs.map(c => `<li>${c.name}<b>${c.str}</b></li>`).join('')}</ul></details>`;
+          <ul>${clubs.map(c => `<li><span class="club-cell">${badge(c)}${c.name}</span><b>${c.str}</b></li>`).join('')}</ul></details>`;
       }).join('')}
     </div>`).join('');
   $('#leaguesModal').hidden = false;
@@ -373,7 +409,7 @@ function render() {
     <h2>${esc(P.name)}</h2>
     <div class="meta"><span class="flag">${P.nation.flag}</span>${P.nation.name} · Age ${P.age}</div>
     <dl>
-      <div><dt>Club</dt><dd>${P.retired ? 'Retired' : c.name}</dd></div>
+      <div><dt>Club</dt><dd>${P.retired ? 'Retired' : `<span class="club-cell">${badge(c)}${c.name}</span>`}</dd></div>
       <div><dt>League</dt><dd>${P.retired ? '—' : c.league}</dd></div>
       <div><dt>Potential</dt><dd>${potLabel()}</dd></div>
       <div><dt>Market value</dt><dd>${P.retired ? '—' : money(value())}</dd></div>
@@ -418,7 +454,7 @@ function renderPanel() {
   } else {
     if (P.offers.length) {
       html += `<p class="muted">Transfer offers on the table:</p><div class="offers">${P.offers.map((o, i) => `
-        <button class="offer" data-i="${i}"><strong>${o.club.name}</strong><span>${o.club.league} · Team rating ${o.club.str}</span>
+        <button class="offer" data-i="${i}"><strong class="club-cell">${badge(o.club)}${o.club.name}</strong><span>${o.club.league} · Team rating ${o.club.str}</span>
         <span>${o.fee ? `Fee: ${money(o.fee)}` : 'Free transfer'}</span><em>Sign & play season →</em></button>`).join('')}</div>`;
     } else if (last) {
       html += '<p class="muted">No transfer offers this summer.</p>';
@@ -443,7 +479,7 @@ function renderTrophies() {
 
 function renderHistory() {
   const cs = POS[P.pos].cs;
-  const rows = P.seasons.map(s => `<tr><td>${s.label}</td><td>${s.age}</td><td>${s.club}</td><td>${s.ovr}</td><td>${s.apps}</td><td>${s.goals}</td><td>${s.assists}</td>${cs ? `<td>${s.cs}</td>` : ''}<td>${s.avg}</td><td>${s.caps}</td><td class="hon">${s.honours.join(', ')}</td></tr>`).join('');
+  const rows = P.seasons.map(s => `<tr><td>${s.label}</td><td>${s.age}</td><td><span class="club-cell">${badge(clubByName(s.club))}${s.club}</span></td><td>${s.ovr}</td><td>${s.apps}</td><td>${s.goals}</td><td>${s.assists}</td>${cs ? `<td>${s.cs}</td>` : ''}<td>${s.avg}</td><td>${s.caps}</td><td class="hon">${s.honours.join(', ')}</td></tr>`).join('');
   $('#history').innerHTML = `<thead><tr><th>Season</th><th>Age</th><th>Club</th><th>OVR</th><th>Apps</th><th>G</th><th>A</th>${cs ? '<th>CS</th>' : ''}<th>Avg</th><th>Caps</th><th>Honours</th></tr></thead>
     <tbody>${rows || `<tr><td colspan="11" class="muted">No seasons played yet.</td></tr>`}</tbody>`;
 }
