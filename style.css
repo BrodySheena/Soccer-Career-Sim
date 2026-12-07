@@ -262,3 +262,28 @@ input[type=range]{width:100%;accent-color:var(--green);background:none;border:no
 .aw-r.hi{background:#4caf7d;color:#06220f}.aw-r.mid{background:#e0984a;color:#241404}.aw-r.lo{background:#c86a62;color:#2a0b08}
 .sr-btns{display:flex;gap:8px;margin-top:10px}
 .sr-btns button{flex:1;font-size:.8rem;padding:8px}
+
+.award-pop{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:14px 0 0;padding:16px 18px;border-radius:14px;animation:popIn .55s cubic-bezier(.2,1.2,.3,1) both}
+.award-pop.gold{background:linear-gradient(120deg,#6b5112,#2a2410 55%);border:1px solid #c9a227}
+.award-pop.silver{background:linear-gradient(120deg,#2b3550,#141d2e 55%);border:1px solid #4a5a80}
+.award-pop .trophy{font-size:2.6rem;animation:trophyPop .9s ease-out both;animation-delay:.15s}
+.award-pop h3{font-size:1.1rem;color:#ffe9a8}
+.award-pop.silver h3{color:#cfe0ff}
+.award-pop p{color:var(--muted);font-size:.88rem;margin-top:2px}
+.award-txt{flex:1;min-width:180px}
+.award-pop .shine{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:sweep 2.6s ease-in-out .4s infinite}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes trophyPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes sweep{0%{left:-60%}55%{left:120%}100%{left:120%}}
+@media(prefers-reduced-motion:reduce){.award-pop,.award-pop .trophy,.award-pop .shine{animation:none}}
+
+.next-fx.euro{border-left-color:#4f8df9}
+.euro-box{background:#101b33;border:1px solid #27406b;border-left:3px solid #4f8df9;border-radius:8px;padding:9px 12px;margin:12px 0 0;font-size:.9rem}
+.lt tr.z-ucl td:first-child{box-shadow:inset 3px 0 0 #2f6fe4}
+.lt tr.z-uel td:first-child{box-shadow:inset 3px 0 0 #f0a848}
+.lt tr.z-pro td:first-child{box-shadow:inset 3px 0 0 #22c55e}
+.lt tr.z-rel td:first-child{box-shadow:inset 3px 0 0 #e05252}
+.lt-key{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;color:var(--muted);font-size:.75rem}
+.lt-key span{display:flex;align-items:center;gap:5px}
+.lt-key i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.k-ucl{background:#2f6fe4}.k-uel{background:#f0a848}.k-pro{background:#22c55e}.k-rel{background:#e05252}
