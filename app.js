@@ -57,6 +57,12 @@ const LEAGUES = {
   'Challenger Pro League': { cup: 'Belgian Cup', region: null },
   'Scottish Championship': { cup: 'Scottish Cup', region: null },
   'NCAA Division I': { cup: 'College Cup', region: null, college: true },
+  'Swiss Super League': { cup: 'Swiss Cup', region: 'UEFA' },
+  'Greek Super League': { cup: 'Greek Cup', region: 'UEFA' },
+  'Danish Superliga': { cup: 'Danish Cup', region: 'UEFA' },
+  'Eliteserien': { cup: 'Norwegian Cup', region: 'UEFA' },
+  'Czech First League': { cup: 'Czech Cup', region: 'UEFA' },
+  'Croatian HNL': { cup: 'Croatian Cup', region: 'UEFA' },
 };
 
 const CONFED_CUP = { UEFA: 'Euros', CONMEBOL: 'Copa América', CAF: 'AFCON', AFC: 'Asian Cup', CONCACAF: 'Gold Cup', OFC: 'OFC Nations Cup' };
@@ -91,7 +97,13 @@ const CLUB_DATA = {
   "Liga Portugal 2": [["Torreense", 64, "#00843D", "#FFFFFF"], ["Tondela", 64, "#FFE500", "#000000"], ["AFS", 63, "#FFE500", "#000000"], ["Chaves", 63, "#C8102E", "#003DA5"], ["Portimonense", 63, "#000000", "#FFFFFF"], ["Académica", 63, "#000000", "#FFFFFF"], ["Farense", 63, "#FFFFFF", "#000000"], ["Penafiel", 63, "#C8102E", "#FFE500"], ["Vizela", 62, "#C8102E", "#FFFFFF"], ["Leixões", 62, "#C8102E", "#FFFFFF"], ["Feirense", 62, "#003DA5", "#FFFFFF"], ["Felgueiras", 62, "#003DA5", "#FFFFFF"], ["Amarante", 61, "#C8102E", "#000000"], ["Lusitânia Lourosa", 61, "#FFE500", "#000000"], ["União de Leiria", 62, "#003DA5", "#FFFFFF"], ["Porto B", 63, "#00428C", "#FFFFFF"], ["Benfica B", 63, "#E83030", "#FFFFFF"], ["Sporting CP B", 63, "#008057", "#FFFFFF"]],
   "Challenger Pro League": [["Dender", 62, "#FFE500", "#000000"], ["Lokeren", 62, "#FFE500", "#000000"], ["Beerschot", 62, "#5B2C83", "#FFFFFF"], ["Seraing", 62, "#C8102E", "#00843D"], ["Patro Eisden", 62, "#FFE500", "#003DA5"], ["Lierse", 61, "#FFE500", "#000000"], ["Francs Borains", 61, "#00843D", "#FFFFFF"], ["Eupen", 61, "#000000", "#C8102E"], ["Virton", 61, "#FFE500", "#000000"], ["Hasselt", 61, "#00843D", "#FFFFFF"], ["RWDM", 61, "#FFFFFF", "#000000"], ["Jong Genk", 61, "#0054A6", "#FFFFFF"], ["RSCA Futures", 61, "#4F2D7F", "#FFFFFF"], ["Club NXT", 61, "#0067CE", "#000000"], ["Jong Gent", 61, "#005CA9", "#FFFFFF"]],
   "Scottish Championship": [["Livingston", 61, "#FFE500", "#000000"], ["Partick Thistle", 61, "#C8102E", "#FFE500"], ["Dunfermline", 61, "#000000", "#FFFFFF"], ["Raith Rovers", 60, "#003DA5", "#FFFFFF"], ["Ayr United", 60, "#000000", "#FFFFFF"], ["Greenock Morton", 60, "#003DA5", "#FFFFFF"], ["Arbroath", 60, "#8A1538", "#FFFFFF"], ["Inverness CT", 60, "#003DA5", "#C8102E"], ["Queen's Park", 59, "#000000", "#FFFFFF"], ["Stenhousemuir", 59, "#C8102E", "#FFFFFF"]],
-  "NCAA Division I": [["Georgetown", 64, "#002147", "#8A8B8C"], ["SMU", 64, "#C8102E", "#002F6C"], ["Clemson", 63, "#F66733", "#522D80"], ["Indiana", 63, "#990000", "#FFFFFF"], ["Akron", 63, "#041E42", "#A89968"], ["Washington", 63, "#4B2E83", "#B7A57A"], ["North Carolina", 63, "#7BAFD4", "#FFFFFF"], ["Notre Dame", 62, "#0C2340", "#C99700"], ["Stanford", 62, "#8C1515", "#FFFFFF"], ["Creighton", 62, "#0000FF", "#FFFFFF"], ["Ohio State", 62, "#BB0000", "#666666"], ["Duke", 62, "#003087", "#FFFFFF"], ["Maryland", 62, "#E03A3E", "#FFD520"], ["Wake Forest", 62, "#9E7E38", "#000000"], ["Virginia", 62, "#232D4B", "#F84C1E"], ["NC State", 61, "#CC0000", "#FFFFFF"], ["Florida State", 61, "#782F40", "#CEB888"], ["Vanderbilt", 61, "#866D4B", "#000000"], ["South Carolina", 61, "#73000A", "#000000"], ["UCLA", 61, "#2D68C4", "#F2A900"]]
+  "NCAA Division I": [["Georgetown", 64, "#002147", "#8A8B8C"], ["SMU", 64, "#C8102E", "#002F6C"], ["Clemson", 63, "#F66733", "#522D80"], ["Indiana", 63, "#990000", "#FFFFFF"], ["Akron", 63, "#041E42", "#A89968"], ["Washington", 63, "#4B2E83", "#B7A57A"], ["North Carolina", 63, "#7BAFD4", "#FFFFFF"], ["Notre Dame", 62, "#0C2340", "#C99700"], ["Stanford", 62, "#8C1515", "#FFFFFF"], ["Creighton", 62, "#0000FF", "#FFFFFF"], ["Ohio State", 62, "#BB0000", "#666666"], ["Duke", 62, "#003087", "#FFFFFF"], ["Maryland", 62, "#E03A3E", "#FFD520"], ["Wake Forest", 62, "#9E7E38", "#000000"], ["Virginia", 62, "#232D4B", "#F84C1E"], ["NC State", 61, "#CC0000", "#FFFFFF"], ["Florida State", 61, "#782F40", "#CEB888"], ["Vanderbilt", 61, "#866D4B", "#000000"], ["South Carolina", 61, "#73000A", "#000000"], ["UCLA", 61, "#2D68C4", "#F2A900"]],
+  "Swiss Super League": [["Young Boys", 70, "#FFE500", "#000000"], ["Basel", 70, "#C8102E", "#003DA5"], ["Servette", 68, "#8A1538", "#FFFFFF"], ["Lugano", 67, "#000000", "#FFFFFF"], ["St. Gallen", 67, "#00843D", "#FFFFFF"], ["Zürich", 66, "#003DA5", "#FFFFFF"], ["Luzern", 66, "#003DA5", "#FFFFFF"], ["Lausanne", 66, "#003DA5", "#FFFFFF"], ["Sion", 65, "#C8102E", "#FFFFFF"], ["Grasshoppers", 65, "#003DA5", "#FFFFFF"], ["Winterthur", 64, "#C8102E", "#FFFFFF"], ["Yverdon", 63, "#00843D", "#FFE500"]],
+  "Greek Super League": [["Olympiacos", 73, "#C8102E", "#FFFFFF"], ["PAOK", 71, "#000000", "#FFFFFF"], ["AEK Athens", 70, "#FFE500", "#000000"], ["Panathinaikos", 70, "#00843D", "#FFFFFF"], ["Aris", 67, "#FFE500", "#000000"], ["Asteras Tripolis", 65, "#FFE500", "#003DA5"], ["Atromitos", 64, "#003DA5", "#FFFFFF"], ["Volos", 64, "#C8102E", "#003DA5"], ["OFI Crete", 64, "#000000", "#FFFFFF"], ["Panserraikos", 63, "#C8102E", "#FFFFFF"], ["Lamia", 63, "#00843D", "#FFFFFF"], ["Levadiakos", 63, "#00843D", "#FFE500"], ["Kallithea", 62, "#C8102E", "#FFFFFF"], ["Panetolikos", 62, "#FFE500", "#003DA5"]],
+  "Danish Superliga": [["Copenhagen", 70, "#FFFFFF", "#003DA5"], ["Midtjylland", 69, "#000000", "#C8102E"], ["Brøndby", 68, "#FFE500", "#003DA5"], ["Nordsjælland", 67, "#FFE500", "#C8102E"], ["AGF", 66, "#FFFFFF", "#003DA5"], ["Silkeborg", 65, "#C8102E", "#FFFFFF"], ["Randers", 65, "#003DA5", "#FFFFFF"], ["Viborg", 64, "#00843D", "#FFFFFF"], ["Lyngby", 64, "#003DA5", "#FFE500"], ["Vejle", 63, "#C8102E", "#FFFFFF"], ["Sønderjyske", 63, "#003DA5", "#FFE500"], ["AaB", 63, "#C8102E", "#FFFFFF"]],
+  "Eliteserien": [["Bodø/Glimt", 70, "#FFE500", "#000000"], ["Brann", 67, "#C8102E", "#FFFFFF"], ["Molde", 67, "#003DA5", "#FFFFFF"], ["Rosenborg", 66, "#000000", "#FFFFFF"], ["Viking", 65, "#003DA5", "#FFFFFF"], ["Lillestrøm", 64, "#FFE500", "#000000"], ["Tromsø", 64, "#C8102E", "#FFFFFF"], ["Sarpsborg 08", 63, "#003DA5", "#FFFFFF"], ["Fredrikstad", 63, "#C8102E", "#FFFFFF"], ["Strømsgodset", 63, "#003DA5", "#FFFFFF"], ["Haugesund", 62, "#FFFFFF", "#003DA5"], ["KFUM Oslo", 62, "#003DA5", "#FFE500"], ["Kristiansund", 62, "#003DA5", "#FFFFFF"], ["HamKam", 61, "#00843D", "#FFFFFF"], ["Sandefjord", 61, "#003DA5", "#FFFFFF"], ["Bryne", 61, "#C8102E", "#FFFFFF"]],
+  "Czech First League": [["Slavia Prague", 70, "#C8102E", "#FFFFFF"], ["Sparta Prague", 70, "#8A1538", "#FFE500"], ["Viktoria Plzeň", 68, "#C8102E", "#003DA5"], ["Baník Ostrava", 65, "#003DA5", "#FFFFFF"], ["Slovan Liberec", 64, "#003DA5", "#FFFFFF"], ["Sigma Olomouc", 64, "#003DA5", "#FFFFFF"], ["Mladá Boleslav", 64, "#003DA5", "#FFFFFF"], ["Jablonec", 64, "#00843D", "#FFE500"], ["Teplice", 63, "#FFE500", "#003DA5"], ["Hradec Králové", 63, "#000000", "#FFFFFF"], ["Slovácko", 63, "#003DA5", "#FFE500"], ["Bohemians 1905", 63, "#00843D", "#FFFFFF"], ["Pardubice", 62, "#C8102E", "#FFFFFF"], ["Karviná", 62, "#00843D", "#FFFFFF"], ["Dukla Prague", 62, "#FFE500", "#8A1538"], ["Zlín", 61, "#FFE500", "#003DA5"]],
+  "Croatian HNL": [["Dinamo Zagreb", 70, "#003DA5", "#FFFFFF"], ["Hajduk Split", 68, "#FFFFFF", "#003DA5"], ["Rijeka", 67, "#FFFFFF", "#003DA5"], ["Osijek", 65, "#003DA5", "#FFFFFF"], ["Varaždin", 63, "#FFFFFF", "#003DA5"], ["Slaven Belupo", 62, "#003DA5", "#FFE500"], ["Lokomotiva", 62, "#003DA5", "#FFFFFF"], ["Istra 1961", 62, "#00843D", "#FFE500"], ["Gorica", 61, "#C8102E", "#FFFFFF"], ["Šibenik", 61, "#003DA5", "#FFFFFF"]]
 };
 const CLUBS = Object.entries(CLUB_DATA).flatMap(([league, list]) => list.map(([name, str]) => ({ name, league, str })));
 
@@ -370,6 +382,8 @@ const LEAGUE_COUNTRY = {
   'Liga MX': 'Mexico', 'J1 League': 'Japan', 'K League 1': 'South Korea', 'Ekstraklasa': 'Poland', 'Serie B': 'Italy',
   'Segunda División': 'Spain', 'Ligue 2': 'France', 'Eerste Divisie': 'Netherlands', 'Liga Portugal 2': 'Portugal',
   'Challenger Pro League': 'Belgium', 'Scottish Championship': 'Scotland', 'NCAA Division I': 'USA',
+  'Swiss Super League': 'Switzerland', 'Greek Super League': 'Greece', 'Danish Superliga': 'Denmark',
+  'Eliteserien': 'Norway', 'Czech First League': 'Czechia', 'Croatian HNL': 'Croatia',
 };
 const COLLEGE = 'NCAA Division I';
 const SECOND_TIER = ['Championship', '2. Bundesliga', 'Serie B', 'Segunda División', 'Ligue 2', 'Eerste Divisie',
@@ -377,7 +391,9 @@ const SECOND_TIER = ['Championship', '2. Bundesliga', 'Serie B', 'Segunda Divisi
 // League strength order, based on Opta Power Rankings league standings.
 const LEAGUE_RANK = ['Premier League', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1', 'Primeira Liga', 'Brasileirão', 'Belgian Pro League', 'Eredivisie',
   'Championship', 'Argentine Primera', 'Liga MX', 'Süper Lig', 'Austrian Bundesliga', 'J1 League', 'MLS', 'Ekstraklasa', '2. Bundesliga', 'Serie B',
-  'Segunda División', 'Scottish Premiership', 'Ligue 2', 'Saudi Pro League', 'K League 1', 'Liga Portugal 2', 'Eerste Divisie',
+  'Segunda División', 'Greek Super League', 'Swiss Super League', 'Croatian HNL', 'Czech First League',
+  'Danish Superliga', 'Eliteserien', 'Scottish Premiership', 'Ligue 2', 'Saudi Pro League', 'K League 1',
+  'Liga Portugal 2', 'Eerste Divisie',
   'Challenger Pro League', 'Scottish Championship', 'NCAA Division I'];
 const isCollege = club => club && club.league === COLLEGE;
 const flagFor = country => (NATIONS.find(n => n.name === country) || {}).flag || '';
@@ -694,6 +710,7 @@ function startSeason() {
   const calendar = [];
   rounds.forEach((r, i) => { calendar.push({ t: 'L', i }); if (euroSlots.includes(i)) calendar.push({ t: 'E' }); });
   P.cur = {
+    leagueAvg: teams.reduce((s, t) => s + t.str, 0) / teams.length,
     valueStart, euro, calendar,
     youth, gap, teamStr, teams, role: roleFor(gap, youth),
     rounds,
@@ -755,6 +772,7 @@ function selectionOdds(gap, youth) {
 function playerMatch(oppName, oppStr, home, comp) {
   const S = P.cur, me = P.club.name, pos = POS[P.pos];
   const myStr = S.teamStr;
+  const leagueAvg = S.leagueAvg;
   const odds = selectionOdds(S.gap, S.youth);
   let status = 'bench', mins = 0;
   if (S.injured > 0) { S.injured--; status = 'injured'; }
@@ -845,11 +863,11 @@ function playerMatch(oppName, oppStr, home, comp) {
   const cs = !!POS[P.pos].cs && ga === 0 && mins >= 60;
   let rating = null, motm = false;
   if (played) {
-    rating = 6.4 + clamp((P.ovr - myStr) / 14, -.8, 1)
+    rating = 6.45 + clamp((P.ovr - leagueAvg) / 12, -1, 1.25)
       + (g ? 1.2 + (g - 1) * 1.0 : 0) + as * .75 + (cs ? .45 : 0)
       + (gf > ga ? .25 : gf < ga ? -.3 : 0) - yel * .25 - red * 1.6
       + (POS[P.pos].cs ? -Math.max(0, ga - 1) * .25 : 0) + rnd(-.35, .35);
-    if (!g && !as) rating = Math.min(rating, 7.6);
+    if (!g && !as) rating = Math.min(rating, 7.7);
     if (mins < 25) rating = 6.5 + (rating - 6.5) * .45;
     rating = +clamp(rating, 4.3, 10).toFixed(1);
     motm = rating >= 8.2 && mins >= 60 && gf >= ga;
@@ -866,7 +884,7 @@ function playerMatch(oppName, oppStr, home, comp) {
     const bump = (pl.g ? 1.2 + (pl.g - 1) * 1.0 : 0) + pl.as * .75 - pl.yel * .25 - pl.red * 1.6;
     const base = pl.you && rating != null
       ? rating - bump
-      : clamp(6.45 + (pl.ovr - myStr) / 18 + (gf > ga ? .25 : gf < ga ? -.3 : 0)
+      : clamp(6.45 + (pl.ovr - leagueAvg) / 16 + (gf > ga ? .25 : gf < ga ? -.3 : 0)
           + (pl.pos === 'GK' || POS[pl.pos].cs ? (ga === 0 ? .4 : -Math.max(0, ga - 1) * .22) : 0) + rnd(-.5, .55), 4.5, 8.4);
     pl.base = +base.toFixed(2);
     pl.rating = +clamp(base + bump, 4.2, 10).toFixed(1);
@@ -1360,22 +1378,27 @@ function finishSenior(stats) {
   P.euro = spot;
   if (spot) ev.push(`🎟️ ${ord(rank)} place means ${spot} football next season.`);
 
-  // international
+  // ---- international football ----
   const n = P.nation, endYear = P.year + 1;
-  let caps = 0, ig = 0, intlWon = null;
-  if (P.age >= 18 && P.ovr >= n.str - 8) {
+  let caps = 0, ig = 0, intlWon = null, intlRun = null;
+  const calledUp = P.age >= 18 && P.ovr >= n.str - 10;
+  if (calledUp) {
     if (!P.debut) { P.debut = true; ev.push(`🎽 Earned your first senior cap for ${n.name}!`); }
-    caps = ri(5, 10);
     const t = endYear % 4 === 2 ? 'World Cup' : endYear % 4 === 0 ? CONFED_CUP[n.confed] : null;
+    caps = ri(6, 10);                                   // qualifiers and friendlies
+    ig = Math.round(caps * goalsPer90(P.ovr, P.pos) * rnd(.6, 1.3));
     if (t) {
-      caps += ri(3, 7);
-      const pool = NATIONS.filter(x => x !== n && (t === 'World Cup' || x.confed === n.confed));
-      const me = n.str + (P.ovr - n.str) * .2 + rnd(-7, 7);
-      const best = Math.max(...pool.map(x => x.str + rnd(-7, 7)));
-      if (me > best) { win(t); intlWon = t; ev.push(`🌍 Won the ${endYear} ${t} with ${n.name}!`); }
-      else ev.push(`${endYear} ${t}: ${n.name} went out before lifting the trophy.`);
+      const run = simTournament(t, n);
+      intlRun = run;
+      caps += run.games;
+      ig += Math.round(run.games * goalsPer90(P.ovr, P.pos) * rnd(.6, 1.4));
+      if (run.won) { win(t); intlWon = t; ev.push(`🌍 ${n.name} won the ${endYear} ${t} — you're a champion!`); }
+      else ev.push(`🌍 ${endYear} ${t} with ${n.name}: out in the ${run.exit}.`);
+      run.log.forEach(l => ev.push(`   ${l}`));
     }
-    ig = Math.round(caps * pos.g * .8 * q * rnd(.5, 1.4));
+    if (caps) ev.push(`🎽 ${caps} caps for ${n.name} this year${ig ? `, ${ig} goal${ig === 1 ? '' : 's'}` : ''}.`);
+  } else if (P.age >= 18 && P.ovr >= n.str - 16) {
+    ev.push(`🎽 Close to a ${n.name} call-up — ${n.str - 10 - P.ovr} rating points short.`);
   }
 
   // ---- individual awards ----
@@ -1431,7 +1454,7 @@ function finishSenior(stats) {
 
   recalcOvr();
   const prevOvr = P.seasons.length ? P.seasons[P.seasons.length - 1].ovr : P.ovr;
-  P.seasons.push({ boot: stats.boot, euroBoot: stats.euroBoot, euro: stats.euro && { comp: stats.euro.comp, pts: stats.euro.pts, phasePos: stats.euro.phasePos, won: stats.euro.won, exit: stats.euro.exit, rounds: stats.euro.rounds }, mvp, mvpBoard: mvpBoard.slice(0, 10), bdBoard, bdRank, valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
+  P.seasons.push({ intl: intlRun && { comp: endYear % 4 === 2 ? 'World Cup' : CONFED_CUP[n.confed], nation: n.name, won: intlRun.won, exit: intlRun.exit, log: intlRun.log }, boot: stats.boot, euroBoot: stats.euroBoot, euro: stats.euro && { comp: stats.euro.comp, pts: stats.euro.pts, phasePos: stats.euro.phasePos, won: stats.euro.won, exit: stats.euro.exit, rounds: stats.euro.rounds }, mvp, mvpBoard: mvpBoard.slice(0, 10), bdBoard, bdRank, valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
 
   if (isCollege(c)) {
     P.collegeYears = (P.collegeYears || 0) + 1;
@@ -1621,6 +1644,45 @@ function applyPromotionRelegation(playerLeague, playerTable) {
   return moves;
 }
 
+// ---------- international tournaments ----------
+function simTournament(name, nation) {
+  const worldwide = name === 'World Cup';
+  const field = NATIONS.filter(x => x !== nation && (worldwide || x.confed === nation.confed))
+    .sort((a, b) => b.str - a.str).slice(0, worldwide ? 47 : 23);
+  const me = nation.str + (P.ovr - nation.str) * .15;
+  const log = [];
+  let games = 0;
+  // group stage
+  let pts = 0;
+  shuffle(field).slice(0, 3).forEach(opp => {
+    games++;
+    const d = (me - opp.str) / 8;
+    const gf = poisson(1.25 * Math.exp(d * .8) + .2), ga = poisson(1.25 * Math.exp(-d * .8));
+    pts += gf > ga ? 3 : gf === ga ? 1 : 0;
+    log.push(`${nation.name} ${gf}–${ga} ${opp.name}`);
+  });
+  if (pts < 4) return { games, log, exit: 'group stage', won: false, pts };
+  const stages = worldwide ? ['round of 32', 'round of 16', 'quarter-final', 'semi-final', 'final']
+    : ['round of 16', 'quarter-final', 'semi-final', 'final'];
+  const seeded = field.slice().sort((a, b) => b.str - a.str);
+  const used = new Set();
+  for (let si = 0; si < stages.length; si++) {
+    const stage = stages[si];
+    games++;
+    // the deeper you go, the better the opposition
+    const depth = Math.max(2, Math.round(seeded.length / Math.pow(2, si + 1)));
+    const opp = pick(seeded.slice(0, depth).filter(x => !used.has(x.name))) || pick(seeded.filter(x => !used.has(x.name))) || seeded[0];
+    used.add(opp.name);
+    const d = (me - opp.str) / 8;
+    const gf = poisson(1.1 * Math.exp(d * .8) + .2), ga = poisson(1.1 * Math.exp(-d * .8));
+    const through = gf > ga || (gf === ga && Math.random() < .5);
+    log.push(`${stage}: ${nation.name} ${gf}–${ga} ${opp.name}${gf === ga ? ' (pens)' : ''}`);
+    if (!through) return { games, log, exit: stage, won: false, pts };
+    if (stage === 'final') return { games, log, exit: null, won: true, pts };
+  }
+  return { games, log, exit: 'final', won: false, pts };
+}
+
 // ---------- end-of-season awards ----------
 const AWARD_POS = ['ST', 'ST', 'CF', 'LW', 'RW', 'CAM', 'CM', 'CM', 'CDM', 'CB', 'CB', 'LB', 'RB', 'GK'];
 
@@ -1718,6 +1780,13 @@ function ceremonySlides(s) {
       sub: `${s.mvp.club} · ${s.mvp.goals}G ${s.mvp.assists}A · ${(+s.mvp.rating).toFixed(2)} avg`, gold: s.mvp.you,
       list: (s.mvpBoard || []).slice(0, 8).map((x, i2) => ({ n: i2 + 1, name: x.you ? P.name : x.name, sub: `${x.club} · ${x.goals}G ${x.assists}A`, val: (+x.rating).toFixed(2), you: x.you })) });
   }
+  if (s.intl) {
+    slides.push({ tag: 'International', icon: s.intl.won ? '🌍' : '🎽', gold: s.intl.won,
+      title: s.intl.won ? `${s.intl.nation} — world beaters` : `${s.intl.nation} at the ${s.intl.comp}`,
+      sub: s.intl.won ? `You won the ${s.intl.comp}` : `Out in the ${s.intl.exit}`,
+      note: `${s.caps} caps and ${s.ig} goals for your country this year.`,
+      lines: s.intl.log });
+  }
   if (s.bdBoard && s.bdBoard.length) {
     const w = s.bdBoard[0];
     slides.push({ tag: "Ballon d'Or", icon: '🥇', title: w.you ? `${esc(P.name)} — you!` : esc(w.name),
@@ -1733,20 +1802,39 @@ function renderCeremony() {
   const slides = ceremonySlides(s);
   const i = clamp(ceremonyStep, 0, slides.length - 1);
   const sl = slides[i];
+  const top3 = (sl.list || []).slice(0, 3);
+  const rest = (sl.list || []).slice(3);
+  const podium = top3.length === 3 ? `<div class="podium">
+    ${[1, 0, 2].map(k => {
+      const r = top3[k];
+      return `<div class="pod p${k + 1} ${r.you ? 'me' : ''}">
+        <div class="pod-name">${esc(r.name.split(' ').slice(-1)[0])}</div>
+        <div class="pod-val">${r.val}</div>
+        <div class="pod-bar"><span>${r.n}</span></div>
+      </div>`;
+    }).join('')}
+  </div>` : '';
   $('#awardBody').innerHTML = `
-    <div class="cer ${sl.gold ? 'gold' : ''}" key="${i}">
-      <div class="cer-dots">${slides.map((x, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="cer ${sl.gold ? 'gold' : ''}">
+      ${sl.gold ? `<div class="confetti">${Array.from({ length: 18 }, (_, k) =>
+        `<i style="left:${(k * 5.5 + 2).toFixed(0)}%;animation-delay:${(k % 6) * .18}s;background:${['#ffd34d', '#f0a848', '#4caf7d', '#2f6fe4', '#e05252', '#ffffff'][k % 6]}"></i>`).join('')}</div>` : ''}
+      <div class="cer-dots">${slides.map((x, k) => `<i class="${k === i ? 'on' : ''}" data-go="${k}"></i>`).join('')}</div>
       <div class="cer-tag">${s.label} · ${sl.tag}</div>
-      <div class="cer-icon">${sl.icon}</div>
-      <h2 class="cer-title">${sl.title}</h2>
-      ${sl.sub ? `<p class="cer-sub">${sl.sub}</p>` : ''}
-      ${sl.note ? `<p class="cer-note">${sl.note}</p>` : ''}
-      ${sl.list ? `<div class="cer-list">${sl.list.map(r => `<div class="${r.you ? 'me' : ''}"><span>${r.n}</span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small><u>${r.val}</u></div>`).join('')}</div>` : ''}
+      <div class="cer-stage">
+        <div class="cer-icon">${sl.icon}</div>
+        <h2 class="cer-title">${sl.title}</h2>
+        ${sl.sub ? `<p class="cer-sub">${sl.sub}</p>` : ''}
+        ${sl.note ? `<p class="cer-note">${sl.note}</p>` : ''}
+      </div>
+      ${podium}
+      ${sl.lines ? `<ul class="events cer-lines">${sl.lines.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
+      ${rest.length ? `<div class="cer-list">${rest.map(r => `<div class="${r.you ? 'me' : ''}"><span>${r.n}</span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small><u>${r.val}</u></div>`).join('')}</div>` : ''}
       <div class="actions">
         ${i > 0 ? '<button id="cerPrev" class="ghost">Back</button>' : ''}
         <button id="cerNext" class="primary">${i < slides.length - 1 ? 'Next award →' : 'Close ceremony'}</button>
       </div>
     </div>`;
+  $('#awardBody').querySelectorAll('.cer-dots i').forEach(d => d.onclick = () => { ceremonyStep = +d.dataset.go; renderCeremony(); });
   const nx = $('#cerNext'); if (nx) nx.onclick = () => { if (i < slides.length - 1) { ceremonyStep = i + 1; renderCeremony(); } else closeAwards(); };
   const pv = $('#cerPrev'); if (pv) pv.onclick = () => { ceremonyStep = i - 1; renderCeremony(); };
 }
