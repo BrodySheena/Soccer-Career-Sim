@@ -242,10 +242,10 @@ const ATTR_BIAS = {
 
 // Output per 90, calibrated to what real top-25 players produce at a given overall:
 // an 80-rated striker ~0.5 goals a game, a 90-rated one ~0.7; a 90-rated winger ~0.45 with 0.33 assists.
-const GOAL_POS = { ST: 1, CF: .85, LW: .62, RW: .62, CAM: .5, LM: .3, RM: .3, CM: .22, CDM: .1, CB: .1, LB: .07, RB: .07, GK: 0 };
+const GOAL_POS = { ST: 1, CF: .88, LW: .6, RW: .6, CAM: .4, LM: .26, RM: .26, CM: .15, CDM: .06, CB: .055, LB: .032, RB: .032, GK: 0 };
 const ASSIST_POS = { ST: .7, CF: .9, LW: 1.5, RW: 1.5, CAM: 1.7, LM: 1.4, RM: 1.4, CM: 1.25, CDM: .7, CB: .25, LB: 1, RB: 1, GK: .05 };
-const goalsPer90 = (ovr, pos) => Math.max(0, (.055 + (ovr - 55) * .0155) * (GOAL_POS[pos] || .2));
-const assistsPer90 = (ovr, pos) => Math.max(0, (.04 + (ovr - 55) * .0075) * (ASSIST_POS[pos] || .5));
+const goalsPer90 = (ovr, pos) => Math.max(0, (.05 + (ovr - 55) * .0226) * (GOAL_POS[pos] || .2));
+const assistsPer90 = (ovr, pos) => Math.max(0, (.035 + (ovr - 55) * .0095) * (ASSIST_POS[pos] || .5));
 
 const ovrFrom = (attrs, pos) => Math.round(ATTRS.reduce((s, [k]) => s + attrs[k] * ATTR_W[pos][k], 0));
 
@@ -416,6 +416,18 @@ const LEAGUE_RANK = ['Premier League', 'La Liga', 'Serie A', 'Bundesliga', 'Ligu
   'Liga Portugal 2', 'Eerste Divisie', 'TFF 1. Lig', 'Austrian 2. Liga',
   'Challenger Pro League', 'Scottish Championship', 'Super League 2', 'NCAA Division I'];
 const isCollege = club => club && club.league === COLLEGE;
+// what the board expects of your club this season, from its standing in the division
+function clubTarget(club) {
+  if (!club || isCollege(club)) return null;
+  const rivals = CLUBS.filter(c => c.league === club.league).sort((a, b) => b.str - a.str);
+  const n = rivals.length || 20;
+  const seed = rivals.findIndex(c => c.name === club.name) + 1 || Math.round(n / 2);
+  if (seed <= 2) return { text: 'win the league', place: 1 };
+  if (seed <= 4) return { text: 'finish in the top four', place: 4 };
+  if (seed <= Math.ceil(n * .35)) return { text: 'qualify for Europe', place: Math.ceil(n * .3) };
+  if (seed <= Math.ceil(n * .7)) return { text: 'finish mid-table', place: Math.ceil(n * .6) };
+  return { text: 'stay up', place: n - 3 };
+}
 // a plausible nationality for a generated player: mostly local, sometimes an import
 const BIG_EXPORTERS = ['Brazil', 'Argentina', 'France', 'Spain', 'Portugal', 'England', 'Germany', 'Italy', 'Netherlands', 'Belgium',
   'Croatia', 'Serbia', 'Nigeria', 'Senegal', 'Ghana', 'Ivory Coast', 'Morocco', 'Japan', 'South Korea', 'Colombia', 'Uruguay', 'Mexico', 'USA', 'Sweden', 'Denmark', 'Norway'];
@@ -638,9 +650,12 @@ function finishAcademy(stats) {
 
   // A big academy can poach a standout youngster
   if (P.stage === 'academy' && P.age < 18 && avg >= 7.1) {
-    const better = CLUBS.filter(x => !isCollege(x) && x.str >= c.str + 4 && x.str <= c.str + 16
+    // only clubs running a bigger academy come in: top-flight sides at home, never a lower-division club
+    const topFlight = x => !SECOND_TIER.includes(x.league);
+    const better = CLUBS.filter(x => !isCollege(x) && topFlight(x) && x.str >= c.str + 4 && x.str <= c.str + 16
       && LEAGUE_COUNTRY[x.league] === LEAGUE_COUNTRY[c.league]);
-    const pool = better.length ? better : CLUBS.filter(x => !isCollege(x) && x.str >= c.str + 4 && x.str <= c.str + 14);
+    const pool = better.length ? better : CLUBS.filter(x => !isCollege(x) && topFlight(x)
+      && x.str >= c.str + 4 && x.str <= c.str + 14 && LEAGUE_COUNTRY[x.league] === LEAGUE_COUNTRY[c.league]);
     const picks = shuffle(pool).slice(0, ri(1, 3)).map(club => ({ club, fee: 0, academy: true, years: 0, wage: 0 }));
     if (picks.length) {
       P.offers = picks;
@@ -751,6 +766,7 @@ function startSeason() {
     boot: makeBootField(c.league), euroBoot: euro ? makeBootField(TOP5[0], 10).concat(makeBootField(TOP5[1], 6)) : null,
     apps: 0, starts: 0, mins: 0, goals: 0, assists: 0, cs: 0, shots: 0, yel: 0, red: 0, motm: 0,
     ratings: [], injured: 0, injuries: 0, suspended: 0, last: null, form: [],
+    fatigue: 0, run: 0, yelRun: 0, pform: [], injLog: [],
   };
   viewSeason = null;
   render();
@@ -793,10 +809,23 @@ const sortTable = T => Object.entries(T).map(([name, r]) => ({ name, ...r }))
   .sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || x.name.localeCompare(y.name));
 
 // How likely the manager is to pick you, based on how your rating compares to the team's
-function selectionOdds(gap, youth) {
+// recent personal form: the rolling average of your last five ratings
+function formPull(S) {
+  const f = (S && S.pform) || [];
+  if (f.length < 2) return 0;
+  const avg = f.reduce((a, b) => a + b, 0) / f.length;
+  return clamp((avg - 6.9) * 2.4, -3.5, 3.5);
+}
+const formLabel = S => {
+  const p = formPull(S);
+  return p >= 2.2 ? 'On fire' : p >= .8 ? 'In form' : p > -.8 ? 'Steady' : p > -2.2 ? 'Off colour' : 'Struggling';
+};
+
+function selectionOdds(gap, youth, S) {
   const sig = x => 1 / (1 + Math.exp(-x));
   const trust = youth ? 0 : ((P.trust == null ? 55 : P.trust) - 55) / 9;   // ±5 rating points of pull
-  const g = gap + trust;
+  const tired = S ? -clamp((S.fatigue || 0) / 26, 0, 2.6) : 0;             // tired legs get rested
+  const g = gap + trust + (S ? formPull(S) * .7 : 0) + tired;
   const start = clamp(0.03 + 0.95 * sig((g + (youth ? 8 : 4)) / 3), 0.01, 0.96);
   const sub = clamp(0.10 + 0.42 * sig((g + (youth ? 14 : 9)) / 4), 0.06, 0.55);
   return { start, sub };
@@ -807,15 +836,19 @@ function playerMatch(oppName, oppStr, home, comp) {
   const S = P.cur, me = P.club.name, pos = POS[P.pos];
   const myStr = S.teamStr;
   const leagueAvg = S.leagueAvg;
-  const odds = selectionOdds(S.gap, S.youth);
+  const odds = selectionOdds(S.gap, S.youth, S);
   let status = 'bench', mins = 0;
-  if (S.injured > 0) { S.injured--; status = 'injured'; }
-  else if (S.suspended > 0) { S.suspended--; status = 'suspended'; }
+  if (S.injured > 0) { S.injured--; status = 'injured'; S.fatigue = Math.max(0, (S.fatigue || 0) - 14); }
+  else if (S.suspended > 0) { S.suspended--; status = 'suspended'; S.fatigue = Math.max(0, (S.fatigue || 0) - 10); }
   else {
     const r = Math.random();
-    if (r < odds.start) { status = 'start'; mins = Math.random() < .3 ? ri(55, 85) : 90; }
+    // a heavy run of games means more substitutions and more rest days
+    const worn = clamp((S.fatigue || 0) / 30, 0, 1);
+    if (r < odds.start) { status = 'start'; mins = Math.random() < .28 + worn * .34 ? ri(52, 84) : 90; }
     else if (r < odds.start + odds.sub) { status = 'sub'; mins = ri(7, 35); }
   }
+  S.fatigue = clamp((S.fatigue || 0) + (mins ? mins / 9 : 0) - (mins ? 0 : 5), 0, 40);
+  S.run = status === 'start' ? (S.run || 0) + 1 : 0;
   const boost = status === 'start' ? clamp(S.gap, -4, 10) * .22 : 0;
   const d = ((myStr + boost) - oppStr) / 10 + (home ? .12 : -.12);
   const lam = 1.32 * Math.exp(d * .85) + .22;             // goals your side is expected to score
@@ -823,12 +856,14 @@ function playerMatch(oppName, oppStr, home, comp) {
 
   const share = mins / 90;
   const teamPull = clamp(.8 + (myStr - 70) / 70, .75, 1.15);
+  // the further clear of your own team's level you are, the more of its output runs through you
+  const edgePull = clamp(1 + (P.ovr - myStr) / 24, .72, 1.55);
   const shoBoost = P.attrs ? clamp(P.attrs.sho / Math.max(P.ovr, 1), .85, 1.15) : 1;
   const pasBoost = P.attrs ? clamp(P.attrs.pas / Math.max(P.ovr, 1), .85, 1.15) : 1;
   // chance that any given goal of yours is scored (or set up) by you
   const expected = Math.max(lam, .8);
-  const gShare = clamp(goalsPer90(P.ovr, P.pos) * share * teamPull * shoBoost / expected, 0, .55);
-  const aShare = clamp(assistsPer90(P.ovr, P.pos) * share * teamPull * pasBoost / expected, 0, .4);
+  const gShare = clamp(goalsPer90(P.ovr, P.pos) * share * teamPull * edgePull * shoBoost / expected, 0, .6);
+  const aShare = clamp(assistsPer90(P.ovr, P.pos) * share * teamPull * edgePull * pasBoost / expected, 0, .45);
 
   const events = [];
   const minute = () => ri(status === 'sub' ? 90 - mins + 1 : 1, status === 'start' ? mins : 90);
@@ -898,11 +933,13 @@ function playerMatch(oppName, oppStr, home, comp) {
   const cs = !!POS[P.pos].cs && ga === 0 && mins >= 60;
   let rating = null, motm = false;
   if (played) {
-    rating = 6.45 + clamp((P.ovr - leagueAvg) / 12, -1, 1.25)
-      + (g ? 1.2 + (g - 1) * 1.0 : 0) + as * .75 + (cs ? .45 : 0)
+    rating = 6.45 + clamp((P.ovr - leagueAvg) / 14, -1, .95)
+      + (g ? 1.2 + (g - 1) * 1.0 : 0) + as * .75 + (cs ? .6 : 0)
       + (gf > ga ? .25 : gf < ga ? -.3 : 0) - yel * .25 - red * 1.6
-      + (POS[P.pos].cs ? -Math.max(0, ga - 1) * .25 : 0) + rnd(-.35, .35);
-    if (!g && !as) rating = Math.min(rating, 7.7);
+      + (POS[P.pos].cs ? .3 - Math.max(0, ga - 1) * .25 : 0) + rnd(-.45, .4)
+      + formPull(S) * .07;
+    // a quiet game is a quiet game, however good you are
+    if (!g && !as && !cs && !POS[P.pos].cs) { rating -= .3; rating = Math.min(rating, 7.2); }
     if (mins < 25) rating = 6.5 + (rating - 6.5) * .45;
     rating = +clamp(rating, 4.3, 10).toFixed(1);
     motm = rating >= 8.2 && mins >= 60 && gf >= ga;
@@ -913,7 +950,20 @@ function playerMatch(oppName, oppStr, home, comp) {
     S.yel += yel; S.red += red; if (cs) S.cs++; if (status === 'start') S.starts++;
     if (motm) S.motm++;
     S.ratings.push(rating);
-    if (Math.random() < .006 * (1 + share)) { S.injured = ri(2, 9); S.injuries++; }
+    // injury risk rises with minutes, fatigue and age, and falls with physicality
+    const phyGuard = P.attrs ? clamp(P.attrs.phy / Math.max(P.ovr, 1), .85, 1.15) : 1;
+    const risk = .0075 * (.45 + share) * (1 + (S.fatigue || 0) / 34) * (1 + Math.max(0, P.age - 29) * .12) / phyGuard;
+    if (Math.random() < risk) {
+      const roll = Math.random();
+      const out = roll < .55 ? ri(1, 3) : roll < .88 ? ri(4, 9) : ri(12, 26);
+      S.injured = out; S.injuries++;
+      (S.injLog = S.injLog || []).push(out);
+      S.fatigue = 0;
+      events.push({ m: minute(), kind: 'inj', side: 'us', text: `🤕 <b>You</b> limp off — out for about ${out} match${out > 1 ? 'es' : ''}`, me: true });
+    }
+    // five bookings in a season earns a one-match ban
+    if (yel) { S.yelRun = (S.yelRun || 0) + 1; if (S.yelRun % 5 === 0) { S.suspended = Math.max(S.suspended, 1); events.push({ m: minute(), kind: 'card', side: 'us', text: '🟨 Fifth booking of the season — one-match ban', me: true }); } }
+    S.pform.push(rating); if (S.pform.length > 5) S.pform.shift();
     nudgeTrust(clamp((rating - 6.95) * 1.8, -4.5, 3.2) + g * 1.1 + as * .6 - red * 6);
   }
 
@@ -1206,7 +1256,7 @@ function renderMatchday(p) {
   const S = P.cur, pos = POS[P.pos], L = S.last, total = S.rounds.length;
   const name = P.club.name + (S.youth ? ' Academy' : '');
   const avg = S.ratings.length ? (S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length).toFixed(2) : '—';
-  const odds = selectionOdds(S.gap, S.youth);
+  const odds = selectionOdds(S.gap, S.youth, S);
   const tbl = sortTable(S.table);
   const posOf = n => tbl.findIndex(r => r.name === n) + 1;
   const spd = P.speed == null ? 2 : P.speed;
@@ -1271,8 +1321,9 @@ function renderMatchday(p) {
   }
 
   p.innerHTML = `<h3>${seasonLabel(P.year)} · ${name} <span class="muted">(${S.role})</span></h3>
+    ${(() => { const t = clubTarget(P.club); return t ? `<p class="muted">Board target: <b>${t.text}</b></p>` : ''; })()}
     <p class="muted">Matchday ${S.round} of ${total}${S.injured ? ` · 🤕 injured for ${S.injured} more` : ''}${S.suspended ? ` · 🚫 banned for ${S.suspended} more` : ''}
-      · starts ${Math.round(odds.start * 100)}% of the time${S.form.length ? ` · form ${S.form.join('')}` : ''}
+      · starts ${Math.round(odds.start * 100)}% of the time · fitness ${Math.round(100 - clamp((S.fatigue || 0) / 40, 0, 1) * 32)}% · ${formLabel(S)}${S.form.length ? ` · form ${S.form.join('')}` : ''}
       ${S.youth ? '' : `· manager: <b>${trustLabel(P.trust == null ? 55 : P.trust)}</b>`}</p>
     ${match}
     <div class="tiles">
@@ -1453,6 +1504,12 @@ function finishSenior(stats) {
   let { apps, goals, assists, cs, avg, rank, role, mins } = stats;
   const gap = P.ovr - c.str;
   if (wage()) ev.push(`💰 Earned ${cash(wage() * 52)} in wages this season (${cash(wage())}/wk).`);
+  const tgt = clubTarget(c);
+  if (tgt && stats.rank) {
+    const met = stats.rank <= tgt.place;
+    ev.push(`${met ? '✅' : '❌'} The board asked the club to ${tgt.text} — ${ord(stats.rank)} ${met ? 'delivered it' : 'fell short'}.`);
+    nudgeTrust(met ? 4 : -5);
+  }
   if (stats.injuries) {
     ev.push('🤕 Injuries kept you out for a spell this season.');
     if (Math.random() < .25) { P.ovr = Math.max(40, P.ovr - 2); ev.push('⚠️ It was a serious one — your rating dropped by 2.'); }
@@ -1543,15 +1600,20 @@ function finishSenior(stats) {
 
   // progression
   let grow;
-  if (P.age <= 20) grow = ri(2, 7);
-  else if (P.age <= 23) grow = ri(1, 5);
-  else if (P.age <= 27) grow = ri(-1, 3);
-  else if (P.age <= 30) grow = ri(-2, 1);
-  else if (P.age <= 33) grow = ri(-4, 0);
-  else grow = ri(-6, -2);
-  if (P.age <= 24 && mins >= 1800) grow += 1;
-  if (P.age <= 23 && mins < 600) grow -= 1;
-  if (avg >= 7.4) grow += 1;
+  if (P.age <= 19) grow = ri(2, 7);
+  else if (P.age <= 22) grow = ri(1, 6);
+  else if (P.age <= 25) grow = ri(0, 4);
+  else if (P.age <= 28) grow = ri(-1, 2);
+  else if (P.age <= 31) grow = ri(-3, 1);
+  else if (P.age <= 33) grow = ri(-5, 0);
+  else grow = ri(-7, -2);
+  // game time is what turns talent into overall
+  if (P.age <= 25 && mins >= 2200) grow += 2;
+  else if (P.age <= 25 && mins >= 1400) grow += 1;
+  if (P.age <= 24 && mins < 600) grow -= 2;
+  if (avg >= 7.6) grow += 2; else if (avg >= 7.2) grow += 1; else if (avg && avg < 6.5) grow -= 1;
+  if (P.age <= 24 && c && c.str >= P.ovr + 6) grow += 1;   // training with better players pulls you up
+  if ((stats.injuries || 0) >= 2) grow -= 1;
   if (grow < 0) {
     declineAttrs(-grow * 2);
     ev.push('📉 Age is catching up — your attributes dropped.');
@@ -1678,6 +1740,15 @@ function genOffers(avg, n = 3) {
   let pool = near(5);
   for (let w = 8; pool.length < n && w <= 20; w += 5) pool = near(w);
   if (P.age >= 31) pool = pool.concat(CLUBS.filter(c => c !== P.club && ['MLS', 'Saudi Pro League'].includes(c.league) && c.str <= P.ovr + 4));
+  // Moving up a weaker league into a far stronger one happens through its mid-table clubs, not its giants
+  const myRank = LEAGUE_RANK.indexOf(P.club ? P.club.league : '');
+  pool = pool.filter(club => {
+    const jump = myRank < 0 ? 0 : myRank - LEAGUE_RANK.indexOf(club.league);
+    if (jump <= 4) return true;
+    const rivals = CLUBS.filter(x => x.league === club.league).sort((a, b) => b.str - a.str);
+    const seed = rivals.findIndex(x => x.name === club.name) + 1;
+    return seed > Math.ceil(rivals.length * .35) && club.str <= P.ovr + 1;
+  });
   pool = [...new Set(shuffle(pool))];
   if (!pool.length) return [];
   return pool.slice(0, n).map(club => withTerms({ club, fee: P.age >= 33 ? 0 : value() * rnd(.85, 1.35) }));
@@ -2121,7 +2192,9 @@ function requestTransfer() {
 
 function requestLoan() {
   P.reqDone = true;
-  const chance = clamp(.75 - (P.ovr - P.club.str) * .04, .2, .92);
+  // clubs are far happier to send a teenager out for experience than a senior squad member
+  const young = P.age <= 19 ? .2 : P.age <= 21 ? .14 : P.age <= 23 ? .07 : P.age >= 29 ? -.12 : 0;
+  const chance = clamp(.75 - (P.ovr - P.club.str) * .04 + young, .2, .96);
   if (Math.random() < chance) {
     const region = LEAGUES[P.club.league].region || 'UEFA';
     const country = LEAGUE_COUNTRY[P.club.league];
