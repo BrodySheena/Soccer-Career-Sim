@@ -283,6 +283,13 @@ function evolveSquad() {
   return out;
 }
 
+// how good the players actually around you are: the best ten, you excluded
+function mateAverage() {
+  const list = (P.squadList || []).slice().sort((a, b) => b.ovr - a.ovr).slice(0, 10);
+  if (!list.length) return P.club ? P.club.str : P.ovr;
+  return list.reduce((s, p) => s + p.ovr, 0) / list.length;
+}
+
 function squad() {
   const youth = P.stage === 'academy';
   if (!P.squadOf || P.squadOf !== P.club.name + (youth ? '-y' : '')) {
@@ -870,6 +877,7 @@ function startSeason() {
     leagueAvg: teams.reduce((s, t) => s + t.str, 0) / teams.length,
     valueStart, euro, cup, calendar,
     youth, gap, teamStr, teams, role: roleFor(gap, youth),
+    mateAvg: mateAverage(),
     rounds,
     round: 0,
     table: Object.fromEntries(teams.map(t => [t.name, { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }])),
@@ -879,6 +887,7 @@ function startSeason() {
     ratings: [], injured: 0, injuries: 0, suspended: 0, last: null, form: [],
     fatigue: 0, run: 0, yelRun: 0, pform: [], injLog: [],
   };
+  P.interest = [];
   viewSeason = null;
   render();
 }
@@ -980,21 +989,23 @@ function playerMatch(oppName, oppStr, home, comp) {
   }
   S.fatigue = clamp((S.fatigue || 0) + (mins ? mins / 9 * (1 - traitAdd('fit')) : 0) - (mins ? 0 : 5), 0, 40);
   S.run = status === 'start' ? (S.run || 0) + 1 : 0;
-  const boost = status === 'start' ? clamp(S.gap, -4, 10) * .22 : 0;
+  const boost = status === 'start' ? clamp(S.gap, -4, 10) * .22 + clamp(P.ovr - (S.mateAvg == null ? myStr : S.mateAvg), 0, 14) * .18 : 0;
   const d = ((myStr + boost) - oppStr) / 10 + (home ? .12 : -.12);
   const lam = 1.32 * Math.exp(d * .85) + .22;             // goals your side is expected to score
   const gf = poisson(lam), ga = poisson(1.32 * Math.exp(-d * .85));
 
   const share = mins / 90;
   const teamPull = clamp(.8 + (myStr - 70) / 70, .75, 1.15);
-  // the further clear of your own team's level you are, the more of its output runs through you
-  const edgePull = clamp(1 + (P.ovr - myStr) / 24, .72, 1.55);
+  // the further clear of the players around you, the more of the side's output runs through you
+  // a squad's best ten average a couple of points above the club rating, so level with them is no edge at all
+  const mates = (S.mateAvg == null ? myStr + 2.2 : S.mateAvg) - 2.2;
+  const edgePull = clamp(1 + (P.ovr - mates) / 16, .68, 2.0);
   const shoBoost = P.attrs ? clamp(P.attrs.sho / Math.max(P.ovr, 1), .85, 1.15) : 1;
   const pasBoost = P.attrs ? clamp(P.attrs.pas / Math.max(P.ovr, 1), .85, 1.15) : 1;
   // chance that any given goal of yours is scored (or set up) by you
   const expected = Math.max(lam, .8);
-  const gShare = clamp(goalsPer90(P.ovr, P.pos) * share * teamPull * edgePull * shoBoost * traitMul('g') * adaptPull() / expected, 0, .62);
-  const aShare = clamp(assistsPer90(P.ovr, P.pos) * share * teamPull * edgePull * pasBoost * traitMul('a') * adaptPull() / expected, 0, .47);
+  const gShare = clamp(goalsPer90(P.ovr, P.pos) * share * teamPull * edgePull * shoBoost * traitMul('g') * adaptPull() / expected, 0, .75);
+  const aShare = clamp(assistsPer90(P.ovr, P.pos) * share * teamPull * edgePull * pasBoost * traitMul('a') * adaptPull() / expected, 0, .55);
 
   const events = [];
   const minute = () => ri(status === 'sub' ? 90 - mins + 1 : 1, status === 'start' ? mins : 90);
@@ -1087,12 +1098,17 @@ function playerMatch(oppName, oppStr, home, comp) {
       rating = +clamp(rating, 4.3, 10).toFixed(1);
     } else {
     rating = 6.45 + clamp((P.ovr - leagueAvg) / 14, -1, .95)
-      + (g ? 1.2 + (g - 1) * 1.0 : 0) + as * .75 + (cs ? .6 : 0)
+      + (g ? 1.0 + (g - 1) * .8 : 0) + as * .62 + (cs ? .6 : 0)
       + (gf > ga ? .25 : gf < ga ? -.3 : 0) - yel * .25 - red * 1.6
       + (POS[P.pos].cs ? .3 - Math.max(0, ga - 1) * .25 : 0) + rnd(-.45, .4)
       + formPull(S) * .07 + traitAdd('rate') + (P.captain ? .1 : 0) - clamp(P.posAdapt || 0, 0, 2) * .12;
     // a quiet game is a quiet game, however good you are
-    if (!g && !as && !cs && !POS[P.pos].cs) { rating -= .3; rating = Math.min(rating, 7.2); }
+    // a forward who didn't score or create anything had a quiet afternoon, however highly rated he is
+    if (!g && !as && !POS[P.pos].cs) {
+      const att = POS[P.pos].g >= .25;
+      rating -= att ? .62 : .34;
+      rating = Math.min(rating, att ? 6.9 : 7.15);
+    }
     if (mins < 25) rating = 6.5 + (rating - 6.5) * .45;
     rating = +clamp(rating, 4.3, 10).toFixed(1);
     }
@@ -1189,6 +1205,7 @@ function bootBoard(list, mine) {
 // ---------- the season calendar: league fixtures with European nights slotted in ----------
 function playOne() {
   const S = P.cur, me = P.club.name;
+  updateInterest();
   const entry = S.calendar[S.round];
   if (!entry) { S.round++; return; }
 
@@ -1346,7 +1363,13 @@ function finishSeason() {
   const S = P.cur; P.cur = null;
   const table = sortTable(S.table);
   const rank = table.findIndex(r => r.name === P.club.name) + 1;
-  const avg = S.ratings.length ? +(S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length).toFixed(2) : 0;
+  let avg = S.ratings.length ? +(S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length).toFixed(2) : 0;
+  // the same numbers in fewer games is the better season: judge output against the minutes it came in
+  if (avg && S.mins >= 900 && P.pos !== 'GK') {
+    const par = POS[P.pos].g >= .25 ? .7 : POS[P.pos].cs ? .2 : .48;   // expected goals+assists per 90
+    const rate = (S.goals + S.assists) / Math.max(1, S.mins / 90);
+    avg = +clamp(avg + clamp((rate - par) * .5, -.3, .3), 4.3, 9.9).toFixed(2);
+  }
   const stats = {
     apps: S.apps, starts: S.starts, mins: S.mins, goals: S.goals, assists: S.assists, cs: S.cs,
     shots: S.shots, yel: S.yel, red: S.red, motm: S.motm, avg, rank, role: S.role,
@@ -1502,6 +1525,7 @@ function renderMatchday(p) {
   p.innerHTML = `<h3>${seasonLabel(P.year)} · ${name} <span class="muted">(${S.role})</span></h3>
     ${(() => { const t = clubTarget(P.club); const m = P.manager;
       return `${m ? `<p class="muted">Manager: <b>${esc(m.name)}</b> — ${m.note}${P.captain ? ' · you wear the armband' : ''}</p>` : ''}${t ? `<p class="muted">Board target: <b>${t.text}</b></p>` : ''}`; })()}
+    ${(P.interest || []).length ? `<p class="muted">👀 Watching you: ${P.interest.map(x => esc(x.name)).join(', ')}</p>` : ''}
     ${S.cup && !S.cup.done ? `<p class="muted">${S.cup.comp}: ${S.cup.idx ? `through to the ${CUP_ROUNDS[Math.min(S.cup.idx, 5)]}` : `first up, the ${CUP_ROUNDS[0]}`}</p>` : ''}
     ${S.cup && S.cup.done ? `<p class="muted">${S.cup.comp}: ${S.cup.won ? 'winners 🏆' : `out in the ${S.cup.exit}`}</p>` : ''}
     <p class="muted">Matchday ${S.round} of ${total}${S.injured ? ` · 🤕 injured for ${S.injured} more` : ''}${S.suspended ? ` · 🚫 banned for ${S.suspended} more` : ''}
@@ -1790,7 +1814,7 @@ function finishSenior(stats) {
 
   let bdBoard = null, bdRank = null;
   if (!isCollege(c)) {
-    bdBoard = ballonDor(meEntry && c.str >= 70 ? meEntry : null, rank, stats.table.length);
+    bdBoard = ballonDor(meEntry && c.str >= 70 && inEurope(c) ? meEntry : null, rank, stats.table.length);
     bdRank = bdBoard.findIndex(x => x.you) + 1;
     if (bdRank === 1) { win("Ballon d'Or"); ev.push("🥇 You won the Ballon d'Or!"); }
     else if (bdRank) ev.push(`🎖️ Finished ${ord(bdRank)} in the Ballon d'Or.`);
@@ -1804,6 +1828,7 @@ function finishSenior(stats) {
   t.apps += apps; t.mins += mins; t.goals += goals; t.assists += assists; t.cs += cs; t.caps += caps; t.intlGoals += ig;
   t.motm += stats.motm; t.yel += stats.yel; t.red += stats.red; t.saves = (t.saves || 0) + (stats.saves || 0);
   const paid = wage() * 52; t.earned += paid;
+  if (P.pendingBonus) { t.earned += P.pendingBonus; P.pendingBonus = 0; }
   const ovrBefore = P.ovr;
 
   // progression
@@ -1938,10 +1963,60 @@ function collegeOffers(avg) {
 }
 
 // Three offers every summer, pitched at the level your season earned
+// where the club is in its own league, in a line
+function clubProject(club) {
+  if (!club || isCollege(club)) return null;
+  const t = clubTarget(club);
+  const spot = europeanSpot(club.league, 1) ? '' : '';
+  const squad = CLUBS.filter(x => x.league === club.league).sort((a, b) => b.str - a.str);
+  const seed = squad.findIndex(x => x.name === club.name) + 1;
+  const edge = P.ovr - club.str;
+  const role = edge >= 4 ? 'you would be their best player' : edge >= 0 ? 'you would walk straight into the side'
+    : edge >= -5 ? 'you would fight for a starting place' : edge >= -10 ? 'a squad role to begin with' : 'one for the future there';
+  return `${ord(seed)} strongest in the league · ${t ? t.text : 'no stated target'} · ${role}${spot}`;
+}
+
+// a fee that dwarfs what the selling club is used to is a club-record move
+const recordFee = (club, fee) => fee > 0 && fee >= Math.max(18, (club.str - 62) * 2.4);
+
 const withTerms = o => ({ ...o, years: o.years || dealLength(o.club), wage: o.wage != null ? o.wage : wageAt(o.club) });
 
+// How loudly your last season speaks to other clubs
+// Clubs send scouts while the season is running, and interest builds with form
+function updateInterest() {
+  const S = P.cur; if (!S || S.youth || isCollege(P.club)) return;
+  if (S.round % 7 || S.apps < 4) return;
+  const form = S.ratings.length ? S.ratings.reduce((a, b) => a + b, 0) / S.ratings.length : 6.8;
+  const rate = (S.goals + S.assists) / Math.max(1, S.mins / 90);
+  const par = POS[P.pos].g >= .25 ? .7 : POS[P.pos].cs ? .2 : .48;
+  const heat = (form - 6.95) * 4 + (rate - par) * 6;
+  if (heat < 1.2) return;
+  const band = clamp(P.ovr + heat, P.ovr - 2, P.ovr + 5);
+  const cand = CLUBS.filter(x => x !== P.club && !isCollege(x) && Math.abs(x.str - band) <= 6
+    && !(P.interest || []).some(y => y.name === x.name));
+  const got = shuffle(cand)[0];
+  if (!got) return;
+  P.interest = (P.interest || []).concat([{ name: got.name, league: got.league, str: got.str }]).slice(-5);
+}
+
+function marketStanding(avg) {
+  const s = P.seasons.filter(x => !x.youth).slice(-2);
+  const last = s[s.length - 1] || { goals: 0, assists: 0, apps: 1, mins: 900, honours: [] };
+  const par = POS[P.pos].g >= .25 ? .7 : POS[P.pos].cs ? .2 : .48;
+  const rate = (last.goals + last.assists) / Math.max(1, (last.mins || 900) / 90);
+  const output = clamp((rate - par) * 7, -3, 6);                       // goals and assists per 90
+  const rating = clamp(((avg || last.avg || 6.8) - 6.9) * 4.5, -3, 6); // how you were rated
+  const silver = (last.honours || []).length * .7
+    + (P.trophies["Ballon d'Or"] ? 4 : 0) + (P.trophies['Golden Boy'] ? 1.5 : 0);
+  const caps = clamp((P.totals.caps || 0) / 12, 0, 2);
+  const minutes = (last.mins || 0) >= 1800 ? 1 : (last.mins || 0) < 700 ? -2.5 : 0;
+  const ageAdj = P.age >= 34 ? -8 : P.age >= 32 ? -5 : P.age >= 30 ? -2 : P.age <= 23 ? 1.5 : 0;
+  return { pull: output + rating + Math.min(silver, 6) + caps + minutes + ageAdj, output, rating, last };
+}
+
 function genOffers(avg, n = 3) {
-  const form = clamp((avg - 6.9) * 4, -3, 5);      // a strong season gets you looked at by better clubs
+  const st = marketStanding(avg);
+  const form = clamp(st.pull, -6, 11);             // a standout season gets you looked at by far better clubs
   const ageAdj = P.age >= 33 ? -6 : P.age >= 30 ? -2 : 0;
   const centre = P.ovr + form + ageAdj;
   const near = w => CLUBS.filter(c => c !== P.club && !isCollege(c) && Math.abs(c.str - centre) <= w);
@@ -1955,11 +2030,40 @@ function genOffers(avg, n = 3) {
     if (jump <= 4) return true;
     const rivals = CLUBS.filter(x => x.league === club.league).sort((a, b) => b.str - a.str);
     const seed = rivals.findIndex(x => x.name === club.name) + 1;
+    // a genuinely outstanding season opens the door to that league's best, not just its mid-table
+    if (st.pull >= 7 && club.str <= P.ovr + 5) return true;
     return seed > Math.ceil(rivals.length * .35) && club.str <= P.ovr + 1;
   });
-  pool = [...new Set(shuffle(pool))];
+  // if the step-up rule emptied the market, mid-table clubs nearer your own level still come in
+  if (!pool.length) pool = CLUBS.filter(club => {
+    if (club === P.club || isCollege(club)) return false;
+    if (Math.abs(club.str - P.ovr) > 6) return false;
+    const rivals = CLUBS.filter(x => x.league === club.league).sort((a, b) => b.str - a.str);
+    const seed = rivals.findIndex(x => x.name === club.name) + 1;
+    return seed > Math.ceil(rivals.length * .25);
+  });
+
+  // clubs that scouted you all season are first through the door
+  const watchers = (P.interest || []).map(x => clubByName(x.name)).filter(x => x && x !== P.club && pool.includes(x));
+  pool = [...new Set(shuffle(watchers).concat(shuffle(pool)))];
   if (!pool.length) return [];
-  return pool.slice(0, n).map(club => withTerms({ club, fee: P.age >= 33 ? 0 : value() * rnd(.85, 1.35) }));
+  // a late bid from above your level, for a season that turned heads
+  const out = pool.slice(0, n);
+  if (st.pull >= 5 && P.age <= 31 && Math.random() < clamp(.18 + st.pull * .04, .18, .6)) {
+    const big = shuffle(CLUBS.filter(x => x !== P.club && !isCollege(x) && x.str >= P.ovr + 3 && x.str <= P.ovr + 9
+      && !out.includes(x) && LEAGUE_RANK.indexOf(x.league) <= Math.max(0, myRank)))[0];
+    if (big) { out.unshift(big); P.lateBid = big.name; }
+  }
+  // the biggest clubs only bid when the season warranted it, and they pay a premium for it
+  return out.slice(0, n + 1).map(club => withTerms({
+    club,
+    fee: P.age >= 33 ? 0 : value() * rnd(.85, 1.35) * (club.str >= P.ovr + 3 ? 1.25 : 1),
+    project: clubProject(club),
+    bonus: Math.round(wageAt(club) * ri(6, 26)),
+    // your club can knock back a bid unless you have a clause or have asked to go
+    blocked: !P.clause && !P.reqDone && !P.released && !P.expiring && !P.loan && P.contract >= 1
+      && Math.random() < clamp(.42 - (P.ovr - P.club.str) * .04 + (P.age >= 30 ? -.15 : 0), .05, .55),
+  }));
 }
 
 // How much weight you carry at the table
@@ -2012,10 +2116,17 @@ function submitDemands() {
 
 function takeOffer(i) {
   const o = P.offers[i];
+  if (o && o.blocked) {
+    P.reqMsg = `🚫 ${P.club.name} turned down ${o.club.name}'s bid. Request a transfer from the squad screen if you want the move.`;
+    openClub();
+    return;
+  }
   P.nego = null;
   P.clause = o.clause || 0;
   P.squadOf = null;
   if (!o.renewal) { P.clubYears = 0; P.captain = false; P.manager = null; }
+  P.interest = []; P.lateBid = null;
+  if (o.bonus && !o.loan && !o.college && !o.academy) P.pendingBonus = o.bonus;
   if (o.academy) {
     P.note = `🎓 Switched academies — you're now with ${o.club.name}.`;
     P.club = o.club; P.squadOf = null; P.released = false; P.mustMove = false; P.offers = [];
@@ -2181,8 +2292,10 @@ function leagueMVP(leagueName, table, meEntry) {
 }
 
 // Ballon d'Or: the best 25 seasons on the planet
+// The Ballon d'Or is decided in Europe — play elsewhere and you are not on the ballot
+const inEurope = club => !!club && (LEAGUES[club.league] || {}).region === 'UEFA';
 function ballonDor(meEntry, meRank, meTeams) {
-  const elite = CLUBS.filter(c => !isCollege(c) && c.str >= 76);
+  const elite = CLUBS.filter(c => !isCollege(c) && c.str >= 76 && inEurope(c));
   const field = shuffle(elite).slice(0, 40).map(c => fakeStar(c, ri(1, 4), 20));
   const all = (meEntry ? [{ ...meEntry, you: true }] : []).concat(field)
     .map(c => ({
@@ -2599,6 +2712,10 @@ function renderPanel() {
         <span class="terms">${o.academy ? 'Academy scholarship' : o.loan ? 'Season-long loan · wage covered' : o.college
             ? 'Scholarship · amateur, no wage'
             : `<b>€${o.wage.toLocaleString()}/wk</b> · ${o.years} yr deal${o.fee ? ` · fee ${money(o.fee)}` : ' · free transfer'}`}</span>
+        ${o.project ? `<span class="terms muted">${o.project}</span>` : ''}
+        ${o.bonus && !o.loan && !o.college && !o.academy ? `<span class="terms">Signing bonus ${cash(o.bonus)}</span>` : ''}
+        ${o.fee && recordFee(o.club, o.fee) ? '<span class="terms">Club record fee</span>' : ''}
+        ${o.blocked ? `<span class="terms warn">${esc(P.club.name)} rejected the bid — ask for a transfer to force it through</span>` : ''}
         ${o.clause ? `<span class="terms">Release clause ${cash(o.clause)}</span>` : ''}
         ${o.roleProm ? '<span class="terms">Guaranteed starting role</span>' : ''}
         <em>${o.renewal ? 'Sign new contract →' : o.academy ? 'Join academy →' : o.loan ? 'Join on loan →' : o.college ? 'Commit & play season →' : 'Sign & play season →'}</em></button>`).join('')}</div>
