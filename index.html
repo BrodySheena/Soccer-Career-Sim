@@ -6,30 +6,34 @@
 <title>Career Mode — Soccer Career Simulator</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <h1>⚽ Career Mode</h1>
-  <p>Simulate a footballer's whole career, from 17-year-old prospect to retirement.</p>
-</header>
+<body class="start-page">
 <main>
-  <section id="setup" class="card setup">
-    <h2>Create your player</h2>
-    <label>Name<input id="name" maxlength="30" placeholder="Your player's name" required>
-      <small id="nameWarn" class="warn" hidden>Give your player a name to start.</small></label>
-    <div class="field-label">Nationality<div class="dd" id="nationPicker"></div></div>
-    <div class="field-label">Starting overall <b id="startOvrVal">52</b>
-      <input id="startOvr" type="range" min="40" max="70" value="52" step="1">
-      <small class="muted">Lower means a tougher climb. Higher means bigger academies come calling early.</small>
+  <section id="setup" class="setup">
+    <div class="setup-form">
+      <h1>Career Mode</h1>
+      <p class="lede">You're 15 and on trial. Win an academy place, turn pro and see how far you go before you retire.</p>
+      <div id="worldFacts" class="world-facts"></div>
+      <label>Name<input id="name" maxlength="30" placeholder="Your player's name" required>
+        <small id="nameWarn" class="warn" hidden>Give your player a name to start.</small></label>
+      <div class="field-label">Nationality<div class="dd" id="nationPicker"></div></div>
+      <div class="field-label"><span class="ovr-line">Starting overall <b id="startOvrVal">52</b></span>
+        <input id="startOvr" type="range" min="40" max="70" value="52" step="1" aria-label="Starting overall">
+        <small class="muted">Lower means a tougher climb. Higher means bigger academies come calling early.</small>
+      </div>
     </div>
-    <div class="field-label">Position</div>
-    <div id="positions" class="pos-grid"></div>
-    <button id="start" class="primary big">Start Career</button>
-    <button id="leaguesBtn" type="button" class="ghost">View all leagues &amp; divisions</button>
+    <div class="setup-pitch">
+      <div class="field-label" id="posLabel">Pick your position</div>
+      <div id="positions" class="pos-pitch turf" role="group" aria-labelledby="posLabel"></div>
+    </div>
+    <div class="setup-go">
+      <button id="start" class="primary big">Start career</button>
+      <button id="leaguesBtn" type="button" class="ghost">View all leagues &amp; divisions</button>
+    </div>
   </section>
 
   <div id="leaguesModal" class="modal" hidden>
     <div class="modal-box card">
-      <div class="modal-head"><h2>Leagues &amp; Divisions</h2><button type="button" class="modal-close" id="leaguesClose" aria-label="Close">✕</button></div>
+      <div class="modal-head"><h2>Leagues &amp; divisions</h2><button type="button" class="modal-close" id="leaguesClose" aria-label="Close">✕</button></div>
       <div id="leaguesList"></div>
     </div>
   </div>
