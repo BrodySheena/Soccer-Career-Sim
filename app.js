@@ -86,6 +86,36 @@ const LEAGUES = {
   'Allsvenskan': { cup: 'Svenska Cupen', region: 'UEFA' },
   'Liga I': { cup: 'Cupa României', region: 'UEFA' },
   'Serbian SuperLiga': { cup: 'Serbian Cup', region: 'UEFA' },
+  'League Two': { cup: 'FA Cup', region: null },
+  'Primera Federación G1': { cup: 'Copa del Rey', region: null },
+  'Primera Federación G2': { cup: 'Copa del Rey', region: null },
+  'Serie C Girone C': { cup: 'Coppa Italia Serie C', region: null },
+  'Ligue 3': { cup: 'Coupe de France', region: null },
+  'Liga 3': { cup: 'Taça de Portugal', region: null },
+  'Scottish League One': { cup: 'Scottish Cup', region: null },
+  'Brasileirão Série C': { cup: 'Copa do Brasil', region: null },
+  'USL Championship': { cup: 'U.S. Open Cup', region: null },
+  'Liga de Expansión MX': { cup: 'Copa MX', region: null },
+  'J2 League': { cup: 'Emperor\'s Cup', region: null },
+  'J3 League': { cup: 'Emperor\'s Cup', region: null },
+  'K League 2': { cup: 'Korea Cup', region: null },
+  'China League One': { cup: 'Chinese FA Cup', region: null },
+  'Saudi First Division': { cup: 'King\'s Cup', region: null },
+  'I liga': { cup: 'Polish Cup', region: null },
+  'Swiss Challenge League': { cup: 'Swiss Cup', region: null },
+  'Danish 1st Division': { cup: 'Danish Cup', region: null },
+  'Norwegian First Division': { cup: 'Norwegian Cup', region: null },
+  'Superettan': { cup: 'Svenska Cupen', region: null },
+  'Czech National League': { cup: 'Czech Cup', region: null },
+  'Croatian First League': { cup: 'Croatian Cup', region: null },
+  'Serbian First League': { cup: 'Serbian Cup', region: null },
+  'Liga II': { cup: 'Cupa României', region: null },
+  'Hungarian NB II': { cup: 'Magyar Kupa', region: null },
+  'Slovak 2. Liga': { cup: 'Slovak Cup', region: null },
+  'Ukrainian First League': { cup: 'Ukrainian Cup', region: null },
+  'Ykkösliiga': { cup: 'Finnish Cup', region: null },
+  'Categoría Primera B': { cup: 'Copa Colombia', region: null },
+  'Primera B de Chile': { cup: 'Copa Chile', region: null },
 };
 
 const CONFED_CUP = { UEFA: 'Euros', CONMEBOL: 'Copa América', CAF: 'AFCON', AFC: 'Asian Cup', CONCACAF: 'Gold Cup', OFC: 'OFC Nations Cup' };
@@ -114,42 +144,72 @@ const CLUB_DATA = {
   "K League 1": [["Jeonbuk Hyundai Motors", 67, "#00843D", "#FFFFFF"], ["Ulsan HD", 66, "#003DA5", "#FFE500"], ["FC Seoul", 66, "#C8102E", "#000000"], ["Pohang Steelers", 65, "#E60012", "#000000"], ["Gangwon FC", 64, "#F37021", "#00843D"], ["Daejeon Hana Citizen", 64, "#5B2C83", "#00843D"], ["Gwangju FC", 63, "#FFE500", "#E60012"], ["Jeju SK", 63, "#F37021", "#FFFFFF"], ["FC Anyang", 63, "#5B2C83", "#FFFFFF"], ["Gimcheon Sangmu", 63, "#E60012", "#002D72"], ["Incheon United", 63, "#003DA5", "#000000"], ["Bucheon FC 1995", 62, "#E60012", "#FFFFFF"]],
   "Ekstraklasa": [["Lech Poznań", 67, "#003DA5", "#FFFFFF"], ["Legia Warsaw", 67, "#FFFFFF", "#00843D"], ["Raków Częstochowa", 67, "#C8102E", "#002D72"], ["Jagiellonia Białystok", 66, "#FFE500", "#E60012"], ["Pogoń Szczecin", 65, "#002D72", "#8A1538"], ["Widzew Łódź", 64, "#E60012", "#FFFFFF"], ["Górnik Zabrze", 64, "#003DA5", "#E60012"], ["Piast Gliwice", 64, "#002D72", "#E60012"], ["Zagłębie Lubin", 63, "#F37021", "#00843D"], ["GKS Katowice", 63, "#FFE500", "#00843D"], ["Cracovia", 63, "#E60012", "#FFFFFF"], ["Wisła Kraków", 63, "#E60012", "#FFFFFF"], ["Korona Kielce", 62, "#FFE500", "#E60012"], ["Motor Lublin", 62, "#FFE500", "#003DA5"], ["Radomiak Radom", 62, "#00843D", "#FFFFFF"], ["Wisła Płock", 62, "#003DA5", "#FFFFFF"], ["Śląsk Wrocław", 62, "#00843D", "#FFFFFF"], ["Wieczysta Kraków", 61, "#FFE500", "#000000"]],
   "Serie B": [["Cremonese", 68, "#C8102E", "#A6A6A6"], ["Hellas Verona", 68, "#FFE500", "#002D72"], ["Pisa", 67, "#002D72", "#000000"], ["Palermo", 67, "#F4B6C2", "#000000"], ["Sampdoria", 66, "#003DA5", "#FFFFFF"], ["Empoli", 66, "#003DA5", "#FFFFFF"], ["Catanzaro", 65, "#FFE500", "#C8102E"], ["Modena", 65, "#FFE500", "#002D72"], ["Cesena", 64, "#FFFFFF", "#000000"], ["Südtirol", 64, "#E60012", "#FFFFFF"], ["Padova", 64, "#FFFFFF", "#C8102E"], ["Mantova", 64, "#FFFFFF", "#C8102E"], ["Juve Stabia", 63, "#FFE500", "#003DA5"], ["Carrarese", 63, "#FFE500", "#003DA5"], ["Avellino", 63, "#00843D", "#FFFFFF"], ["Vicenza", 63, "#C8102E", "#FFFFFF"], ["Benevento", 63, "#FFE500", "#C8102E"], ["Virtus Entella", 62, "#6CACE4", "#FFFFFF"], ["Ascoli", 62, "#000000", "#FFFFFF"], ["Arezzo", 62, "#8A1538", "#FFFFFF"]],
-  "Segunda División": [["Real Oviedo", 65, "#003DA5", "#FFFFFF"], ["Mallorca", 65, "#C8102E", "#000000"], ["Girona", 65, "#C8102E", "#FFFFFF"], ["Las Palmas", 65, "#FFE500", "#003DA5"], ["Almería", 64, "#C8102E", "#FFFFFF"], ["Zaragoza", 64, "#FFFFFF", "#003DA5"], ["Sporting Gijón", 64, "#C8102E", "#FFFFFF"], ["Cádiz", 64, "#FFE500", "#003DA5"], ["Granada", 64, "#C8102E", "#FFFFFF"], ["Eibar", 64, "#C8102E", "#003DA5"], ["Leganés", 64, "#003DA5", "#FFFFFF"], ["Huesca", 63, "#003DA5", "#C8102E"], ["Burgos", 63, "#FFFFFF", "#000000"], ["Albacete", 63, "#FFFFFF", "#C8102E"], ["Mirandés", 63, "#C8102E", "#000000"], ["Castellón", 63, "#000000", "#C8102E"], ["Córdoba", 63, "#00843D", "#FFFFFF"], ["Real Valladolid", 63, "#5B2C83", "#FFFFFF"], ["Cultural Leonesa", 62, "#C8102E", "#FFFFFF"], ["Real Sociedad B", 62, "#003DA5", "#FFFFFF"], ["Andorra", 62, "#FFE500", "#C8102E"], ["Ceuta", 62, "#000000", "#FFFFFF"]],
-  "Ligue 2": [["Nantes", 66, "#FFE500", "#00843D"], ["Saint-Étienne", 66, "#00843D", "#FFFFFF"], ["Metz", 65, "#8A1538", "#FFFFFF"], ["Reims", 65, "#C8102E", "#FFFFFF"], ["Montpellier", 65, "#003DA5", "#F37021"], ["Guingamp", 64, "#C8102E", "#000000"], ["Dunkerque", 64, "#003DA5", "#C8102E"], ["Clermont Foot", 64, "#C8102E", "#003DA5"], ["Red Star", 63, "#00843D", "#FFFFFF"], ["Grenoble", 63, "#003DA5", "#FFFFFF"], ["Rodez", 63, "#C8102E", "#FFFFFF"], ["Annecy", 63, "#C8102E", "#FFFFFF"], ["Nancy", 63, "#C8102E", "#FFFFFF"], ["Pau", 63, "#FFE500", "#003DA5"], ["Laval", 62, "#FFE500", "#000000"], ["Boulogne", 62, "#C8102E", "#000000"], ["Sochaux", 62, "#FFE500", "#003DA5"], ["Fleury", 61, "#003DA5", "#FFFFFF"]],
+  "Segunda División": [["Real Oviedo", 65, "#003DA5", "#FFFFFF"], ["Mallorca", 65, "#C8102E", "#000000"], ["Girona", 65, "#C8102E", "#FFFFFF"], ["Las Palmas", 65, "#FFE500", "#003DA5"], ["Almería", 64, "#C8102E", "#FFFFFF"], ["Sporting Gijón", 64, "#C8102E", "#FFFFFF"], ["Cádiz", 64, "#FFE500", "#003DA5"], ["Granada", 64, "#C8102E", "#FFFFFF"], ["Eibar", 64, "#C8102E", "#003DA5"], ["Leganés", 64, "#003DA5", "#FFFFFF"], ["Burgos", 63, "#FFFFFF", "#000000"], ["Albacete", 63, "#FFFFFF", "#C8102E"], ["Castellón", 63, "#000000", "#C8102E"], ["Córdoba", 63, "#00843D", "#FFFFFF"], ["Real Valladolid", 63, "#5B2C83", "#FFFFFF"], ["Tenerife", 63, "#FFFFFF", "#003DA5"], ["Real Sociedad B", 62, "#003DA5", "#FFFFFF"], ["Andorra", 62, "#FFE500", "#C8102E"], ["Ceuta", 62, "#000000", "#FFFFFF"], ["Eldense", 62, "#003DA5", "#8A1538"], ["Sabadell", 62, "#003DA5", "#FFFFFF"], ["Celta Fortuna", 62, "#6CACE4", "#FFFFFF"]],
+  "Ligue 2": [["Nantes", 66, "#FFE500", "#00843D"], ["Saint-Étienne", 66, "#00843D", "#FFFFFF"], ["Metz", 65, "#8A1538", "#FFFFFF"], ["Reims", 65, "#C8102E", "#FFFFFF"], ["Montpellier", 65, "#003DA5", "#F37021"], ["Guingamp", 64, "#C8102E", "#000000"], ["Dunkerque", 64, "#003DA5", "#C8102E"], ["Clermont Foot", 64, "#C8102E", "#003DA5"], ["Red Star", 63, "#00843D", "#FFFFFF"], ["Grenoble", 63, "#003DA5", "#FFFFFF"], ["Rodez", 63, "#C8102E", "#FFFFFF"], ["Annecy", 63, "#C8102E", "#FFFFFF"], ["Nancy", 63, "#C8102E", "#FFFFFF"], ["Pau", 63, "#FFE500", "#003DA5"], ["Laval", 62, "#FFE500", "#000000"], ["Boulogne", 62, "#C8102E", "#000000"], ["Sochaux", 62, "#FFE500", "#003DA5"], ["Dijon", 62, "#C8102E", "#FFFFFF"]],
   "Eerste Divisie": [["Heracles Almelo", 63, "#000000", "#FFFFFF"], ["NAC Breda", 63, "#FFE500", "#000000"], ["Volendam", 63, "#F37021", "#FFFFFF"], ["RKC Waalwijk", 63, "#FFE500", "#003DA5"], ["Almere City", 62, "#C8102E", "#000000"], ["De Graafschap", 62, "#003DA5", "#FFFFFF"], ["Roda JC", 62, "#FFE500", "#000000"], ["Emmen", 62, "#C8102E", "#FFFFFF"], ["Den Bosch", 61, "#003DA5", "#FFFFFF"], ["Dordrecht", 61, "#00843D", "#FFFFFF"], ["FC Eindhoven", 61, "#003DA5", "#C8102E"], ["Helmond Sport", 61, "#C8102E", "#000000"], ["TOP Oss", 61, "#C8102E", "#000000"], ["MVV Maastricht", 61, "#C8102E", "#FFFFFF"], ["Jong Ajax", 62, "#FFFFFF", "#D2122E"], ["Jong PSV", 62, "#ED1C24", "#FFFFFF"], ["Jong AZ", 61, "#E10014", "#FFFFFF"], ["Jong Utrecht", 61, "#C8102E", "#FFFFFF"], ["Vitesse", 61, "#FFE500", "#000000"], ["Jong Feyenoord", 61, "#E30613", "#FFFFFF"]],
   "Liga Portugal 2": [["Torreense", 64, "#00843D", "#FFFFFF"], ["Tondela", 64, "#FFE500", "#000000"], ["AFS", 63, "#FFE500", "#000000"], ["Chaves", 63, "#C8102E", "#003DA5"], ["Portimonense", 63, "#000000", "#FFFFFF"], ["Académica", 63, "#000000", "#FFFFFF"], ["Farense", 63, "#FFFFFF", "#000000"], ["Penafiel", 63, "#C8102E", "#FFE500"], ["Vizela", 62, "#C8102E", "#FFFFFF"], ["Leixões", 62, "#C8102E", "#FFFFFF"], ["Feirense", 62, "#003DA5", "#FFFFFF"], ["Felgueiras", 62, "#003DA5", "#FFFFFF"], ["Amarante", 61, "#C8102E", "#000000"], ["Lusitânia Lourosa", 61, "#FFE500", "#000000"], ["União de Leiria", 62, "#003DA5", "#FFFFFF"], ["Porto B", 63, "#00428C", "#FFFFFF"], ["Benfica B", 63, "#E83030", "#FFFFFF"], ["Sporting CP B", 63, "#008057", "#FFFFFF"]],
   "Challenger Pro League": [["Dender", 62, "#FFE500", "#000000"], ["Lokeren", 62, "#FFE500", "#000000"], ["Beerschot", 62, "#5B2C83", "#FFFFFF"], ["Seraing", 62, "#C8102E", "#00843D"], ["Patro Eisden", 62, "#FFE500", "#003DA5"], ["Lierse", 61, "#FFE500", "#000000"], ["Francs Borains", 61, "#00843D", "#FFFFFF"], ["Eupen", 61, "#000000", "#C8102E"], ["Virton", 61, "#FFE500", "#000000"], ["Hasselt", 61, "#00843D", "#FFFFFF"], ["RWDM", 61, "#FFFFFF", "#000000"], ["Jong Genk", 61, "#0054A6", "#FFFFFF"], ["RSCA Futures", 61, "#4F2D7F", "#FFFFFF"], ["Club NXT", 61, "#0067CE", "#000000"], ["Jong Gent", 61, "#005CA9", "#FFFFFF"]],
   "Scottish Championship": [["Livingston", 61, "#FFE500", "#000000"], ["Partick Thistle", 61, "#C8102E", "#FFE500"], ["Dunfermline", 61, "#000000", "#FFFFFF"], ["Raith Rovers", 60, "#003DA5", "#FFFFFF"], ["Ayr United", 60, "#000000", "#FFFFFF"], ["Greenock Morton", 60, "#003DA5", "#FFFFFF"], ["Arbroath", 60, "#8A1538", "#FFFFFF"], ["Inverness CT", 60, "#003DA5", "#C8102E"], ["Queen's Park", 59, "#000000", "#FFFFFF"], ["Stenhousemuir", 59, "#C8102E", "#FFFFFF"]],
   "NCAA Division I": [["Georgetown", 64, "#002147", "#8A8B8C"], ["SMU", 64, "#C8102E", "#002F6C"], ["Clemson", 63, "#F66733", "#522D80"], ["Indiana", 63, "#990000", "#FFFFFF"], ["Akron", 63, "#041E42", "#A89968"], ["Washington", 63, "#4B2E83", "#B7A57A"], ["North Carolina", 63, "#7BAFD4", "#FFFFFF"], ["Notre Dame", 62, "#0C2340", "#C99700"], ["Stanford", 62, "#8C1515", "#FFFFFF"], ["Creighton", 62, "#0000FF", "#FFFFFF"], ["Ohio State", 62, "#BB0000", "#666666"], ["Duke", 62, "#003087", "#FFFFFF"], ["Maryland", 62, "#E03A3E", "#FFD520"], ["Wake Forest", 62, "#9E7E38", "#000000"], ["Virginia", 62, "#232D4B", "#F84C1E"], ["NC State", 61, "#CC0000", "#FFFFFF"], ["Florida State", 61, "#782F40", "#CEB888"], ["Vanderbilt", 61, "#866D4B", "#000000"], ["South Carolina", 61, "#73000A", "#000000"], ["UCLA", 61, "#2D68C4", "#F2A900"]],
-  "Swiss Super League": [["Young Boys", 70, "#FFE500", "#000000"], ["Basel", 70, "#C8102E", "#003DA5"], ["Servette", 68, "#8A1538", "#FFFFFF"], ["Lugano", 67, "#000000", "#FFFFFF"], ["St. Gallen", 67, "#00843D", "#FFFFFF"], ["Zürich", 66, "#003DA5", "#FFFFFF"], ["Luzern", 66, "#003DA5", "#FFFFFF"], ["Lausanne", 66, "#003DA5", "#FFFFFF"], ["Sion", 65, "#C8102E", "#FFFFFF"], ["Grasshoppers", 65, "#003DA5", "#FFFFFF"], ["Winterthur", 64, "#C8102E", "#FFFFFF"], ["Yverdon", 63, "#00843D", "#FFE500"]],
+  "Swiss Super League": [["Young Boys", 70, "#FFE500", "#000000"], ["Basel", 70, "#C8102E", "#003DA5"], ["Servette", 68, "#8A1538", "#FFFFFF"], ["Thun", 68, "#C8102E", "#FFFFFF"], ["Lugano", 67, "#000000", "#FFFFFF"], ["St. Gallen", 67, "#00843D", "#FFFFFF"], ["Zürich", 66, "#003DA5", "#FFFFFF"], ["Luzern", 66, "#003DA5", "#FFFFFF"], ["Lausanne", 66, "#003DA5", "#FFFFFF"], ["Sion", 65, "#C8102E", "#FFFFFF"], ["Grasshoppers", 65, "#003DA5", "#FFFFFF"], ["Vaduz", 64, "#C8102E", "#FFFFFF"]],
   "Greek Super League": [["Olympiacos", 73, "#C8102E", "#FFFFFF"], ["PAOK", 71, "#000000", "#FFFFFF"], ["AEK Athens", 70, "#FFE500", "#000000"], ["Panathinaikos", 70, "#00843D", "#FFFFFF"], ["Aris", 67, "#FFE500", "#000000"], ["Asteras Tripolis", 65, "#FFE500", "#003DA5"], ["Atromitos", 64, "#003DA5", "#FFFFFF"], ["Volos", 64, "#C8102E", "#003DA5"], ["OFI Crete", 64, "#000000", "#FFFFFF"], ["Panserraikos", 63, "#C8102E", "#FFFFFF"], ["Lamia", 63, "#00843D", "#FFFFFF"], ["Levadiakos", 63, "#00843D", "#FFE500"], ["Kallithea", 62, "#C8102E", "#FFFFFF"], ["Panetolikos", 62, "#FFE500", "#003DA5"]],
-  "Danish Superliga": [["Copenhagen", 70, "#FFFFFF", "#003DA5"], ["Midtjylland", 69, "#000000", "#C8102E"], ["Brøndby", 68, "#FFE500", "#003DA5"], ["Nordsjælland", 67, "#FFE500", "#C8102E"], ["AGF", 66, "#FFFFFF", "#003DA5"], ["Silkeborg", 65, "#C8102E", "#FFFFFF"], ["Randers", 65, "#003DA5", "#FFFFFF"], ["Viborg", 64, "#00843D", "#FFFFFF"], ["Lyngby", 64, "#003DA5", "#FFE500"], ["Vejle", 63, "#C8102E", "#FFFFFF"], ["Sønderjyske", 63, "#003DA5", "#FFE500"], ["AaB", 63, "#C8102E", "#FFFFFF"]],
-  "Eliteserien": [["Bodø/Glimt", 70, "#FFE500", "#000000"], ["Brann", 67, "#C8102E", "#FFFFFF"], ["Molde", 67, "#003DA5", "#FFFFFF"], ["Rosenborg", 66, "#000000", "#FFFFFF"], ["Viking", 65, "#003DA5", "#FFFFFF"], ["Lillestrøm", 64, "#FFE500", "#000000"], ["Tromsø", 64, "#C8102E", "#FFFFFF"], ["Sarpsborg 08", 63, "#003DA5", "#FFFFFF"], ["Fredrikstad", 63, "#C8102E", "#FFFFFF"], ["Strømsgodset", 63, "#003DA5", "#FFFFFF"], ["Haugesund", 62, "#FFFFFF", "#003DA5"], ["KFUM Oslo", 62, "#003DA5", "#FFE500"], ["Kristiansund", 62, "#003DA5", "#FFFFFF"], ["HamKam", 61, "#00843D", "#FFFFFF"], ["Sandefjord", 61, "#003DA5", "#FFFFFF"], ["Bryne", 61, "#C8102E", "#FFFFFF"]],
-  "Czech First League": [["Slavia Prague", 70, "#C8102E", "#FFFFFF"], ["Sparta Prague", 70, "#8A1538", "#FFE500"], ["Viktoria Plzeň", 68, "#C8102E", "#003DA5"], ["Baník Ostrava", 65, "#003DA5", "#FFFFFF"], ["Slovan Liberec", 64, "#003DA5", "#FFFFFF"], ["Sigma Olomouc", 64, "#003DA5", "#FFFFFF"], ["Mladá Boleslav", 64, "#003DA5", "#FFFFFF"], ["Jablonec", 64, "#00843D", "#FFE500"], ["Teplice", 63, "#FFE500", "#003DA5"], ["Hradec Králové", 63, "#000000", "#FFFFFF"], ["Slovácko", 63, "#003DA5", "#FFE500"], ["Bohemians 1905", 63, "#00843D", "#FFFFFF"], ["Pardubice", 62, "#C8102E", "#FFFFFF"], ["Karviná", 62, "#00843D", "#FFFFFF"], ["Dukla Prague", 62, "#FFE500", "#8A1538"], ["Zlín", 61, "#FFE500", "#003DA5"]],
+  "Danish Superliga": [["Copenhagen", 70, "#FFFFFF", "#003DA5"], ["Midtjylland", 69, "#000000", "#C8102E"], ["Brøndby", 68, "#FFE500", "#003DA5"], ["Nordsjælland", 67, "#FFE500", "#C8102E"], ["AGF", 66, "#FFFFFF", "#003DA5"], ["Silkeborg", 65, "#C8102E", "#FFFFFF"], ["Randers", 65, "#003DA5", "#FFFFFF"], ["Viborg", 64, "#00843D", "#FFFFFF"], ["Lyngby", 64, "#003DA5", "#FFE500"], ["OB", 64, "#003DA5", "#FFFFFF"], ["Sønderjyske", 63, "#003DA5", "#FFE500"], ["Horsens", 62, "#FFE500", "#000000"]],
+  "Eliteserien": [["Bodø/Glimt", 70, "#FFE500", "#000000"], ["Brann", 67, "#C8102E", "#FFFFFF"], ["Molde", 67, "#003DA5", "#FFFFFF"], ["Rosenborg", 66, "#000000", "#FFFFFF"], ["Viking", 65, "#003DA5", "#FFFFFF"], ["Lillestrøm", 64, "#FFE500", "#000000"], ["Tromsø", 64, "#C8102E", "#FFFFFF"], ["Vålerenga", 64, "#003DA5", "#C8102E"], ["Sarpsborg 08", 63, "#003DA5", "#FFFFFF"], ["Fredrikstad", 63, "#C8102E", "#FFFFFF"], ["KFUM Oslo", 62, "#003DA5", "#FFE500"], ["Kristiansund", 62, "#003DA5", "#FFFFFF"], ["HamKam", 61, "#00843D", "#FFFFFF"], ["Sandefjord", 61, "#003DA5", "#FFFFFF"], ["Start", 61, "#FFE500", "#000000"], ["Aalesund", 61, "#F37021", "#003DA5"]],
+  "Czech First League": [["Slavia Prague", 70, "#C8102E", "#FFFFFF"], ["Sparta Prague", 70, "#8A1538", "#FFE500"], ["Viktoria Plzeň", 68, "#C8102E", "#003DA5"], ["Baník Ostrava", 65, "#003DA5", "#FFFFFF"], ["Slovan Liberec", 64, "#003DA5", "#FFFFFF"], ["Sigma Olomouc", 64, "#003DA5", "#FFFFFF"], ["Mladá Boleslav", 64, "#003DA5", "#FFFFFF"], ["Jablonec", 64, "#00843D", "#FFE500"], ["Teplice", 63, "#FFE500", "#003DA5"], ["Hradec Králové", 63, "#000000", "#FFFFFF"], ["Slovácko", 63, "#003DA5", "#FFE500"], ["Bohemians 1905", 63, "#00843D", "#FFFFFF"], ["Pardubice", 62, "#C8102E", "#FFFFFF"], ["Karviná", 62, "#00843D", "#FFFFFF"], ["Zbrojovka Brno", 62, "#C8102E", "#FFFFFF"], ["Zlín", 61, "#FFE500", "#003DA5"]],
   "TFF 1. Lig": [["Bodrum", 65, "#00843D", "#FFFFFF"], ["Çaykur Rizespor", 65, "#00843D", "#003DA5"], ["Sivasspor", 65, "#D2122E", "#FFFFFF"], ["Boluspor", 64, "#C8102E", "#FFFFFF"], ["Sakaryaspor", 64, "#00843D", "#000000"], ["Keçiörengücü", 63, "#C8102E", "#FFFFFF"], ["Manisa FK", 63, "#000000", "#FFE500"], ["Ümraniyespor", 63, "#C8102E", "#FFFFFF"], ["Pendikspor", 63, "#C8102E", "#FFFFFF"], ["Adana Demirspor", 62, "#003DA5", "#FFFFFF"], ["Şanlıurfaspor", 62, "#00843D", "#FFE500"], ["Amed SK", 62, "#C8102E", "#00843D"], ["Hatayspor", 62, "#C8102E", "#FFFFFF"], ["Bandırmaspor", 61, "#C8102E", "#FFFFFF"], ["Esenler Erokspor", 61, "#003DA5", "#FFFFFF"], ["Iğdır FK", 60, "#00843D", "#FFFFFF"], ["Serikspor", 60, "#C8102E", "#FFE500"], ["Adanaspor", 60, "#FFA500", "#FFFFFF"]],
   "Austrian 2. Liga": [["First Vienna", 63, "#003DA5", "#FFE500"], ["Admira Wacker", 63, "#000000", "#FFFFFF"], ["St. Pölten", 63, "#FFE500", "#003DA5"], ["Kapfenberger SV", 62, "#003DA5", "#FFFFFF"], ["Horn", 62, "#00843D", "#FFFFFF"], ["Amstetten", 62, "#000000", "#FFE500"], ["Liefering", 62, "#C8102E", "#FFFFFF"], ["Stripfing", 61, "#003DA5", "#FFFFFF"], ["Sturm Graz II", 61, "#000000", "#FFFFFF"], ["Rapid Wien II", 61, "#00843D", "#FFFFFF"], ["Bregenz", 60, "#C8102E", "#FFFFFF"], ["Hertha Wels", 60, "#00843D", "#FFFFFF"], ["Leoben", 60, "#003DA5", "#FFFFFF"], ["Voitsberg", 59, "#C8102E", "#000000"], ["Lafnitz", 59, "#FFE500", "#000000"], ["Sankt Anna", 59, "#00843D", "#FFE500"]],
   "Super League 2": [["Kifisia", 62, "#00843D", "#FFFFFF"], ["Niki Volos", 61, "#003DA5", "#FFFFFF"], ["Ilioupoli", 61, "#C8102E", "#FFFFFF"], ["Makedonikos", 61, "#003DA5", "#FFE500"], ["Chania", 60, "#000000", "#FFE500"], ["Kalamata", 60, "#000000", "#FFFFFF"], ["Panionios", 60, "#003DA5", "#C8102E"], ["Iraklis", 60, "#003DA5", "#FFFFFF"], ["Episkopi", 59, "#C8102E", "#FFFFFF"], ["Egaleo", 59, "#003DA5", "#FFFFFF"], ["Marko", 59, "#00843D", "#FFFFFF"], ["Aiolikos", 58, "#003DA5", "#FFFFFF"], ["Olympiacos B", 58, "#C8102E", "#FFFFFF"], ["PAOK B", 58, "#000000", "#FFFFFF"], ["AEL", 58, "#00843D", "#FFFFFF"], ["Diagoras", 57, "#003DA5", "#FFFFFF"]],
-  "Allsvenskan": [["Malmö FF", 70, "#0099D8", "#FFFFFF"], ["Djurgården", 68, "#003DA5", "#FFFFFF"], ["Hammarby", 68, "#00843D", "#FFFFFF"], ["AIK", 67, "#000000", "#FFE500"], ["Elfsborg", 67, "#FFE500", "#000000"], ["Häcken", 67, "#FFE500", "#000000"], ["IFK Göteborg", 66, "#003DA5", "#FFFFFF"], ["Mjällby", 66, "#FFE500", "#000000"], ["Norrköping", 65, "#003DA5", "#FFFFFF"], ["Sirius", 64, "#003DA5", "#FFFFFF"], ["Halmstad", 64, "#003DA5", "#FFFFFF"], ["GAIS", 64, "#00843D", "#FFFFFF"], ["Värnamo", 63, "#C8102E", "#FFFFFF"], ["Brommapojkarna", 63, "#C8102E", "#000000"], ["Degerfors", 63, "#C8102E", "#FFFFFF"], ["Östers IF", 62, "#C8102E", "#FFFFFF"]],
-  "Liga I": [["FCSB", 68, "#C8102E", "#003DA5"], ["CFR Cluj", 67, "#C8102E", "#FFFFFF"], ["Universitatea Craiova", 67, "#003DA5", "#FFFFFF"], ["Rapid București", 65, "#7B1FA2", "#FFFFFF"], ["Farul Constanța", 64, "#003DA5", "#FFE500"], ["Sepsi OSK", 64, "#000000", "#C8102E"], ["Dinamo București", 64, "#C8102E", "#FFFFFF"], ["Botoșani", 63, "#C8102E", "#FFE500"], ["UTA Arad", 63, "#C8102E", "#FFFFFF"], ["Petrolul Ploiești", 63, "#FFE500", "#003DA5"], ["Oțelul Galați", 62, "#C8102E", "#FFFFFF"], ["Hermannstadt", 62, "#C8102E", "#000000"], ["Unirea Slobozia", 61, "#00843D", "#FFFFFF"], ["Metaloglobus", 60, "#003DA5", "#FFFFFF"], ["Csíkszereda", 60, "#C8102E", "#000000"], ["Gloria Buzău", 60, "#FFE500", "#003DA5"]],
-  "Serbian SuperLiga": [["Red Star Belgrade", 71, "#C8102E", "#FFFFFF"], ["Partizan", 68, "#000000", "#FFFFFF"], ["Vojvodina", 65, "#C8102E", "#FFFFFF"], ["TSC Bačka Topola", 64, "#003DA5", "#FFFFFF"], ["Čukarički", 64, "#003DA5", "#FFFFFF"], ["Radnički 1923", 63, "#C8102E", "#FFFFFF"], ["Spartak Subotica", 63, "#003DA5", "#FFFFFF"], ["Novi Pazar", 62, "#00843D", "#FFFFFF"], ["Mladost Lučani", 62, "#00843D", "#FFFFFF"], ["Radnik Surdulica", 61, "#C8102E", "#000000"], ["Železničar Pančevo", 61, "#003DA5", "#FFFFFF"], ["Javor Ivanjica", 60, "#00843D", "#FFE500"], ["OFK Beograd", 60, "#003DA5", "#C8102E"], ["Napredak", 60, "#C8102E", "#FFFFFF"], ["Tekstilac", 59, "#003DA5", "#FFFFFF"], ["Jedinstvo", 59, "#C8102E", "#FFFFFF"]],
-  "Chinese Super League": [["Shanghai Port", 66, "#C8102E", "#FFFFFF"], ["Shanghai Shenhua", 65, "#003DA5", "#FFFFFF"], ["Beijing Guoan", 65, "#00843D", "#FFFFFF"], ["Shandong Taishan", 65, "#FF6600", "#FFFFFF"], ["Chengdu Rongcheng", 64, "#C8102E", "#FFE500"], ["Zhejiang FC", 63, "#00843D", "#FFFFFF"], ["Tianjin Jinmen Tiger", 63, "#003DA5", "#FFFFFF"], ["Wuhan Three Towns", 63, "#C8102E", "#000000"], ["Henan FC", 62, "#C8102E", "#FFFFFF"], ["Qingdao Hainiu", 62, "#FFE500", "#000000"], ["Changchun Yatai", 62, "#00843D", "#FFFFFF"], ["Meizhou Hakka", 61, "#FFE500", "#C8102E"], ["Dalian Yingbo", 61, "#003DA5", "#FFFFFF"], ["Qingdao West Coast", 60, "#C8102E", "#003DA5"], ["Yunnan Yukun", 60, "#00843D", "#FFE500"], ["Shenzhen Peng City", 60, "#C8102E", "#FFFFFF"]],
+  "Allsvenskan": [["Malmö FF", 70, "#0099D8", "#FFFFFF"], ["Djurgården", 68, "#003DA5", "#FFFFFF"], ["Hammarby", 68, "#00843D", "#FFFFFF"], ["AIK", 67, "#000000", "#FFE500"], ["Elfsborg", 67, "#FFE500", "#000000"], ["Häcken", 67, "#FFE500", "#000000"], ["IFK Göteborg", 66, "#003DA5", "#FFFFFF"], ["Mjällby", 66, "#FFE500", "#000000"], ["Sirius", 64, "#003DA5", "#FFFFFF"], ["Halmstad", 64, "#003DA5", "#FFFFFF"], ["GAIS", 64, "#00843D", "#FFFFFF"], ["Brommapojkarna", 63, "#C8102E", "#000000"], ["Degerfors", 63, "#C8102E", "#FFFFFF"], ["Kalmar FF", 63, "#C8102E", "#FFFFFF"], ["Västerås SK", 62, "#00843D", "#FFFFFF"], ["Örgryte", 62, "#C8102E", "#003DA5"]],
+  "Liga I": [["FCSB", 68, "#C8102E", "#003DA5"], ["CFR Cluj", 67, "#C8102E", "#FFFFFF"], ["Universitatea Craiova", 67, "#003DA5", "#FFFFFF"], ["Universitatea Cluj", 66, "#000000", "#FFFFFF"], ["Rapid București", 65, "#7B1FA2", "#FFFFFF"], ["Farul Constanța", 64, "#003DA5", "#FFE500"], ["Sepsi OSK", 64, "#000000", "#C8102E"], ["Dinamo București", 64, "#C8102E", "#FFFFFF"], ["Botoșani", 63, "#C8102E", "#FFE500"], ["UTA Arad", 63, "#C8102E", "#FFFFFF"], ["Petrolul Ploiești", 63, "#FFE500", "#003DA5"], ["Oțelul Galați", 62, "#C8102E", "#FFFFFF"], ["Argeș Pitești", 62, "#5B2C83", "#FFFFFF"], ["Corvinul Hunedoara", 61, "#6CACE4", "#FFFFFF"], ["Voluntari", 61, "#003DA5", "#FFFFFF"], ["Csíkszereda", 60, "#C8102E", "#000000"]],
+  "Serbian SuperLiga": [["Red Star Belgrade", 71, "#C8102E", "#FFFFFF"], ["Partizan", 68, "#000000", "#FFFFFF"], ["Vojvodina", 65, "#C8102E", "#FFFFFF"], ["Čukarički", 64, "#003DA5", "#FFFFFF"], ["Radnički 1923", 63, "#C8102E", "#FFFFFF"], ["Novi Pazar", 62, "#00843D", "#FFFFFF"], ["Mladost Lučani", 62, "#00843D", "#FFFFFF"], ["IMT", 62, "#6CACE4", "#FFFFFF"], ["Radnik Surdulica", 61, "#C8102E", "#000000"], ["Železničar Pančevo", 61, "#003DA5", "#FFFFFF"], ["Radnički Niš", 61, "#C8102E", "#FFFFFF"], ["OFK Beograd", 60, "#003DA5", "#C8102E"], ["Mačva Šabac", 59, "#C8102E", "#000000"], ["Zemun", 59, "#003DA5", "#00843D"]],
+  "Chinese Super League": [["Shanghai Port", 66, "#C8102E", "#FFFFFF"], ["Shanghai Shenhua", 65, "#003DA5", "#FFFFFF"], ["Beijing Guoan", 65, "#00843D", "#FFFFFF"], ["Shandong Taishan", 65, "#FF6600", "#FFFFFF"], ["Chengdu Rongcheng", 64, "#C8102E", "#FFE500"], ["Zhejiang FC", 63, "#00843D", "#FFFFFF"], ["Tianjin Jinmen Tiger", 63, "#003DA5", "#FFFFFF"], ["Wuhan Three Towns", 63, "#C8102E", "#000000"], ["Henan FC", 62, "#C8102E", "#FFFFFF"], ["Qingdao Hainiu", 62, "#FFE500", "#000000"], ["Dalian Yingbo", 61, "#003DA5", "#FFFFFF"], ["Qingdao West Coast", 60, "#C8102E", "#003DA5"], ["Yunnan Yukun", 60, "#00843D", "#FFE500"], ["Shenzhen Peng City", 60, "#C8102E", "#FFFFFF"], ["Chongqing Tonglianglong", 60, "#C8102E", "#FFE500"], ["Liaoning Tieren", 60, "#C8102E", "#000000"]],
   "A-League Men": [["Melbourne City", 65, "#7BB3E0", "#FFFFFF"], ["Sydney FC", 65, "#87CEEB", "#003DA5"], ["Melbourne Victory", 64, "#003DA5", "#FFFFFF"], ["Western Sydney Wanderers", 64, "#C8102E", "#000000"], ["Adelaide United", 63, "#C8102E", "#000000"], ["Central Coast Mariners", 63, "#FFE500", "#003DA5"], ["Auckland FC", 63, "#003DA5", "#000000"], ["Macarthur FC", 62, "#000000", "#C8102E"], ["Brisbane Roar", 62, "#FF6600", "#000000"], ["Wellington Phoenix", 62, "#FFE500", "#000000"], ["Perth Glory", 61, "#5B2C83", "#FFFFFF"], ["Newcastle Jets", 61, "#C8102E", "#003DA5"], ["Western United", 61, "#00843D", "#FFE500"]],
   "Qatar Stars League": [["Al Sadd", 66, "#FFFFFF", "#000000"], ["Al Duhail", 66, "#C8102E", "#000000"], ["Al Rayyan", 64, "#C8102E", "#FFFFFF"], ["Al Gharafa", 64, "#000000", "#FFE500"], ["Al Arabi", 63, "#C8102E", "#FFFFFF"], ["Al Wakrah", 62, "#003DA5", "#FFFFFF"], ["Umm Salal", 62, "#FF6600", "#000000"], ["Qatar SC", 62, "#C8102E", "#FFE500"], ["Al Shamal", 61, "#00843D", "#FFFFFF"], ["Al Ahli Doha", 61, "#006633", "#FFFFFF"], ["Al Khor", 60, "#003DA5", "#FFE500"], ["Al Shahania", 60, "#00843D", "#000000"]],
-  "Ukrainian Premier League": [["Shakhtar Donetsk", 71, "#FF6600", "#000000"], ["Dynamo Kyiv", 70, "#FFFFFF", "#005CA9"], ["Zorya Luhansk", 65, "#000000", "#FFFFFF"], ["Kryvbas", 64, "#C8102E", "#FFFFFF"], ["Oleksandriya", 64, "#FFE500", "#000000"], ["Polissya Zhytomyr", 64, "#00843D", "#FFFFFF"], ["Veres Rivne", 63, "#C8102E", "#003DA5"], ["Kolos Kovalivka", 63, "#FFE500", "#00843D"], ["LNZ Cherkasy", 62, "#003DA5", "#FFE500"], ["Rukh Lviv", 62, "#C8102E", "#FFFFFF"], ["Obolon Kyiv", 61, "#00843D", "#FFE500"], ["Karpaty Lviv", 61, "#00843D", "#FFFFFF"], ["Chornomorets", 61, "#003DA5", "#FFFFFF"], ["Livyi Bereh", 60, "#000000", "#FFE500"]],
-  "Hungarian NB I": [["Ferencváros", 66, "#00843D", "#FFFFFF"], ["Puskás Akadémia", 64, "#003DA5", "#FFE500"], ["Fehérvár", 63, "#C8102E", "#003DA5"], ["Debrecen", 63, "#C8102E", "#FFFFFF"], ["Paksi FC", 62, "#00843D", "#FFE500"], ["Újpest", 62, "#5B2C83", "#FFFFFF"], ["MTK Budapest", 62, "#003DA5", "#FFFFFF"], ["Kisvárda", 61, "#FFE500", "#003DA5"], ["Zalaegerszeg", 61, "#003DA5", "#FFFFFF"], ["Diósgyőr", 61, "#C8102E", "#FFFFFF"], ["Nyíregyháza", 60, "#FFE500", "#003DA5"], ["Győr ETO", 60, "#00843D", "#FFFFFF"]],
-  "Veikkausliiga": [["KuPS", 62, "#FFE500", "#000000"], ["HJK Helsinki", 62, "#003DA5", "#FFFFFF"], ["Inter Turku", 61, "#003DA5", "#FFFFFF"], ["Ilves", 61, "#00843D", "#FFE500"], ["SJK", 61, "#000000", "#FFE500"], ["VPS", 60, "#C8102E", "#FFFFFF"], ["Haka", 60, "#C8102E", "#000000"], ["IFK Mariehamn", 59, "#C8102E", "#FFE500"], ["Gnistan", 59, "#00843D", "#FFFFFF"], ["KTP", 59, "#003DA5", "#FFFFFF"], ["Lahti", 58, "#C8102E", "#FFE500"], ["Jaro", 58, "#003DA5", "#FFE500"]],
-  "Categor\u00eda Primera A": [["Atlético Nacional", 68, "#00843D", "#FFFFFF"], ["Millonarios", 67, "#003DA5", "#FFFFFF"], ["América de Cali", 66, "#C8102E", "#FFFFFF"], ["Junior", 66, "#C8102E", "#FFE500"], ["Deportivo Cali", 65, "#00843D", "#FFFFFF"], ["Independiente Medellín", 65, "#C8102E", "#003DA5"], ["Santa Fe", 65, "#C8102E", "#FFFFFF"], ["Deportes Tolima", 64, "#FFE500", "#C8102E"], ["Once Caldas", 64, "#FFFFFF", "#000000"], ["Bucaramanga", 63, "#FFE500", "#00843D"], ["Águilas Doradas", 63, "#FFE500", "#000000"], ["Pereira", 63, "#C8102E", "#FFE500"], ["Alianza FC", 62, "#C8102E", "#FFFFFF"], ["Envigado", 62, "#FF6600", "#000000"], ["La Equidad", 62, "#00843D", "#FFFFFF"], ["Fortaleza CEIF", 61, "#FFE500", "#003DA5"]],
-  "League One": [["Leicester City", 67, "#003090", "#FDBE11"], ["Sheffield Wednesday", 65, "#0066B2", "#FFFFFF"], ["Oxford United", 64, "#FFE500", "#001A4D"], ["Huddersfield Town", 64, "#003DA5", "#FFFFFF"], ["Reading", 64, "#003DA5", "#FFFFFF"], ["Barnsley", 63, "#C8102E", "#FFFFFF"], ["Wigan Athletic", 63, "#003DA5", "#FFFFFF"], ["Luton Town", 64, "#F78F1E", "#002D62"], ["Blackpool", 63, "#FF6600", "#FFFFFF"], ["Peterborough United", 62, "#003DA5", "#FFFFFF"], ["Stockport County", 62, "#003DA5", "#FFFFFF"], ["Plymouth Argyle", 63, "#003A26", "#FFFFFF"], ["Rotherham United", 62, "#C8102E", "#FFFFFF"], ["Northampton Town", 61, "#7B1FA2", "#FFFFFF"], ["Exeter City", 61, "#C8102E", "#FFFFFF"], ["Mansfield Town", 61, "#FFE500", "#003DA5"], ["Burton Albion", 60, "#FFE500", "#000000"], ["Shrewsbury Town", 60, "#003DA5", "#FFE500"]],
+  "Ukrainian Premier League": [["Shakhtar Donetsk", 71, "#FF6600", "#000000"], ["Dynamo Kyiv", 70, "#FFFFFF", "#005CA9"], ["Zorya Luhansk", 65, "#000000", "#FFFFFF"], ["Kryvbas", 64, "#C8102E", "#FFFFFF"], ["Polissya Zhytomyr", 64, "#00843D", "#FFFFFF"], ["Veres Rivne", 63, "#C8102E", "#003DA5"], ["Kolos Kovalivka", 63, "#FFE500", "#00843D"], ["LNZ Cherkasy", 62, "#003DA5", "#FFE500"], ["Metalist 1925", 62, "#FFE500", "#003DA5"], ["Obolon Kyiv", 61, "#00843D", "#FFE500"], ["Karpaty Lviv", 61, "#00843D", "#FFFFFF"], ["Chornomorets", 61, "#003DA5", "#FFFFFF"], ["Epicentr", 61, "#003DA5", "#F37021"], ["Bukovyna Chernivtsi", 61, "#FFE500", "#000000"], ["Livyi Bereh", 60, "#000000", "#FFE500"], ["Kudrivka", 60, "#00843D", "#FFFFFF"]],
+  "Hungarian NB I": [["Ferencváros", 66, "#00843D", "#FFFFFF"], ["Puskás Akadémia", 64, "#003DA5", "#FFE500"], ["Debrecen", 63, "#C8102E", "#FFFFFF"], ["Paksi FC", 62, "#00843D", "#FFE500"], ["Újpest", 62, "#5B2C83", "#FFFFFF"], ["MTK Budapest", 62, "#003DA5", "#FFFFFF"], ["Kisvárda", 61, "#FFE500", "#003DA5"], ["Zalaegerszeg", 61, "#003DA5", "#FFFFFF"], ["Honvéd", 61, "#C8102E", "#000000"], ["Nyíregyháza", 60, "#FFE500", "#003DA5"], ["Győr ETO", 60, "#00843D", "#FFFFFF"], ["Vasas", 60, "#C8102E", "#003DA5"]],
+  "Veikkausliiga": [["KuPS", 62, "#FFE500", "#000000"], ["HJK Helsinki", 62, "#003DA5", "#FFFFFF"], ["Inter Turku", 61, "#003DA5", "#FFFFFF"], ["Ilves", 61, "#00843D", "#FFE500"], ["SJK", 61, "#000000", "#FFE500"], ["VPS", 60, "#C8102E", "#FFFFFF"], ["IFK Mariehamn", 59, "#C8102E", "#FFE500"], ["Gnistan", 59, "#00843D", "#FFFFFF"], ["AC Oulu", 59, "#003DA5", "#FFFFFF"], ["Lahti", 58, "#C8102E", "#FFE500"], ["Jaro", 58, "#003DA5", "#FFE500"], ["TPS", 58, "#000000", "#FFFFFF"]],
+  "Categoría Primera A": [["Atlético Nacional", 68, "#00843D", "#FFFFFF"], ["Millonarios", 67, "#003DA5", "#FFFFFF"], ["América de Cali", 66, "#C8102E", "#FFFFFF"], ["Junior", 66, "#C8102E", "#FFE500"], ["Deportivo Cali", 65, "#00843D", "#FFFFFF"], ["Independiente Medellín", 65, "#C8102E", "#003DA5"], ["Santa Fe", 65, "#C8102E", "#FFFFFF"], ["Deportes Tolima", 64, "#FFE500", "#C8102E"], ["Once Caldas", 64, "#FFFFFF", "#000000"], ["Bucaramanga", 63, "#FFE500", "#00843D"], ["Águilas Doradas", 63, "#FFE500", "#000000"], ["Pereira", 63, "#C8102E", "#FFE500"], ["Deportivo Pasto", 63, "#C8102E", "#003DA5"], ["Internacional de Bogotá", 63, "#002D62", "#FFFFFF"], ["Alianza FC", 62, "#C8102E", "#FFFFFF"], ["Llaneros", 62, "#FFE500", "#00843D"], ["Cúcuta Deportivo", 62, "#C8102E", "#000000"], ["Fortaleza CEIF", 61, "#FFE500", "#003DA5"], ["Jaguares", 61, "#6CACE4", "#00843D"], ["Boyacá Chicó", 60, "#003DA5", "#FFFFFF"]],
+  "League One": [["Leicester City", 67, "#003090", "#FDBE11"], ["Sheffield Wednesday", 65, "#0066B2", "#FFFFFF"], ["Oxford United", 64, "#FFE500", "#001A4D"], ["Huddersfield Town", 64, "#003DA5", "#FFFFFF"], ["Reading", 64, "#003DA5", "#FFFFFF"], ["Luton Town", 64, "#F78F1E", "#002D62"], ["Barnsley", 63, "#C8102E", "#FFFFFF"], ["Wigan Athletic", 63, "#003DA5", "#FFFFFF"], ["Blackpool", 63, "#FF6600", "#FFFFFF"], ["Plymouth Argyle", 63, "#003A26", "#FFFFFF"], ["Bradford City", 63, "#8A1538", "#FFE500"], ["Wycombe Wanderers", 63, "#002D62", "#6CACE4"], ["Peterborough United", 62, "#003DA5", "#FFFFFF"], ["Stockport County", 62, "#003DA5", "#FFFFFF"], ["Milton Keynes Dons", 62, "#FFFFFF", "#000000"], ["Leyton Orient", 62, "#C8102E", "#FFFFFF"], ["Stevenage", 62, "#C8102E", "#FFFFFF"], ["Mansfield Town", 61, "#FFE500", "#003DA5"], ["Notts County", 61, "#000000", "#FFFFFF"], ["AFC Wimbledon", 61, "#003DA5", "#FFE500"], ["Cambridge United", 61, "#FFE500", "#000000"], ["Doncaster Rovers", 61, "#C8102E", "#FFFFFF"], ["Burton Albion", 60, "#FFE500", "#000000"], ["Bromley", 60, "#000000", "#FFFFFF"]],
   "3. Liga": [["1860 Munich", 64, "#005CA9", "#FFFFFF"], ["Fortuna Düsseldorf", 65, "#DA291C", "#FFFFFF"], ["Rot-Weiss Essen", 63, "#C8102E", "#FFFFFF"], ["Saarbrücken", 63, "#003DA5", "#000000"], ["Preußen Münster", 64, "#005A36", "#000000"], ["MSV Duisburg", 62, "#0068B4", "#FFFFFF"], ["Erzgebirge Aue", 62, "#5B2C83", "#FFFFFF"], ["Viktoria Köln", 62, "#C8102E", "#FFFFFF"], ["Waldhof Mannheim", 62, "#003DA5", "#FFFFFF"], ["Ingolstadt", 61, "#C8102E", "#000000"], ["Hansa Rostock", 61, "#003DA5", "#FFFFFF"], ["Verl", 61, "#003DA5", "#FFFFFF"], ["SSV Ulm", 61, "#000000", "#FFFFFF"], ["Wehen Wiesbaden", 60, "#C8102E", "#000000"], ["Havelse", 59, "#003DA5", "#FFFFFF"], ["Schweinfurt", 59, "#00843D", "#FFFFFF"]],
-  "Brasileir\u00e3o S\u00e9rie B": [["Fortaleza", 67, "#006CB5", "#ED1C24"], ["Sport Recife", 66, "#D50032", "#000000"], ["Goiás", 66, "#00843D", "#FFFFFF"], ["Avaí", 65, "#003DA5", "#FFFFFF"], ["Juventude", 65, "#007A33", "#FFFFFF"], ["Novorizontino", 65, "#FFE500", "#003DA5"], ["Ceará", 66, "#000000", "#FFFFFF"], ["Criciúma", 64, "#FFE500", "#000000"], ["Paysandu", 64, "#003DA5", "#FFFFFF"], ["Cuiabá", 64, "#00843D", "#FFD100"], ["Operário", 63, "#00843D", "#FFFFFF"], ["Amazonas", 63, "#00843D", "#FFE500"], ["Ferroviária", 63, "#C8102E", "#FFFFFF"], ["Athletic MG", 62, "#000000", "#FFFFFF"], ["Volta Redonda", 62, "#FFE500", "#000000"], ["Botafogo-SP", 62, "#C8102E", "#FFFFFF"]],
+  "Brasileirão Série B": [["Fortaleza", 67, "#006CB5", "#ED1C24"], ["Sport Recife", 66, "#D50032", "#000000"], ["Goiás", 66, "#00843D", "#FFFFFF"], ["Ceará", 66, "#000000", "#FFFFFF"], ["Atlético Goianiense", 66, "#C8102E", "#000000"], ["Avaí", 65, "#003DA5", "#FFFFFF"], ["Juventude", 65, "#007A33", "#FFFFFF"], ["Novorizontino", 65, "#FFE500", "#003DA5"], ["América Mineiro", 65, "#00843D", "#000000"], ["Criciúma", 64, "#FFE500", "#000000"], ["Cuiabá", 64, "#00843D", "#FFD100"], ["Vila Nova", 64, "#C8102E", "#FFFFFF"], ["CRB", 64, "#C8102E", "#FFFFFF"], ["Operário", 63, "#00843D", "#FFFFFF"], ["Ponte Preta", 63, "#FFFFFF", "#000000"], ["Náutico", 63, "#C8102E", "#FFFFFF"], ["Athletic MG", 62, "#000000", "#FFFFFF"], ["Botafogo-SP", 62, "#C8102E", "#FFFFFF"], ["Londrina", 62, "#6CACE4", "#FFFFFF"], ["São Bernardo", 62, "#FFE500", "#000000"]],
   "Primera Nacional": [["Godoy Cruz", 64, "#00529F", "#FFFFFF"], ["Chacarita Juniors", 63, "#C8102E", "#000000"], ["San Martín Tucumán", 63, "#C8102E", "#FFFFFF"], ["Colón", 63, "#C8102E", "#000000"], ["Ferro Carril Oeste", 62, "#00843D", "#FFFFFF"], ["All Boys", 62, "#FFFFFF", "#000000"], ["Almirante Brown", 62, "#FFE500", "#000000"], ["Deportivo Morón", 62, "#C8102E", "#FFFFFF"], ["Quilmes", 61, "#FFFFFF", "#003DA5"], ["San Martín San Juan", 62, "#006A4E", "#000000"], ["Temperley", 61, "#00A0DC", "#FFFFFF"], ["Nueva Chicago", 61, "#00843D", "#000000"], ["Atlanta", 60, "#FFE500", "#003DA5"], ["Defensores de Belgrano", 60, "#C8102E", "#000000"], ["Los Andes", 60, "#C8102E", "#FFFFFF"], ["Agropecuario", 60, "#00843D", "#FFE500"]],
   "Botola Pro": [["Raja Casablanca", 67, "#00843D", "#FFFFFF"], ["Wydad Casablanca", 67, "#C8102E", "#FFFFFF"], ["RS Berkane", 66, "#FF6600", "#FFFFFF"], ["FAR Rabat", 65, "#C8102E", "#FFFFFF"], ["Maghreb Fes", 64, "#C8102E", "#FFE500"], ["Olympic Safi", 63, "#003DA5", "#FFFFFF"], ["Hassania Agadir", 63, "#C8102E", "#000000"], ["FUS Rabat", 63, "#000000", "#FFFFFF"], ["Moghreb Tétouan", 62, "#C8102E", "#FFFFFF"], ["Difaâ El Jadidi", 62, "#C8102E", "#000000"], ["Chabab Mohammedia", 62, "#00843D", "#FFE500"], ["Union Touarga", 61, "#00843D", "#FFFFFF"], ["Renaissance Zemamra", 61, "#FFE500", "#003DA5"], ["Ittihad Tanger", 61, "#C8102E", "#FFFFFF"]],
   "Egyptian Premier League": [["Al Ahly", 70, "#C8102E", "#FFFFFF"], ["Zamalek", 69, "#FFFFFF", "#C8102E"], ["Pyramids FC", 68, "#003DA5", "#FFFFFF"], ["Future FC", 65, "#C8102E", "#000000"], ["Al Masry", 65, "#00843D", "#FFFFFF"], ["Ismaily", 64, "#FFE500", "#000000"], ["ZED FC", 64, "#003DA5", "#FFFFFF"], ["Ceramica Cleopatra", 63, "#C8102E", "#FFE500"], ["Modern Sport", 63, "#003DA5", "#FFE500"], ["National Bank", 63, "#00843D", "#FFFFFF"], ["Pharco", 62, "#003DA5", "#FFFFFF"], ["Smouha", 62, "#FFE500", "#003DA5"], ["El Gouna", 62, "#003DA5", "#FFE500"], ["Baladiyat El Mahalla", 61, "#00843D", "#FFFFFF"]],
   "Betway Premiership": [["Mamelodi Sundowns", 68, "#FFE500", "#003DA5"], ["Orlando Pirates", 66, "#000000", "#FFFFFF"], ["Kaizer Chiefs", 65, "#FFE500", "#000000"], ["Stellenbosch", 64, "#C8102E", "#FFFFFF"], ["SuperSport United", 64, "#003DA5", "#FFFFFF"], ["Sekhukhune United", 63, "#C8102E", "#FFE500"], ["Richards Bay", 62, "#FFE500", "#000000"], ["Golden Arrows", 62, "#00843D", "#FFE500"], ["Polokwane City", 62, "#C8102E", "#FFFFFF"], ["AmaZulu", 62, "#00843D", "#FFFFFF"], ["Chippa United", 61, "#C8102E", "#000000"], ["Magesi FC", 60, "#003DA5", "#FFE500"], ["Marumo Gallants", 60, "#FFE500", "#00843D"], ["Durban City", 60, "#003DA5", "#FFFFFF"]],
-  "Uruguayan Primera Divisi\u00f3n": [["Peñarol", 66, "#FFE500", "#000000"], ["Nacional Montevideo", 66, "#FFFFFF", "#003DA5"], ["Liverpool FC Montevideo", 64, "#000000", "#003DA5"], ["Defensor Sporting", 63, "#5B2C83", "#FFFFFF"], ["Montevideo City Torque", 63, "#7BB3E0", "#FFFFFF"], ["Danubio", 62, "#FFE500", "#000000"], ["Boston River", 62, "#C8102E", "#FFFFFF"], ["Racing Montevideo", 62, "#003DA5", "#FFFFFF"], ["Cerro Largo", 61, "#00843D", "#FFFFFF"], ["Progreso", 61, "#C8102E", "#FFFFFF"], ["River Plate Montevideo", 61, "#C8102E", "#FFFFFF"], ["Plaza Colonia", 60, "#FFE500", "#003DA5"], ["Miramar Misiones", 60, "#00843D", "#FFFFFF"], ["Juventud", 60, "#003DA5", "#FFE500"]],
-  "Chilean Primera Divisi\u00f3n": [["Colo-Colo", 66, "#FFFFFF", "#000000"], ["Universidad de Chile", 65, "#003DA5", "#FFFFFF"], ["Universidad Católica", 65, "#FFFFFF", "#003DA5"], ["Cobresal", 63, "#FF6600", "#FFFFFF"], ["Palestino", 63, "#00843D", "#C8102E"], ["Huachipato", 63, "#003DA5", "#000000"], ["O'Higgins", 62, "#003DA5", "#FFFFFF"], ["Audax Italiano", 62, "#00843D", "#FFFFFF"], ["Coquimbo Unido", 62, "#FFE500", "#000000"], ["Unión Española", 61, "#C8102E", "#FFFFFF"], ["Ñublense", 61, "#C8102E", "#003DA5"], ["Everton de Viña", 61, "#003DA5", "#FFE500"], ["Deportes Iquique", 60, "#C8102E", "#FFE500"], ["La Serena", 60, "#C8102E", "#FFFFFF"]],
-  "Slovak Super Liga": [["Slovan Bratislava", 65, "#003DA5", "#FFFFFF"], ["Spartak Trnava", 63, "#C8102E", "#000000"], ["Dunajská Streda", 63, "#FFE500", "#003DA5"], ["Žilina", 63, "#FFE500", "#00843D"], ["Košice", 62, "#FFFFFF", "#C8102E"], ["Ružomberok", 62, "#C8102E", "#FFFFFF"], ["Podbrezová", 61, "#00843D", "#FFFFFF"], ["Michalovce", 61, "#003DA5", "#FFE500"], ["Trenčín", 61, "#C8102E", "#000000"], ["Skalica", 60, "#00843D", "#FFE500"], ["Komárno", 60, "#003DA5", "#FFFFFF"], ["Prešov", 60, "#C8102E", "#003DA5"]],
-  "Croatian HNL": [["Dinamo Zagreb", 70, "#003DA5", "#FFFFFF"], ["Hajduk Split", 68, "#FFFFFF", "#003DA5"], ["Rijeka", 67, "#FFFFFF", "#003DA5"], ["Osijek", 65, "#003DA5", "#FFFFFF"], ["Varaždin", 63, "#FFFFFF", "#003DA5"], ["Slaven Belupo", 62, "#003DA5", "#FFE500"], ["Lokomotiva", 62, "#003DA5", "#FFFFFF"], ["Istra 1961", 62, "#00843D", "#FFE500"], ["Gorica", 61, "#C8102E", "#FFFFFF"], ["Šibenik", 61, "#003DA5", "#FFFFFF"]]
+  "Uruguayan Primera División": [["Peñarol", 66, "#FFE500", "#000000"], ["Nacional Montevideo", 66, "#FFFFFF", "#003DA5"], ["Liverpool FC Montevideo", 64, "#000000", "#003DA5"], ["Defensor Sporting", 63, "#5B2C83", "#FFFFFF"], ["Montevideo City Torque", 63, "#7BB3E0", "#FFFFFF"], ["Danubio", 62, "#FFE500", "#000000"], ["Boston River", 62, "#C8102E", "#FFFFFF"], ["Racing Montevideo", 62, "#003DA5", "#FFFFFF"], ["Cerro Largo", 61, "#00843D", "#FFFFFF"], ["Progreso", 61, "#C8102E", "#FFFFFF"], ["River Plate Montevideo", 61, "#C8102E", "#FFFFFF"], ["Plaza Colonia", 60, "#FFE500", "#003DA5"], ["Miramar Misiones", 60, "#00843D", "#FFFFFF"], ["Juventud", 60, "#003DA5", "#FFE500"]],
+  "Chilean Primera División": [["Colo-Colo", 66, "#FFFFFF", "#000000"], ["Universidad de Chile", 65, "#003DA5", "#FFFFFF"], ["Universidad Católica", 65, "#FFFFFF", "#003DA5"], ["Cobresal", 63, "#FF6600", "#FFFFFF"], ["Palestino", 63, "#00843D", "#C8102E"], ["Huachipato", 63, "#003DA5", "#000000"], ["O'Higgins", 62, "#003DA5", "#FFFFFF"], ["Audax Italiano", 62, "#00843D", "#FFFFFF"], ["Coquimbo Unido", 62, "#FFE500", "#000000"], ["Ñublense", 61, "#C8102E", "#003DA5"], ["Everton de Viña", 61, "#003DA5", "#FFE500"], ["La Serena", 60, "#C8102E", "#FFFFFF"], ["Deportes Concepción", 60, "#5B2C83", "#FFFFFF"], ["Universidad de Concepción", 60, "#FFE500", "#003DA5"]],
+  "Slovak Super Liga": [["Slovan Bratislava", 65, "#003DA5", "#FFFFFF"], ["Spartak Trnava", 63, "#C8102E", "#000000"], ["Dunajská Streda", 63, "#FFE500", "#003DA5"], ["Žilina", 63, "#FFE500", "#00843D"], ["Košice", 62, "#FFFFFF", "#C8102E"], ["Ružomberok", 62, "#C8102E", "#FFFFFF"], ["Podbrezová", 61, "#00843D", "#FFFFFF"], ["Michalovce", 61, "#003DA5", "#FFE500"], ["Trenčín", 61, "#C8102E", "#000000"], ["Skalica", 60, "#00843D", "#FFE500"], ["Komárno", 60, "#003DA5", "#FFFFFF"], ["Dukla Banská Bystrica", 60, "#C8102E", "#FFFFFF"]],
+  "Croatian HNL": [["Dinamo Zagreb", 70, "#003DA5", "#FFFFFF"], ["Hajduk Split", 68, "#FFFFFF", "#003DA5"], ["Rijeka", 67, "#FFFFFF", "#003DA5"], ["Osijek", 65, "#003DA5", "#FFFFFF"], ["Varaždin", 63, "#FFFFFF", "#003DA5"], ["Slaven Belupo", 62, "#003DA5", "#FFE500"], ["Lokomotiva", 62, "#003DA5", "#FFFFFF"], ["Istra 1961", 62, "#00843D", "#FFE500"], ["Gorica", 61, "#C8102E", "#FFFFFF"], ["Rudeš", 59, "#003DA5", "#FFE500"]],
+  "League Two": [["Barnet", 61, "#F37021", "#000000"], ["Salford City", 61, "#C8102E", "#FFFFFF"], ["Chesterfield", 61, "#003DA5", "#FFFFFF"], ["Rotherham United", 61, "#C8102E", "#FFFFFF"], ["Walsall", 60, "#C8102E", "#FFFFFF"], ["Grimsby Town", 60, "#000000", "#FFFFFF"], ["Gillingham", 60, "#003DA5", "#FFFFFF"], ["Bristol Rovers", 60, "#003DA5", "#FFFFFF"], ["Swindon Town", 60, "#C8102E", "#FFFFFF"], ["Northampton Town", 60, "#7B1FA2", "#FFFFFF"], ["Exeter City", 60, "#C8102E", "#FFFFFF"], ["York City", 60, "#C8102E", "#002D62"], ["Port Vale", 60, "#FFFFFF", "#000000"], ["Shrewsbury Town", 59, "#003DA5", "#FFE500"], ["Cheltenham Town", 59, "#C8102E", "#FFFFFF"], ["Crewe Alexandra", 59, "#C8102E", "#FFFFFF"], ["Tranmere Rovers", 59, "#FFFFFF", "#003DA5"], ["Fleetwood Town", 59, "#C8102E", "#FFFFFF"], ["Colchester United", 59, "#003DA5", "#FFFFFF"], ["Oldham Athletic", 59, "#003DA5", "#FFFFFF"], ["Rochdale", 58, "#003DA5", "#000000"], ["Accrington Stanley", 58, "#C8102E", "#FFFFFF"], ["Crawley Town", 58, "#C8102E", "#FFFFFF"], ["Newport County", 57, "#FFE500", "#000000"]],
+  "Primera Federación G1": [["Mirandés", 62, "#C8102E", "#000000"], ["Cultural Leonesa", 62, "#C8102E", "#FFFFFF"], ["Racing Ferrol", 62, "#00843D", "#FFFFFF"], ["Ponferradina", 61, "#003DA5", "#FFFFFF"], ["Lugo", 61, "#C8102E", "#FFFFFF"], ["Pontevedra", 60, "#8A1538", "#FFFFFF"], ["Real Avilés", 60, "#003DA5", "#FFFFFF"], ["UD Logroñés", 60, "#C8102E", "#FFFFFF"], ["Mérida", 60, "#FFFFFF", "#000000"], ["Zamora", 60, "#C8102E", "#FFFFFF"], ["Bilbao Athletic", 60, "#C8102E", "#FFFFFF"], ["Extremadura", 59, "#003DA5", "#8A1538"], ["Cacereño", 59, "#00843D", "#FFFFFF"], ["Barakaldo", 59, "#FFE500", "#000000"], ["Real Unión", 59, "#FFFFFF", "#000000"], ["Unionistas", 59, "#FFFFFF", "#000000"], ["Deportivo Fabril", 59, "#003DA5", "#FFFFFF"], ["Coria", 58, "#6CACE4", "#FFFFFF"], ["Arenas", 58, "#C8102E", "#000000"], ["UD Ourense", 58, "#003DA5", "#C8102E"]],
+  "Primera Federación G2": [["Zaragoza", 63, "#FFFFFF", "#003DA5"], ["Huesca", 62, "#003DA5", "#C8102E"], ["Murcia", 62, "#C8102E", "#FFFFFF"], ["Ibiza", 62, "#6CACE4", "#FFFFFF"], ["Cartagena", 62, "#FFFFFF", "#000000"], ["Real Madrid Castilla", 62, "#FFFFFF", "#5B2C83"], ["Villarreal B", 61, "#FFE500", "#003DA5"], ["Alcorcón", 61, "#FFE500", "#003DA5"], ["Hércules", 61, "#003DA5", "#FFFFFF"], ["Gimnàstic", 61, "#8A1538", "#FFFFFF"], ["Atlético Madrileño", 61, "#C8102E", "#FFFFFF"], ["Antequera", 60, "#00843D", "#FFFFFF"], ["Algeciras", 60, "#C8102E", "#FFFFFF"], ["Jaén", 59, "#FFFFFF", "#5B2C83"], ["Europa", 59, "#FFFFFF", "#003DA5"], ["Juventud Torremolinos", 59, "#00843D", "#FFFFFF"], ["Rayo Majadahonda", 59, "#FFFFFF", "#C8102E"], ["Teruel", 59, "#C8102E", "#003DA5"], ["Sant Andreu", 58, "#FFE500", "#C8102E"], ["Águilas", 58, "#003DA5", "#FFFFFF"]],
+  "Serie C Girone C": [["Bari", 64, "#FFFFFF", "#C8102E"], ["Catania", 64, "#C8102E", "#6CACE4"], ["Salernitana", 63, "#8A1538", "#FFFFFF"], ["Cosenza", 62, "#C8102E", "#003DA5"], ["Crotone", 62, "#C8102E", "#003DA5"], ["Casertana", 61, "#C8102E", "#003DA5"], ["Audace Cerignola", 61, "#FFE500", "#003DA5"], ["Inter U23", 61, "#003DA5", "#000000"], ["Foggia", 60, "#C8102E", "#000000"], ["Monopoli", 60, "#00843D", "#FFFFFF"], ["Potenza", 60, "#C8102E", "#003DA5"], ["Casarano", 60, "#C8102E", "#003DA5"], ["Cavese", 59, "#003DA5", "#FFFFFF"], ["Giugliano", 59, "#FFE500", "#003DA5"], ["Picerno", 59, "#C8102E", "#003DA5"], ["Sorrento", 59, "#C8102E", "#000000"], ["Altamura", 59, "#FFFFFF", "#C8102E"], ["Scafatese", 59, "#FFE500", "#003DA5"], ["Savoia", 58, "#FFFFFF", "#000000"], ["Barletta", 58, "#FFFFFF", "#C8102E"]],
+  "Ligue 3": [["Caen", 62, "#003DA5", "#C8102E"], ["Amiens", 62, "#FFFFFF", "#000000"], ["Bastia", 62, "#003DA5", "#FFFFFF"], ["Valenciennes", 61, "#C8102E", "#FFFFFF"], ["Rouen", 61, "#C8102E", "#FFFFFF"], ["Orléans", 60, "#FFE500", "#C8102E"], ["Fleury", 60, "#003DA5", "#FFFFFF"], ["Versailles", 60, "#003DA5", "#FFFFFF"], ["Concarneau", 60, "#003DA5", "#C8102E"], ["Quevilly-Rouen", 60, "#C8102E", "#FFE500"], ["Villefranche", 60, "#003DA5", "#FFFFFF"], ["Cannes", 60, "#C8102E", "#FFFFFF"], ["Bourg-en-Bresse", 59, "#FFFFFF", "#003DA5"], ["Aubagne", 59, "#FFE500", "#003DA5"], ["Le Puy", 59, "#003DA5", "#FFE500"], ["Paris 13 Atlético", 59, "#002D62", "#6CACE4"], ["Thionville", 58, "#002D62", "#FFE500"], ["La Roche-sur-Yon", 57, "#FFE500", "#003DA5"]],
+  "Liga 3": [["Paços de Ferreira", 61, "#FFE500", "#00843D"], ["Oliveirense", 60, "#C8102E", "#003DA5"], ["Belenenses", 60, "#003DA5", "#FFFFFF"], ["Varzim", 60, "#000000", "#FFFFFF"], ["Trofense", 59, "#C8102E", "#003DA5"], ["Mafra", 59, "#00843D", "#FFE500"], ["Atlético CP", 59, "#FFE500", "#003DA5"], ["Fafe", 59, "#FFE500", "#000000"], ["Vitória Guimarães B", 59, "#FFFFFF", "#000000"], ["Sporting da Covilhã", 59, "#00843D", "#FFFFFF"], ["Paredes", 58, "#003DA5", "#FFFFFF"], ["São João de Ver", 58, "#C8102E", "#003DA5"], ["União de Santarém", 58, "#C8102E", "#FFFFFF"], ["Caldas", 58, "#000000", "#FFFFFF"], ["Lusitano de Évora", 58, "#00843D", "#FFFFFF"], ["Marco 09", 57, "#003DA5", "#FFFFFF"], ["Leça", 57, "#00843D", "#FFFFFF"], ["Vianense", 57, "#003DA5", "#FFFFFF"], ["Louletano", 57, "#003DA5", "#FFFFFF"], ["Vitória de Sernache", 56, "#C8102E", "#FFFFFF"]],
+  "Scottish League One": [["Ross County", 61, "#002D62", "#C8102E"], ["Hamilton Academical", 59, "#C8102E", "#FFFFFF"], ["Airdrieonians", 59, "#FFFFFF", "#C8102E"], ["Queen of the South", 57, "#003DA5", "#FFFFFF"], ["Alloa Athletic", 57, "#FFE500", "#000000"], ["East Kilbride", 56, "#003DA5", "#FFE500"], ["Montrose", 56, "#003DA5", "#FFFFFF"], ["East Fife", 56, "#000000", "#FFE500"], ["Cove Rangers", 56, "#003DA5", "#FFFFFF"], ["Peterhead", 55, "#003DA5", "#FFFFFF"]],
+  "Brasileirão Série C": [["Paysandu", 63, "#003DA5", "#FFFFFF"], ["Guarani", 62, "#00843D", "#FFFFFF"], ["Amazonas", 62, "#00843D", "#FFE500"], ["Volta Redonda", 61, "#FFE500", "#000000"], ["Ferroviária", 61, "#C8102E", "#FFFFFF"], ["Santa Cruz", 61, "#C8102E", "#000000"], ["Botafogo-PB", 61, "#000000", "#FFFFFF"], ["Ituano", 61, "#C8102E", "#000000"], ["Figueirense", 60, "#000000", "#FFFFFF"], ["Brusque", 60, "#FFE500", "#00843D"], ["Maringá", 60, "#003DA5", "#C8102E"], ["Caxias", 60, "#8A1538", "#003DA5"], ["Ypiranga", 60, "#FFE500", "#00843D"], ["Inter de Limeira", 60, "#000000", "#FFFFFF"], ["Floresta", 59, "#00843D", "#FFFFFF"], ["Confiança", 59, "#003DA5", "#FFFFFF"], ["Anápolis", 58, "#C8102E", "#FFFFFF"], ["Itabaiana", 58, "#003DA5", "#C8102E"], ["Maranhão", 58, "#8A1538", "#FFFFFF"], ["Barra FC", 58, "#003DA5", "#FFE500"]],
+  "USL Championship": [["Louisville City", 64, "#5B2C83", "#FFE500"], ["Charleston Battery", 64, "#000000", "#FFE500"], ["Tampa Bay Rowdies", 64, "#00843D", "#FFE500"], ["Sacramento Republic", 64, "#8A1538", "#FFFFFF"], ["Pittsburgh Riverhounds", 63, "#000000", "#FFE500"], ["Detroit City", 62, "#8A1538", "#FFE500"], ["New Mexico United", 62, "#000000", "#FFE500"], ["FC Tulsa", 62, "#002D62", "#B4975A"], ["San Antonio FC", 62, "#000000", "#C8102E"], ["Orange County SC", 62, "#F37021", "#000000"], ["Phoenix Rising", 62, "#C8102E", "#000000"], ["Colorado Springs Switchbacks", 62, "#003DA5", "#000000"], ["Rhode Island FC", 62, "#002D62", "#FFE500"], ["El Paso Locomotive", 61, "#002D62", "#6CACE4"], ["Indy Eleven", 61, "#003DA5", "#C8102E"], ["Hartford Athletic", 61, "#00843D", "#003DA5"], ["Lexington SC", 61, "#00843D", "#000000"], ["Las Vegas Lights", 60, "#FFE500", "#F4A6C0"], ["Oakland Roots", 60, "#000000", "#00843D"], ["Loudoun United", 60, "#C8102E", "#FFFFFF"], ["Miami FC", 60, "#F37021", "#003DA5"], ["Birmingham Legion", 59, "#000000", "#B4975A"], ["Monterey Bay", 59, "#6CACE4", "#002D62"], ["Brooklyn FC", 59, "#000000", "#6CACE4"], ["Sporting Jacksonville", 58, "#002D62", "#00A3AD"]],
+  "Liga de Expansión MX": [["Atlético Morelia", 62, "#FFE500", "#C8102E"], ["Atlético La Paz", 61, "#003DA5", "#FFFFFF"], ["Leones Negros", 61, "#000000", "#C8102E"], ["Cancún FC", 61, "#6CACE4", "#002D62"], ["Tapatío", 61, "#C8102E", "#003DA5"], ["Jaiba Brava", 61, "#6CACE4", "#FFFFFF"], ["Piratas", 60, "#C8102E", "#000000"], ["Venados", 60, "#00843D", "#FFE500"], ["Mineros de Zacatecas", 60, "#C8102E", "#FFFFFF"], ["Tepatitlán", 60, "#C8102E", "#FFFFFF"], ["Correcaminos", 59, "#F37021", "#003DA5"], ["Tlaxcala", 59, "#C8102E", "#FFFFFF"], ["Alebrijes de Oaxaca", 59, "#F37021", "#000000"], ["Dorados de Sinaloa", 58, "#B4975A", "#000000"], ["Alacranes de Durango", 58, "#C8102E", "#000000"], ["Cruz Azul Hidalgo", 58, "#003DA5", "#FFFFFF"]],
+  "J2 League": [["Consadole Sapporo", 63, "#C8102E", "#000000"], ["RB Omiya Ardija", 63, "#F37021", "#002D62"], ["Yokohama FC", 63, "#6CACE4", "#FFFFFF"], ["Shonan Bellmare", 63, "#7AC143", "#003DA5"], ["Albirex Niigata", 63, "#F37021", "#003DA5"], ["Vegalta Sendai", 62, "#FFE500", "#003DA5"], ["Júbilo Iwata", 62, "#6CACE4", "#FFFFFF"], ["Tokushima Vortis", 62, "#003DA5", "#00843D"], ["Sagan Tosu", 62, "#6CACE4", "#F4A6C0"], ["Montedio Yamagata", 61, "#003DA5", "#FFFFFF"], ["Ventforet Kofu", 61, "#003DA5", "#C8102E"], ["Iwaki FC", 61, "#C8102E", "#002D62"], ["Oita Trinita", 60, "#003DA5", "#FFE500"], ["FC Imabari", 60, "#FFE500", "#003DA5"], ["Blaublitz Akita", 60, "#003DA5", "#FFFFFF"], ["Kataller Toyama", 59, "#003DA5", "#C8102E"], ["Fujieda MYFC", 59, "#5B2C83", "#FFFFFF"], ["Tegevajaro Miyazaki", 59, "#FFFFFF", "#000000"], ["Tochigi City", 59, "#002D62", "#C8102E"], ["Vanraure Hachinohe", 58, "#00843D", "#FFFFFF"]],
+  "J3 League": [["Renofa Yamaguchi", 59, "#F37021", "#000000"], ["Ehime FC", 59, "#F37021", "#002D62"], ["Roasso Kumamoto", 59, "#C8102E", "#FFFFFF"], ["Tochigi SC", 58, "#FFE500", "#003DA5"], ["Matsumoto Yamaga", 58, "#00843D", "#FFFFFF"], ["Zweigen Kanazawa", 58, "#C8102E", "#FFFFFF"], ["FC Osaka", 58, "#6CACE4", "#FFFFFF"], ["Kagoshima United", 58, "#002D62", "#FFFFFF"], ["Fukushima United", 57, "#C8102E", "#FFFFFF"], ["Thespa Gunma", 57, "#002D62", "#FFE500"], ["SC Sagamihara", 57, "#00843D", "#000000"], ["Nagano Parceiro", 57, "#F37021", "#002D62"], ["FC Gifu", 57, "#00843D", "#FFFFFF"], ["Nara Club", 57, "#002D62", "#C8102E"], ["Gainare Tottori", 57, "#00843D", "#FFFFFF"], ["Kochi United", 57, "#C8102E", "#FFFFFF"], ["Giravanz Kitakyushu", 57, "#FFE500", "#C8102E"], ["FC Ryukyu", 57, "#8A1538", "#FFE500"], ["Reilac Shiga", 56, "#003DA5", "#FFFFFF"], ["Kamatamare Sanuki", 56, "#6CACE4", "#FFFFFF"]],
+  "K League 2": [["Suwon Samsung Bluewings", 63, "#003DA5", "#C8102E"], ["Suwon FC", 62, "#002D62", "#C8102E"], ["Seoul E-Land", 62, "#002D62", "#FFFFFF"], ["Daegu FC", 62, "#6CACE4", "#FFFFFF"], ["Busan IPark", 61, "#C8102E", "#FFFFFF"], ["Chungnam Asan", 60, "#003DA5", "#FFE500"], ["Gimpo FC", 60, "#00843D", "#002D62"], ["Seongnam FC", 60, "#000000", "#FFFFFF"], ["Jeonnam Dragons", 60, "#FFE500", "#000000"], ["Gyeongnam FC", 59, "#C8102E", "#000000"], ["Hwaseong FC", 59, "#F37021", "#002D62"], ["Yongin FC", 58, "#C8102E", "#002D62"], ["Chungbuk Cheongju", 58, "#002D62", "#C8102E"], ["Cheonan City", 58, "#6CACE4", "#002D62"], ["Paju Frontier", 57, "#002D62", "#003DA5"], ["Ansan Greeners", 56, "#00843D", "#FFFFFF"], ["Gimhae FC", 56, "#C8102E", "#FFE500"]],
+  "China League One": [["Changchun Yatai", 60, "#00843D", "#FFFFFF"], ["Guangdong GZ-Power", 60, "#003DA5", "#FFFFFF"], ["Nantong Zhiyun", 59, "#003DA5", "#FFE500"], ["Shaanxi Union", 59, "#C8102E", "#FFFFFF"], ["Guangxi Hengchen", 58, "#00843D", "#FFFFFF"], ["Shenzhen Juniors", 58, "#6CACE4", "#FFFFFF"], ["Yanbian Longding", 58, "#C8102E", "#FFFFFF"], ["Shijiazhuang Gongfu", 58, "#C8102E", "#003DA5"], ["Meizhou Hakka", 57, "#FFE500", "#C8102E"], ["Wuxi Wugo", 57, "#003DA5", "#FFFFFF"], ["Dalian K'un City", 57, "#6CACE4", "#003DA5"], ["Nanjing City", 57, "#C8102E", "#002D62"], ["Suzhou Dongwu", 57, "#C8102E", "#000000"], ["Ningbo", 56, "#003DA5", "#FFE500"], ["Dingnan United", 56, "#FFE500", "#C8102E"], ["Foshan Nanshi", 55, "#C8102E", "#FFE500"]],
+  "Saudi First Division": [["Damac", 64, "#C8102E", "#FFE500"], ["Al Okhdood", 64, "#6CACE4", "#FFFFFF"], ["Al Ula", 63, "#00A3AD", "#000000"], ["Al Raed", 63, "#C8102E", "#000000"], ["Al Najma", 62, "#00843D", "#FFFFFF"], ["Al Wehda", 62, "#C8102E", "#FFFFFF"], ["Al Orobah", 62, "#FFE500", "#00843D"], ["Al Tai", 61, "#C8102E", "#FFFFFF"], ["Al Jabalain", 61, "#6CACE4", "#FFFFFF"], ["Al Adalah", 60, "#C8102E", "#FFE500"], ["Al Zulfi", 59, "#003DA5", "#FFFFFF"], ["Al Bukiryah", 59, "#00843D", "#FFFFFF"], ["Jeddah", 59, "#003DA5", "#00843D"], ["Al Jandal", 59, "#FFE500", "#003DA5"], ["Al Anwar", 58, "#00843D", "#FFE500"]],
+  "I liga": [["Lechia Gdańsk", 62, "#00843D", "#FFFFFF"], ["Polonia Warsaw", 61, "#000000", "#FFFFFF"], ["ŁKS Łódź", 61, "#FFFFFF", "#C8102E"], ["Termalica Nieciecza", 61, "#F37021", "#003DA5"], ["Ruch Chorzów", 61, "#003DA5", "#FFFFFF"], ["Arka Gdynia", 61, "#FFE500", "#003DA5"], ["Miedź Legnica", 60, "#00843D", "#003DA5"], ["Stal Mielec", 60, "#FFFFFF", "#003DA5"], ["Puszcza Niepołomice", 60, "#00843D", "#FFE500"], ["Stal Rzeszów", 59, "#003DA5", "#FFFFFF"], ["Chrobry Głogów", 59, "#F37021", "#000000"], ["Pogoń Grodzisk Mazowiecki", 59, "#00843D", "#FFFFFF"], ["Odra Opole", 59, "#003DA5", "#C8102E"], ["Polonia Bytom", 59, "#003DA5", "#C8102E"], ["Warta Poznań", 58, "#00843D", "#FFFFFF"], ["Pogoń Siedlce", 58, "#FFFFFF", "#003DA5"], ["Podbeskidzie", 58, "#C8102E", "#003DA5"], ["Unia Skierniewice", 56, "#FFE500", "#00843D"]],
+  "Swiss Challenge League": [["Winterthur", 63, "#C8102E", "#FFFFFF"], ["Yverdon", 63, "#00843D", "#FFE500"], ["Aarau", 62, "#FFFFFF", "#000000"], ["Lausanne-Ouchy", 61, "#003DA5", "#FFFFFF"], ["Neuchâtel Xamax", 60, "#C8102E", "#000000"], ["Wil", 59, "#000000", "#FFFFFF"], ["Étoile Carouge", 59, "#6CACE4", "#8A1538"], ["Kriens", 58, "#00843D", "#FFFFFF"], ["Rapperswil-Jona", 58, "#C8102E", "#FFFFFF"], ["Stade Nyonnais", 58, "#FFE500", "#000000"]],
+  "Danish 1st Division": [["Vejle", 63, "#C8102E", "#FFFFFF"], ["AaB", 62, "#C8102E", "#FFFFFF"], ["Esbjerg", 61, "#003DA5", "#FFFFFF"], ["Fredericia", 61, "#C8102E", "#FFFFFF"], ["Hvidovre", 61, "#C8102E", "#003DA5"], ["Hillerød", 60, "#F37021", "#003DA5"], ["Kolding", 59, "#003DA5", "#FFFFFF"], ["Hobro", 59, "#FFE500", "#003DA5"], ["Aarhus Fremad", 59, "#FFE500", "#000000"], ["HB Køge", 59, "#003DA5", "#000000"], ["AB Gladsaxe", 58, "#00843D", "#FFFFFF"], ["Vendsyssel", 58, "#003DA5", "#FFFFFF"]],
+  "Norwegian First Division": [["Strømsgodset", 63, "#003DA5", "#FFFFFF"], ["Haugesund", 62, "#FFFFFF", "#003DA5"], ["Stabæk", 61, "#003DA5", "#000000"], ["Bryne", 61, "#C8102E", "#FFFFFF"], ["Kongsvinger", 60, "#C8102E", "#FFFFFF"], ["Odd", 60, "#000000", "#FFFFFF"], ["Egersund", 60, "#FFE500", "#000000"], ["Ranheim", 58, "#003DA5", "#FFFFFF"], ["Lyn", 58, "#FFFFFF", "#C8102E"], ["Sogndal", 58, "#FFFFFF", "#000000"], ["Hødd", 57, "#003DA5", "#FFFFFF"], ["Moss", 57, "#FFE500", "#000000"], ["Sandnes Ulf", 57, "#6CACE4", "#FFFFFF"], ["Strømmen", 56, "#C8102E", "#FFFFFF"], ["Åsane", 56, "#F37021", "#FFFFFF"], ["Raufoss", 56, "#FFE500", "#000000"]],
+  "Superettan": [["Norrköping", 64, "#003DA5", "#FFFFFF"], ["Östers IF", 62, "#C8102E", "#FFFFFF"], ["Värnamo", 61, "#C8102E", "#FFFFFF"], ["Falkenberg", 60, "#FFE500", "#FFFFFF"], ["Varberg", 60, "#00843D", "#000000"], ["Landskrona BoIS", 60, "#000000", "#FFFFFF"], ["Helsingborg", 60, "#C8102E", "#003DA5"], ["Östersund", 59, "#C8102E", "#000000"], ["Sandviken", 59, "#000000", "#FFFFFF"], ["Oddevold", 59, "#003DA5", "#FFFFFF"], ["Nordic United", 58, "#002D62", "#FFE500"], ["Brage", 58, "#00843D", "#FFFFFF"], ["Örebro SK", 58, "#000000", "#FFFFFF"], ["Norrby", 57, "#003DA5", "#FFFFFF"], ["GIF Sundsvall", 57, "#003DA5", "#FFFFFF"], ["Ljungskile", 56, "#00843D", "#FFE500"]],
+  "Czech National League": [["Dukla Prague", 61, "#FFE500", "#8A1538"], ["Artis Brno", 60, "#000000", "#C8102E"], ["Táborsko", 59, "#003DA5", "#FFE500"], ["Vysočina Jihlava", 58, "#FFE500", "#003DA5"], ["Viktoria Žižkov", 58, "#C8102E", "#FFFFFF"], ["Opava", 58, "#FFE500", "#003DA5"], ["Slavia Prague B", 58, "#C8102E", "#FFFFFF"], ["Příbram", 57, "#00843D", "#000000"], ["Prostějov", 57, "#003DA5", "#FFFFFF"], ["Hanácká Slavia Kroměříž", 57, "#C8102E", "#FFFFFF"], ["Baník Ostrava B", 57, "#003DA5", "#FFFFFF"], ["Třinec", 56, "#C8102E", "#FFFFFF"], ["Ústí nad Labem", 56, "#FFFFFF", "#C8102E"], ["Vlašim", 56, "#003DA5", "#FFFFFF"], ["Kladno", 55, "#003DA5", "#FFFFFF"], ["Arsenal Česká Lípa", 55, "#C8102E", "#FFE500"]],
+  "Croatian First League": [["Vukovar 1991", 60, "#003DA5", "#FFFFFF"], ["Cibalia", 58, "#003DA5", "#FFFFFF"], ["Sesvete", 57, "#C8102E", "#FFFFFF"], ["Dugopolje", 57, "#003DA5", "#C8102E"], ["Dubrava", 57, "#003DA5", "#FFE500"], ["BSK Bijelo Brdo", 56, "#003DA5", "#FFFFFF"], ["Karlovac 1919", 56, "#6CACE4", "#FFFFFF"], ["Opatija", 56, "#003DA5", "#FFFFFF"], ["Orijent", 56, "#C8102E", "#FFFFFF"], ["Hrvace", 56, "#00843D", "#FFFFFF"], ["Croatia Zmijavci", 55, "#C8102E", "#003DA5"]],
+  "Serbian First League": [["TSC Bačka Topola", 62, "#003DA5", "#FFFFFF"], ["Javor Ivanjica", 60, "#00843D", "#FFE500"], ["Spartak Subotica", 60, "#003DA5", "#FFFFFF"], ["Napredak", 59, "#C8102E", "#FFFFFF"], ["Jedinstvo", 58, "#C8102E", "#FFFFFF"], ["Voždovac", 59, "#C8102E", "#003DA5"], ["Borac 1926", 58, "#C8102E", "#FFFFFF"], ["Smederevo 1924", 58, "#003DA5", "#FFFFFF"], ["Metalac", 57, "#003DA5", "#C8102E"], ["OFK Vršac", 57, "#00843D", "#FFFFFF"], ["Dubočica", 57, "#003DA5", "#FFFFFF"], ["Loznica", 57, "#00843D", "#FFFFFF"], ["Grafičar", 57, "#C8102E", "#FFFFFF"], ["Bor 1919", 56, "#000000", "#F37021"], ["Proleter 023", 56, "#C8102E", "#FFFFFF"], ["Teleoptik", 56, "#000000", "#FFFFFF"]],
+  "Liga II": [["Steaua București", 61, "#C8102E", "#003DA5"], ["Unirea Slobozia", 60, "#00843D", "#FFFFFF"], ["Metaloglobus", 59, "#003DA5", "#FFFFFF"], ["Chindia Târgoviște", 59, "#C8102E", "#003DA5"], ["ASA Târgu Mureș", 59, "#003DA5", "#C8102E"], ["Bihor Oradea", 59, "#C8102E", "#003DA5"], ["Reșița", 59, "#C8102E", "#000000"], ["Politehnica Timișoara", 59, "#5B2C83", "#FFFFFF"], ["Slatina", 58, "#003DA5", "#FFFFFF"], ["Concordia Chiajna", 58, "#003DA5", "#C8102E"], ["Șelimbăr", 58, "#FFE500", "#003DA5"], ["Metalul Buzău", 58, "#C8102E", "#FFE500"], ["Bacău", 57, "#C8102E", "#003DA5"], ["Gloria Bistrița", 57, "#003DA5", "#FFFFFF"], ["Afumați", 57, "#003DA5", "#FFE500"], ["Dumbrăvița", 57, "#00843D", "#FFFFFF"], ["Olimpia Satu Mare", 57, "#C8102E", "#FFFFFF"], ["Cetatea Suceava", 56, "#FFE500", "#003DA5"], ["Râmnicu Vâlcea", 56, "#C8102E", "#003DA5"], ["Ștefănești", 56, "#003DA5", "#FFE500"], ["Popești-Leordeni", 56, "#FFE500", "#C8102E"]],
+  "Hungarian NB II": [["Fehérvár", 60, "#C8102E", "#003DA5"], ["Diósgyőr", 60, "#C8102E", "#FFFFFF"], ["Kecskemét", 59, "#5B2C83", "#FFFFFF"], ["Mezőkövesd", 59, "#FFE500", "#003DA5"], ["Kazincbarcika", 58, "#003DA5", "#FFE500"], ["Csákvár", 58, "#003DA5", "#C8102E"], ["Gyirmót", 58, "#FFE500", "#003DA5"], ["Szeged-Csanád", 58, "#003DA5", "#FFFFFF"], ["BVSC-Zugló", 57, "#003DA5", "#FFE500"], ["Kozármisleny", 57, "#00843D", "#FFFFFF"], ["Soroksár", 57, "#C8102E", "#FFFFFF"], ["Szentlőrinc", 56, "#00843D", "#FFFFFF"], ["Ajka", 56, "#C8102E", "#FFFFFF"], ["Tiszakécske", 56, "#6CACE4", "#FFFFFF"], ["Nagykanizsa", 56, "#003DA5", "#C8102E"], ["Karcag", 55, "#C8102E", "#000000"]],
+  "Slovak 2. Liga": [["Prešov", 59, "#C8102E", "#003DA5"], ["Petržalka", 58, "#000000", "#FFFFFF"], ["Zlaté Moravce", 58, "#FFE500", "#000000"], ["Liptovský Mikuláš", 57, "#C8102E", "#FFFFFF"], ["Považská Bystrica", 57, "#003DA5", "#FFFFFF"], ["Šamorín", 57, "#003DA5", "#FFFFFF"], ["Pohronie", 57, "#C8102E", "#000000"], ["Slovan Bratislava B", 57, "#6CACE4", "#FFFFFF"], ["Žilina B", 57, "#FFE500", "#00843D"], ["Zvolen", 56, "#00843D", "#FFFFFF"], ["Inter Bratislava", 56, "#FFE500", "#000000"], ["Malženice", 56, "#C8102E", "#003DA5"], ["Lehota pod Vtáčnikom", 55, "#003DA5", "#FFFFFF"], ["Humenné", 55, "#00843D", "#FFE500"], ["Galanta", 54, "#003DA5", "#FFFFFF"], ["Bytča", 54, "#00843D", "#FFFFFF"]],
+  "Ukrainian First League": [["Oleksandriya", 62, "#FFE500", "#000000"], ["SC Poltava", 59, "#00843D", "#FFFFFF"], ["Metalist Kharkiv", 58, "#FFE500", "#003DA5"], ["Viktoriya Sumy", 58, "#C8102E", "#FFFFFF"], ["Inhulets", 58, "#003DA5", "#C8102E"], ["Ahrobiznes", 57, "#00843D", "#FFE500"], ["Prykarpattia", 57, "#003DA5", "#00843D"], ["Nyva Ternopil", 57, "#00843D", "#FFE500"], ["Kulykiv-Bilka", 57, "#003DA5", "#FFE500"], ["UCSA Tarasivka", 57, "#003DA5", "#FFFFFF"], ["Feniks-Mariupol", 56, "#F37021", "#000000"], ["FC Chernihiv", 56, "#000000", "#FFE500"], ["Probiy Horodenka", 56, "#C8102E", "#00843D"], ["Lokomotyv Kyiv", 55, "#C8102E", "#FFFFFF"], ["Kolos-2", 55, "#FFE500", "#000000"], ["Polissya-2", 55, "#00843D", "#FFE500"]],
+  "Ykkösliiga": [["KTP", 58, "#003DA5", "#FFFFFF"], ["Haka", 58, "#C8102E", "#000000"], ["PK-35", 57, "#C8102E", "#000000"], ["JIPPO", 56, "#003DA5", "#000000"], ["EIF", 56, "#003DA5", "#FFFFFF"], ["JäPS", 55, "#003DA5", "#FFFFFF"], ["KäPa", 55, "#6CACE4", "#FFFFFF"], ["MP", 55, "#003DA5", "#FFFFFF"], ["Klubi 04", 55, "#003DA5", "#FFFFFF"], ["SJK Akatemia", 54, "#000000", "#FFFFFF"]],
+  "Categoría Primera B": [["Envigado", 61, "#FF6600", "#000000"], ["Unión Magdalena", 60, "#003DA5", "#C8102E"], ["Real Cartagena", 60, "#FFE500", "#00843D"], ["Deportes Quindío", 60, "#00843D", "#FFE500"], ["Patriotas", 59, "#C8102E", "#003DA5"], ["Tigres", 58, "#F37021", "#000000"], ["Internacional de Palmira", 58, "#C8102E", "#003DA5"], ["Barranquilla FC", 58, "#C8102E", "#FFFFFF"], ["Bogotá FC", 58, "#FFE500", "#C8102E"], ["Orsomarso", 57, "#00843D", "#FFFFFF"], ["Boca Juniors de Cali", 57, "#003DA5", "#FFE500"], ["Real Cundinamarca", 57, "#00843D", "#FFE500"], ["Itagüí Leones", 57, "#FFE500", "#003DA5"], ["Atlético Cali", 57, "#C8102E", "#003DA5"], ["Independiente Yumbo", 57, "#C8102E", "#FFFFFF"], ["Real Santander", 56, "#00843D", "#C8102E"]],
+  "Primera B de Chile": [["Unión Española", 60, "#C8102E", "#FFFFFF"], ["Deportes Iquique", 60, "#C8102E", "#FFE500"], ["Cobreloa", 60, "#F37021", "#FFFFFF"], ["Santiago Wanderers", 60, "#00843D", "#FFFFFF"], ["San Luis", 59, "#FFE500", "#000000"], ["Magallanes", 59, "#6CACE4", "#FFFFFF"], ["Deportes Antofagasta", 59, "#6CACE4", "#FFFFFF"], ["Deportes Copiapó", 59, "#C8102E", "#FFFFFF"], ["Deportes Recoleta", 58, "#FFE500", "#003DA5"], ["San Marcos de Arica", 58, "#003DA5", "#FFFFFF"], ["Deportes Temuco", 58, "#00843D", "#FFFFFF"], ["Curicó Unido", 58, "#C8102E", "#FFFFFF"], ["Rangers de Talca", 58, "#C8102E", "#000000"], ["Deportes Puerto Montt", 57, "#00843D", "#FFFFFF"], ["Deportes Santa Cruz", 57, "#003DA5", "#C8102E"], ["Unión San Felipe", 57, "#C8102E", "#FFFFFF"]]
 };
 const CLUBS = Object.entries(CLUB_DATA).flatMap(([league, list]) => list.map(([name, str]) => ({ name, league, str })));
 
@@ -189,11 +249,148 @@ const initials = name => {
 // Club colours: [primary, secondary?]. One colour = solid circle, two = split circle.
 const CLUB_COLORS = Object.fromEntries(Object.values(CLUB_DATA).flat().map(([name, , c1, c2]) => [name, c2 ? [c1, c2] : [c1]]));
 const clubByName = name => CLUBS.find(c => c.name === name);
+const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 15; return Math.imul(h, 2246822507) >>> 0; };
+const toRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const shade = (h, t) => '#' + toRgb(h).map(v => Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t).toString(16).padStart(2, '0')).join('');
+const bright = h => { const [r, g, b] = toRgb(h); return (r * .299 + g * .587 + b * .114) / 255; };
+
+// Every club gets its own original crest, built from its colours: a shield shape, a pattern and an emblem picked by its name
+const SHIELDS = [
+  'M4 4H44V30C44 43 34 50 24 54C14 50 4 43 4 30Z',
+  'M24 2C31 6 38 7 45 6V29C45 43 35 50 24 54C13 50 3 43 3 29V6C10 7 17 6 24 2Z',
+  'M4 7C11 7 17 6 24 3C31 6 37 7 44 7C42 13 46 20 45 28C44 42 34 48 24 54C14 48 4 42 3 28C2 20 6 13 4 7Z',
+  'M24 5.5A21.5 21.5 0 1 1 23.990 5.5Z',
+  'M5 3H43L46 15V35L24 54L2 35V15Z',
+  'M4 4H44V38C44 47 34 47 24 54C14 47 4 47 4 38Z',
+];
+const PATTERNS = {
+  plain: () => '',
+  halves: b => `<path d="M24 0H50V56H24Z" fill="${b}"/>`,
+  stripes: b => `<path d="M7 0H13V56H7ZM20.5 0H27.5V56H20.5ZM35 0H41V56H35Z" fill="${b}"/>`,
+  hoops: b => `<path d="M0 16H50V24H0ZM0 32H50V40H0ZM0 48H50V56H0Z" fill="${b}"/>`,
+  sash: b => `<path d="M0 8L50 50V34L8 0H0Z" fill="${b}"/>`,
+  chevron: b => `<path d="M0 44L24 26L48 44V56H40L24 42L8 56H0Z" fill="${b}"/>`,
+  quarters: b => `<path d="M24 0H50V28H24ZM0 28H24V56H0Z" fill="${b}"/>`,
+  pale: b => `<path d="M15 0H33V56H15Z" fill="${b}"/>`,
+};
+const EMBLEMS = [
+  'M24 0L26.4 6.8H33.5L27.8 11L30 18L24 13.8L18 18L20.2 11L14.5 6.8H21.6Z',                      // star
+  'M13 16L11 4L18 9.5L24 2L30 9.5L37 4L35 16Z',                                                   // crown
+  'M14 17V3H18V6H22V3H26V6H30V3H34V17H27V12A3 3 0 0 0 21 12V17Z',                                      // tower
+  'M24 1C29 6 31 9 31 12.5A7 7 0 0 1 17 12.5C17 9 20 8 20 5C22 6 23 8 24 1Z',                         // flame
+  'M8 17L18 4L23 10L27 6L40 17Z',                                                                    // peaks
+  'M10 5C14 1 18 9 24 5C30 1 34 9 38 5V9C34 13 30 5 24 9C18 13 14 5 10 9ZM10 12C14 8 18 16 24 12C30 8 34 16 38 12V16C34 20 30 12 24 16C18 20 14 12 10 16Z', // waves
+  'M27 0L16 10H23L20 18L32 7H25Z',                                                                   // bolt
+  'M24 2A8 8 0 1 1 23.990 2ZM24 6L20.5 8.5L21.8 12.5H26.2L27.5 8.5Z',                           // ball
+];
+const crestParts = {};
+function crestOf(name) {
+  if (crestParts[name]) return crestParts[name];
+  const h = hash(name), [c1, c2 = shade(c1, bright(c1) > .5 ? -.55 : .7)] = CLUB_COLORS[name] || ['#334155'];
+  const pats = Object.keys(PATTERNS);
+  const dark = shade(bright(c1) <= bright(c2) ? c1 : c2, -.25), light0 = bright(c1) > bright(c2) ? c1 : c2;
+  const light = bright(light0) - bright(dark) < .38 ? '#ffffff' : light0;
+  return crestParts[name] = { c1, c2, dark, light, shape: h % SHIELDS.length, pat: pats[(h >>> 4) % pats.length], emblem: EMBLEMS[(h >>> 9) % EMBLEMS.length], plate: (h >>> 14) % 3 };
+}
+let svgId = 0;
+function crest(name) {
+  const k = crestOf(name), id = 'c' + (++svgId), s = SHIELDS[k.shape], ini = initials(name);
+  const text = (y, size, fill) => `<text x="24" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" font-weight="800">${ini}</text>`;
+  // three ways to lay a crest out: emblem over a name band, name in the chief, or a roundel on the pattern
+  const face = k.plate === 0
+    ? `<path d="M0 27H50V44H0Z" fill="${k.dark}"/><path d="M0 26H50V27.6H0ZM0 43.4H50V45H0Z" fill="${k.light}"/><g transform="translate(24 6.500) scale(.95) translate(-24 0)"><path d="${k.emblem}" fill="${k.light}" stroke="${k.dark}" stroke-width="2.2" paint-order="stroke" fill-rule="evenodd"/></g>${text(41, 17, k.light)}`
+    : k.plate === 1
+      ? `<path d="M0 0H50V23H0Z" fill="${k.dark}"/><path d="M0 22H50V23.6H0Z" fill="${k.light}"/>${text(19.5, 15.5, k.light)}<g transform="translate(24 28) scale(1.05) translate(-24 0)"><path d="${k.emblem}" fill="${k.light}" stroke="${k.dark}" stroke-width="2.2" paint-order="stroke" fill-rule="evenodd"/></g>`
+      : `<circle cx="24" cy="27" r="14.5" fill="${k.dark}" stroke="${k.light}" stroke-width="1.8"/>${text(33.2, 17.5, k.light)}`;
+  return `<svg viewBox="0 0 48 56" aria-hidden="true"><defs><clipPath id="${id}"><path d="${s}"/></clipPath></defs>
+    <g clip-path="url(#${id})"><path d="M0 0H50V56H0Z" fill="${k.c1}"/>${PATTERNS[k.pat](k.c2)}${face}<path d="M24 0H50V56H24Z" fill="#000" opacity=".1"/></g>
+    <path d="${s}" fill="none" stroke="${k.light}" stroke-width="4"/><path d="${s}" fill="none" stroke="${k.dark}" stroke-width="1.6"/></svg>`;
+}
+// your own image in logos/ still wins; clubs without one are only looked up once
+const noLogo = new Set();
 function badge(club, cls = '') {
   if (!club) return '';
-  const [c1, c2] = CLUB_COLORS[club.name] || ['#334155'];
-  const bg = c2 ? `linear-gradient(90deg, ${c1} 50%, ${c2} 50%)` : c1;
-  return `<span class="badge ${cls}" style="background:${bg}"><span class="ini">${initials(club.name)}</span><img src="logos/${slug(club.name)}.png" alt="" onerror="this.remove()"></span>`;
+  const file = slug(club.name);
+  return `<span class="badge ${cls}">${crest(club.name)}${noLogo.has(file) ? '' : `<img src="logos/${file}.png" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="noLogo.add('${file}');this.remove()">`}</span>`;
+}
+
+// ---------- drawn kit, trophies and stadium ----------
+const SHIRT_NO = { GK: 1, RB: 2, LB: 3, CB: 5, CDM: 6, RM: 7, RW: 7, CM: 8, ST: 9, CF: 9, CAM: 10, LW: 11, LM: 11 };
+function jersey(club, name, no) {
+  const k = club ? crestOf(club.name) : { c1: '#8a8a8a', c2: '#5a5a5a', dark: '#222', light: '#fff', pat: 'plain' }, id = 'j' + (++svgId);
+  const gk = no === 1, body = gk ? '#2f6f4f' : k.c1, trim = gk ? '#1d4633' : k.c2;
+  const ink = !gk && k.pat === 'plain' && bright(k.c1) > .6 ? '#111' : '#fff', edge = ink === '#fff' ? '#111' : '#fff';
+  const last = (name || '').trim().split(' ').slice(-1)[0].toUpperCase().slice(0, 12);
+  const shape = 'M34 7C39 14 61 14 66 7L97 24L87 48L77 42V98H23V42L13 48L3 24Z';
+  return `<svg class="jersey" viewBox="0 0 100 102" aria-hidden="true"><defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs>
+    <g clip-path="url(#${id})"><path d="M0 0H100V102H0Z" fill="${body}"/>${gk || k.pat === 'plain' ? '' : `<g transform="translate(23 6) scale(1.125 1.700)">${PATTERNS[k.pat](trim)}</g>`}
+      <path d="M0 0H23V60H0ZM77 0H100V60H77Z" fill="${trim}"/><path d="M77 42V102H64C70 82 72 62 77 42ZM23 42V102H31C28 82 27 62 23 42Z" fill="#000" opacity=".16"/>
+      <path d="M34 7C39 14 61 14 66 7L70 9C62 20 38 20 30 9Z" fill="${edge === '#111' ? k.light : k.dark}"/></g>
+    <path d="${shape}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.2"/>
+    <g fill="${ink}" stroke="${edge}" stroke-width="2.6" paint-order="stroke" text-anchor="middle" font-weight="800" stroke-linejoin="round">
+      ${last ? `<text x="50" y="36" font-size="11.5" ${last.length > 6 ? 'textLength="48" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(last)}</text>` : ''}<text x="50" y="${last ? 77 : 70}" font-size="42">${no}</text></g></svg>`;
+}
+
+const METAL = { gold: ['#fff3b8', '#e2b53a', '#8a6414'], silver: ['#ffffff', '#b9c0c7', '#666e76'], bronze: ['#ffdcb5', '#c07c43', '#6b3d18'] };
+const TROPHY_ART = {
+  cup: 'M18 8H46C46 28 42 38 35 42V52H40V58H24V52H29V42C22 38 18 28 18 8ZM18 12H8C8 26 14 32 22 33L21 28C16 27 13 23 13 17H18ZM46 12H56C56 26 50 32 42 33L43 28C48 27 51 23 51 17H46Z',
+  league: 'M16 16H48C48 34 43 42 35 45V53H41V58H23V53H29V45C21 42 16 34 16 16ZM14 9L19 13L25 6L32 12L39 6L45 13L50 9L48 16H16Z',
+  tall: 'M24 5H40L42 9H22ZM23 11H41C46 24 38 32 36 40L37 52H42V58H22V52H27L28 40C26 32 18 24 23 11ZM22 14C10 14 9 30 27 33L26 29C16 27 15 19 21 18ZM42 14C54 14 55 30 37 33L38 29C48 27 49 19 43 18Z',
+  globe: 'M32 5A15 15 0 1 1 31.990 5ZM27 36H37L40 52H42V58H22V52H24Z',
+  ball: 'M32 5A19 19 0 1 1 31.990 5ZM22 45H42L47 58H17Z',
+  boot: 'M13 17C17 21 23 20 27 15C31 22 37 25.5 45 27.5C53 29.5 57 33 57 40H14C10 33 11 25 13 17ZM15 40H21L20 45H16ZM25 40H31L30 45H26ZM40 40H46L45 45H41ZM50 40H56L55 45H51ZM30 40H38L40 52H44V58H22V52H28Z',
+  star: 'M32 5L38.5 20.5L55 22L42.5 33L46 49.5L32 41L18 49.5L21.5 33L9 22L25.5 20.5ZM20 52H44V58H20Z',
+  shield: 'M12 8H52V30C52 44 42 52 32 58C22 52 12 44 12 30Z',
+};
+const TROPHY_LINES = {
+  cup: 'M23 13C23 24 25 31 28 35', league: 'M22 21C22 30 24 36 28 39M16 20H48', tall: 'M27 15C24 23 28 30 31 36', shield: 'M32 14L35.5 23H45L37.5 28.5L40 38L32 32.5L24 38L26.5 28.5L19 23H28.5Z',
+  globe: 'M17 20H47M20 11.5H44M20 28.5H44M32 5C22 12 22 28 32 35C42 28 42 12 32 5', ball: 'M32 16L25 21L27.5 29H36.5L39 21ZM32 16V6M25 21L15 17M27.5 29L21 39M36.5 29L43 39M39 21L49 17',
+  boot: 'M28 19L23.5 22.5M31.5 22.5L27.5 26.5M35.5 25L31.5 29.5M13 35C24 38 40 36 57 36.5', star: '',
+};
+function trophyArt(kind, metal = 'gold') {
+  if (kind === 'medal') {
+    const m = METAL[metal], id = 't' + (++svgId);
+    return `<svg class="tro" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".45" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient></defs>
+      <path d="M18 4H30L36 26H26ZM46 4H34L28 26H38Z" fill="#c4473d"/><path d="M22 4H26L33 26H29Z" fill="#fff"/><circle cx="32" cy="41" r="18" fill="url(#${id})" stroke="${m[2]}"/><path d="M32 30L35.2 37.3L43 38L37 43.2L38.9 51L32 46.8L25.1 51L27 43.2L21 38L28.8 37.3Z" fill="${m[2]}" opacity=".7"/></svg>`;
+  }
+  const m = METAL[metal], id = 't' + (++svgId);
+  return `<svg class="tro" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="${m[2]}"/><stop offset=".22" stop-color="${m[1]}"/><stop offset=".4" stop-color="${m[0]}"/><stop offset=".62" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient></defs>
+    <path d="${TROPHY_ART[kind]}" fill="url(#${id})" stroke="${m[2]}" stroke-width=".8" fill-rule="evenodd"/><path d="${TROPHY_LINES[kind]}" fill="none" stroke="${m[2]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/><path d="M15 58H49V62H15Z" fill="#111" stroke="#3a3a3a" stroke-width=".6"/></svg>`;
+}
+// which trophy stands for which honour
+function trophyFor(name) {
+  if (name === "Ballon d'Or") return trophyArt('ball');
+  if (/Golden Boot/.test(name)) return trophyArt('boot', /European/.test(name) ? 'silver' : 'gold');
+  if (/MVP/.test(name)) return trophyArt('medal');
+  if (name === 'Golden Boy') return trophyArt('star');
+  if (name === 'World Cup') return trophyArt('globe');
+  if (Object.values(CONFED_CUP).includes(name)) return trophyArt('globe', 'silver');
+  if (name === 'Champions League') return trophyArt('tall', 'silver');
+  if (name === 'Europa League') return trophyArt('tall', 'bronze');
+  if (/^Promotion/.test(name)) return trophyArt('shield', 'silver');
+  if (/U18|Youth/.test(name)) return trophyArt('cup', 'bronze');
+  if (LEAGUES[name]) return trophyArt('league', SECOND_TIER.includes(name) ? 'silver' : 'gold');
+  return trophyArt('cup', 'silver');
+}
+const cabinet = entries => `<div class="cabinet">${entries.map(([n, c]) => `<div class="cab">${trophyFor(n)}<b>${c > 1 ? `${c} x ` : ''}${esc(n)}</b></div>`).join('')}</div>`;
+
+// a stand full of supporters in the home side's colours
+const stands = {};
+function stand(club, plain) {
+  const name = club ? club.name : '';
+  if (plain) { stand(club); return stands[name + '|svg']; }
+  if (stands[name]) return stands[name];
+  const k = club ? crestOf(name) : { c1: '#555', c2: '#888' };
+  let h = hash(name || 'x'), out = '';
+  const next = () => { h = Math.imul(h ^ (h >>> 13), 1540483477) >>> 0; h ^= h >>> 15; return (h >>> 0) / 4294967296; };
+  const kit = [k.c1, k.c1, k.c1, k.c2, k.c2, '#3b3b3b', '#565656', '#262626'], skin = ['#e3b58f', '#c48a5f', '#8a5a3a', '#f0cba8'];
+  for (let y = 0; y < 7; y++) for (let x = 0; x < 34; x++) {
+    const cx = x * 9 + (y % 2 ? 4.5 : 0) + next() * 2, cy = 13 + y * 11 + next() * 2, c = kit[Math.floor(next() * kit.length)];
+    out += `<path d="M${(cx - 3.8).toFixed(1)} ${(cy + 9).toFixed(1)}V${(cy + 5).toFixed(1)}Q${cx.toFixed(1)} ${(cy + 1).toFixed(1)} ${(cx + 3.8).toFixed(1)} ${(cy + 5).toFixed(1)}V${(cy + 9).toFixed(1)}Z" fill="${c}"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.2" fill="${skin[Math.floor(next() * 4)]}"/>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="306" height="92" viewBox="0 0 306 92"><rect width="306" height="92" fill="#141414"/>${out}</svg>`;
+  stands[name + '|svg'] = 'url(data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29') + ')';
+  return stands[name] = `background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.05) 60%,rgba(0,0,0,.35)),url(data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
 }
 
 // a club's two colours as CSS variables, for kits and stripes
@@ -540,21 +737,52 @@ const LEAGUE_COUNTRY = {
   'Challenger Pro League': 'Belgium', 'Scottish Championship': 'Scotland', 'NCAA Division I': 'USA',
   'Swiss Super League': 'Switzerland', 'Greek Super League': 'Greece', 'Danish Superliga': 'Denmark',
   'Eliteserien': 'Norway', 'Czech First League': 'Czechia', 'Croatian HNL': 'Croatia',
+  'League Two': 'England',
+  'Primera Federación G1': 'Spain',
+  'Primera Federación G2': 'Spain',
+  'Serie C Girone C': 'Italy',
+  'Ligue 3': 'France',
+  'Liga 3': 'Portugal',
+  'Scottish League One': 'Scotland',
+  'Brasileirão Série C': 'Brazil',
+  'USL Championship': 'USA',
+  'Liga de Expansión MX': 'Mexico',
+  'J2 League': 'Japan',
+  'J3 League': 'Japan',
+  'K League 2': 'South Korea',
+  'China League One': 'China',
+  'Saudi First Division': 'Saudi Arabia',
+  'I liga': 'Poland',
+  'Swiss Challenge League': 'Switzerland',
+  'Danish 1st Division': 'Denmark',
+  'Norwegian First Division': 'Norway',
+  'Superettan': 'Sweden',
+  'Czech National League': 'Czechia',
+  'Croatian First League': 'Croatia',
+  'Serbian First League': 'Serbia',
+  'Liga II': 'Romania',
+  'Hungarian NB II': 'Hungary',
+  'Slovak 2. Liga': 'Slovakia',
+  'Ukrainian First League': 'Ukraine',
+  'Ykkösliiga': 'Finland',
+  'Categoría Primera B': 'Colombia',
+  'Primera B de Chile': 'Chile',
 };
 const COLLEGE = 'NCAA Division I';
 const SECOND_TIER = ['Championship', '2. Bundesliga', 'Serie B', 'Segunda División', 'Ligue 2', 'Eerste Divisie',
   'Liga Portugal 2', 'Challenger Pro League', 'Scottish Championship', 'TFF 1. Lig', 'Austrian 2. Liga', 'Super League 2',
-  'League One', '3. Liga', 'Brasileirão Série B', 'Primera Nacional'];
+  'League One', '3. Liga', 'Brasileirão Série B', 'Primera Nacional',
+  'League Two', 'Primera Federación G1', 'Primera Federación G2', 'Serie C Girone C', 'Ligue 3', 'Liga 3', 'Scottish League One', 'Brasileirão Série C', 'USL Championship', 'Liga de Expansión MX', 'J2 League', 'J3 League', 'K League 2', 'China League One', 'Saudi First Division', 'I liga', 'Swiss Challenge League', 'Danish 1st Division', 'Norwegian First Division', 'Superettan', 'Czech National League', 'Croatian First League', 'Serbian First League', 'Liga II', 'Hungarian NB II', 'Slovak 2. Liga', 'Ukrainian First League', 'Ykkösliiga', 'Categoría Primera B', 'Primera B de Chile'];   // everything below a top flight
 // League strength order, based on Opta Power Rankings league standings.
 const LEAGUE_RANK = ['Premier League', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1', 'Primeira Liga', 'Brasileirão', 'Belgian Pro League', 'Eredivisie',
   'Championship', 'Argentine Primera', 'Liga MX', 'Süper Lig', 'Austrian Bundesliga', 'J1 League', 'MLS', 'Ekstraklasa', '2. Bundesliga', 'Serie B',
   'Segunda División', 'Greek Super League', 'Swiss Super League', 'Croatian HNL', 'Serbian SuperLiga', 'Czech First League', 'Liga I', 'Allsvenskan',
   'Ukrainian Premier League', 'Categoría Primera A', 'Danish Superliga', 'Eliteserien', 'Egyptian Premier League', 'Botola Pro', 'Hungarian NB I', 'Slovak Super Liga',
   'Uruguayan Primera División', 'Chilean Primera División', 'Betway Premiership', 'Scottish Premiership', 'Veikkausliiga', 'Ligue 2', 'Saudi Pro League', 'Qatar Stars League', 'K League 1', 'Chinese Super League', 'A-League Men',
-  'Liga Portugal 2', 'Eerste Divisie', 'Brasileirão Série B', 'Primera Nacional', 'TFF 1. Lig', 'Austrian 2. Liga',
-  'League One', '3. Liga',
-  'Challenger Pro League', 'Scottish Championship', 'Super League 2', 'NCAA Division I'];
-const divisionOf = l => ['League One', '3. Liga'].includes(l) ? '3rd division' : SECOND_TIER.includes(l) ? '2nd division' : 'Top division';
+  'Liga Portugal 2', 'Eerste Divisie', 'Brasileirão Série B', 'Primera Nacional', 'TFF 1. Lig', 'Austrian 2. Liga', 'League One', '3. Liga', 'J2 League', 'Saudi First Division', 'Challenger Pro League', 'USL Championship', 'Primera Federación G2', 'Primera Federación G1', 'Serie C Girone C', 'Brasileirão Série C', 'Danish 1st Division', 'Swiss Challenge League', 'Liga de Expansión MX', 'Ligue 3', 'League Two', 'I liga', 'Superettan', 'K League 2', 'Scottish Championship', 'Super League 2', 'Norwegian First Division', 'Categoría Primera B', 'Primera B de Chile', 'Liga 3', 'Czech National League', 'Liga II', 'Serbian First League', 'Hungarian NB II', 'J3 League', 'China League One', 'Croatian First League', 'Ukrainian First League', 'Scottish League One', 'Slovak 2. Liga', 'Ykkösliiga', 'NCAA Division I'];
+const THIRD_TIER = ['League One', '3. Liga', 'Primera Federación G1', 'Primera Federación G2', 'Serie C Girone C', 'Ligue 3', 'Liga 3', 'Scottish League One', 'Brasileirão Série C', 'J3 League'];
+const tierOf = l => l === 'League Two' ? 4 : THIRD_TIER.includes(l) ? 3 : SECOND_TIER.includes(l) ? 2 : 1;
+const divisionOf = l => ['Top division', '2nd division', '3rd division', '4th division'][tierOf(l) - 1];
 const isCollege = club => club && club.league === COLLEGE;
 // what the board expects of your club this season, from its standing in the division
 function clubTarget(club) {
@@ -685,26 +913,54 @@ function leagueRank(club, teamStr) {
 // Weekly wage: driven by your rating and the club's standing. Academy and college are unpaid.
 // Real-world wage anchors (£/€ per week for a player at a club of matching standing)
 const WAGE_CURVE = [[45, 400], [55, 2000], [62, 7000], [68, 18000], [73, 38000], [78, 72000], [82, 120000], [86, 185000], [90, 280000], [94, 400000]];
+// What an average player earns per week in each league, in euros
+const LEAGUE_PAY = {
+  'Premier League': 78000, 'La Liga': 34000, 'Serie A': 36000, 'Bundesliga': 32000, 'Ligue 1': 24000,
+  'Primeira Liga': 8000, 'Eredivisie': 9000, 'Scottish Premiership': 4500, 'Süper Lig': 13000, 'Belgian Pro League': 7500,
+  'Austrian Bundesliga': 4500, 'Championship': 14500, '2. Bundesliga': 7500, 'MLS': 8500, 'Saudi Pro League': 22000,
+  'Argentine Primera': 3300, 'Brasileirão': 12000, 'Liga MX': 9000, 'J1 League': 4500, 'K League 1': 3500,
+  'Ekstraklasa': 2900, 'Serie B': 6000, 'Segunda División': 5500, 'Ligue 2': 4500, 'Eerste Divisie': 1300,
+  'Liga Portugal 2': 1200, 'Challenger Pro League': 1400, 'Scottish Championship': 900, 'Swiss Super League': 5800, 'Greek Super League': 5000,
+  'Danish Superliga': 4700, 'Eliteserien': 2100, 'Czech First League': 2900, 'Croatian HNL': 2900, 'Chinese Super League': 4500,
+  'A-League Men': 2200, 'Qatar Stars League': 8000, 'Ukrainian Premier League': 2200, 'Hungarian NB I': 3000, 'Veikkausliiga': 600,
+  'Categoría Primera A': 1700, 'League One': 5000, '3. Liga': 2500, 'Brasileirão Série B': 3000, 'Primera Nacional': 900,
+  'Botola Pro': 1200, 'Egyptian Premier League': 2500, 'Betway Premiership': 2200, 'Uruguayan Primera División': 1000, 'Chilean Primera División': 2000,
+  'Slovak Super Liga': 1300, 'TFF 1. Lig': 3000, 'Austrian 2. Liga': 900, 'Super League 2': 600, 'Allsvenskan': 1650,
+  'Liga I': 1800, 'Serbian SuperLiga': 1300, 'League Two': 2600, 'Primera Federación G1': 1000, 'Primera Federación G2': 1100,
+  'Serie C Girone C': 1300, 'Ligue 3': 900, 'Liga 3': 500, 'Scottish League One': 300, 'Brasileirão Série C': 700,
+  'USL Championship': 1000, 'Liga de Expansión MX': 1000, 'J2 League': 1100, 'J3 League': 500, 'K League 2': 1600,
+  'China League One': 1300, 'Saudi First Division': 3000, 'I liga': 1100, 'Swiss Challenge League': 1400, 'Danish 1st Division': 900,
+  'Norwegian First Division': 800, 'Superettan': 650, 'Czech National League': 600, 'Croatian First League': 450, 'Serbian First League': 350,
+  'Liga II': 600, 'Hungarian NB II': 800, 'Slovak 2. Liga': 400, 'Ukrainian First League': 400, 'Ykkösliiga': 300,
+  'Categoría Primera B': 450, 'Primera B de Chile': 700,
+};
+const LEAGUE_LEVEL = Object.fromEntries(Object.entries(CLUB_DATA).map(([l, cs]) => [l, cs.reduce((s, c) => s + c[1], 0) / cs.length]));
+function wageBase(ovr) {
+  const C = WAGE_CURVE;
+  if (ovr <= C[0][0]) return C[0][1] * Math.pow(1.12, ovr - C[0][0]);
+  if (ovr >= C[C.length - 1][0]) return C[C.length - 1][1] * Math.pow(1.12, ovr - C[C.length - 1][0]);
+  const i = C.findIndex(p => p[0] > ovr) - 1;
+  const [x0, y0] = C[i], [x1, y1] = C[i + 1];
+  return y0 * Math.pow(y1 / y0, (ovr - x0) / (x1 - x0));   // smooth between anchors
+}
 function wageAt(club, ovr = P.ovr) {
   if (!club || isCollege(club)) return 0;
-  const C = WAGE_CURVE;
-  let base;
-  if (ovr <= C[0][0]) base = C[0][1] * Math.pow(1.12, ovr - C[0][0]);
-  else if (ovr >= C[C.length - 1][0]) base = C[C.length - 1][1] * Math.pow(1.12, ovr - C[C.length - 1][0]);
-  else {
-    const i = C.findIndex(p => p[0] > ovr) - 1;
-    const [x0, y0] = C[i], [x1, y1] = C[i + 1];
-    base = y0 * Math.pow(y1 / y0, (ovr - x0) / (x1 - x0));   // smooth between anchors
-  }
-  const clubF = clamp(0.5 + (club.str - 58) / 45, .45, 1.2);
-  const leagueF = TOP5.includes(club.league) ? 1.08 : SECOND_TIER.includes(club.league) ? .5
-    : club.league === 'Saudi Pro League' ? 1.5 : club.league === 'MLS' ? .7 : .9;
-  return Math.max(200, Math.round(base * clubF * leagueF / 100) * 100);
+  const clubF = str => clamp(0.5 + (str - 58) / 45, .4, 1.2), level = LEAGUE_LEVEL[club.league];
+  const edge = wageBase(ovr) / wageBase(level);
+  const w = LEAGUE_PAY[club.league] * (edge > 1 ? Math.pow(edge, .9) : edge) * clubF(club.str) / clubF(level);
+  return w < 1000 ? Math.max(100, Math.round(w / 10) * 10) : Math.round(w / 100) * 100;
 }
 function wage(club = P.club) {
-  if (P.stage === 'academy') return 0;
-  return wageAt(club);
+  if (P.stage === 'academy' || !club || isCollege(club)) return 0;
+  // you earn exactly what you signed for until the deal ends or you sign a new one (your parent club pays it while you are on loan)
+  if (P.loan && P.deal && P.deal.club === P.loan.parent.name) return P.deal.wage;
+  if (P.deal && P.deal.club === club.name) return P.deal.wage;
+  if (club !== P.club) return wageAt(club);
+  P.deal = { club: club.name, wage: wageAt(club) };
+  return P.deal.wage;
 }
+// the summer the current deal runs out
+const dealEnds = () => P.year + Math.max(0, P.contract || 0);
 // Better players and bigger clubs sign longer deals
 const dealLength = club => clamp(2 + (P.ovr >= club.str ? 1 : 0) + (P.age <= 24 ? 1 : 0) + (P.age >= 32 ? -1 : 0), 2, 4);
 const cash = v => v >= 1e6 ? `€${(v / 1e6).toFixed(1)}M` : v >= 1e4 ? `€${Math.round(v / 1000)}K` : `€${Math.round(v).toLocaleString()}`;
@@ -760,6 +1016,14 @@ function joinAcademy(i) {
   P.offers = [];
   P.note = `🎓 Joined the ${P.club.name} academy.`;
   render();
+  celebrate({ kind: 'academy', club: P.club });
+}
+
+// turning pro: a proper three-year deal at a fixed wage
+function firstDeal(c) {
+  P.contract = 3;
+  P.deal = { club: c.name, wage: wageAt(c) };
+  P.justSigned = { kind: 'pro', club: c, years: 3, wage: P.deal.wage };
 }
 
 function finishAcademy(stats) {
@@ -810,6 +1074,7 @@ function finishAcademy(stats) {
     P.stage = 'senior';
     P.squadOf = null;
     P.wentPro = true;
+    firstDeal(c);
     resetTrust(c, false);
     ev.push(`📈 Promoted to the ${c.name} first team at just ${P.age}!`);
   } else if (P.age >= 18) {
@@ -818,16 +1083,18 @@ function finishAcademy(stats) {
     resetTrust(c, false);
     if (P.ovr >= c.str - 20) {
       P.wentPro = true;
-      ev.push(`📈 Turned 18 and signed your first pro contract with ${c.name}.`);
+      firstDeal(c);
+      ev.push(`📈 Turned 18 and signed your first pro contract with ${c.name}: ${P.contract} years on €${P.deal.wage.toLocaleString()}/wk.`);
     } else {
       ev.push(`📄 ${c.name} released you at 18. Time to find a new club.`);
       let offers = genOffers(avg);
-      if (!offers.length) offers = [...CLUBS].filter(x => x !== c).sort((a, b) => a.str - b.str).slice(0, 3).map(club => ({ club }));
+      if (!offers.length) offers = [...CLUBS].filter(x => x !== c).sort((a, b) => a.str - b.str).slice(0, 3).map(club => withTerms({ club }));
       P.offers = offers.map(o => ({ ...o, fee: 0 })).concat(collegeOffers(avg));
       P.released = true;
     }
   }
   render();
+  if (P.justSigned) { const s = P.justSigned; P.justSigned = null; celebrate(s); }
 }
 
 function renderAcademyPick(p) {
@@ -835,7 +1102,7 @@ function renderAcademyPick(p) {
   p.innerHTML = `<h3>Summer trials · Age 15</h3>
     <p class="muted">You spent the summer on trial at academies${home ? ` across ${esc(P.nation.name)}` : ' abroad'}, playing in front of scouts. Six clubs liked what they saw and offered you a place. You'll train and play youth football there until 18 — perform well and you could be promoted to the first team early.</p>
     <div class="offers">${P.offers.map((o, i) => `
-      <button class="offer" data-i="${i}" style="${kitVars(o.club)}"><strong class="club-cell">${badge(o.club)}${o.club.name} Academy</strong>
+      <button class="offer" data-i="${i}" style="${kitVars(o.club)}"><strong class="club-cell">${badge(o.club)}${o.club.name} Academy</strong>${jersey(o.club, P.name, SHIRT_NO[P.pos])}
       <span><span class="flag">${flagFor(LEAGUE_COUNTRY[o.club.league])}</span>${o.club.league}</span>
       <span>${divisionOf(o.club.league)}</span><em>Join academy</em></button>`).join('')}</div>`;
   p.querySelectorAll('.offer').forEach(b => b.onclick = () => joinAcademy(+b.dataset.i));
@@ -1507,7 +1774,9 @@ function renderMatchday(p) {
     const us = shown.filter(e => e.kind === 'goal' && e.side === 'us').length;
     const them = shown.filter(e => e.kind === 'goal' && e.side === 'them').length;
     const clock = Math.min(S.live.min, 90);
-    return void (p.innerHTML = `${scoreboard(L, L.home ? us : them, L.home ? them : us, `<span>${L.comp || P.club.league}</span><span class="clock">${clock >= 90 ? 'Full time' : `${clock}'`}</span>`)}
+    const fresh = clock < 90 ? shown.filter(e => e.kind === 'goal' && clock - e.m <= 5).pop() : null;
+    const scoredBy = fresh && clubByName(fresh.side === 'us' ? P.club.name : L.opp);
+    return void (p.innerHTML = `${scoreboard(L, L.home ? us : them, L.home ? them : us, fresh ? `<span class="goal-flash" style="${kitVars(scoredBy)}">GOAL</span><span class="clock">${clock}'</span>` : `<span>${L.comp || P.club.league}</span><span class="clock">${clock >= 90 ? 'Full time' : `${clock}'`}</span>`)}
       <div class="live-bar">
         <div class="muted">${L.status === 'start' ? `You started · on for ${Math.min(clock, L.mins)}'` : L.status === 'sub' ? (clock >= 90 - L.mins ? `You came on (${Math.max(0, clock - (90 - L.mins))}' played)` : 'You are on the bench') : L.status === 'injured' ? '🤕 Out injured' : L.status === 'suspended' ? '🚫 Suspended' : 'Unused substitute'}</div>${speedBar}
       </div>
@@ -1568,6 +1837,7 @@ function renderMatchday(p) {
   ].filter(Boolean);
   p.innerHTML = `<div class="panel-head"><h3>${name}</h3><span>${seasonLabel(P.year)}, match ${Math.min(S.round + 1, cal)} of ${cal}${S.youth ? '' : `, ${S.role.toLowerCase()}`}</span></div>
     <div class="fixture">
+      ${fx ? `<div class="stadium" style="${stand(clubByName(fx.home ? P.club.name : fx.opp))}"></div>` : ''}
       ${fx ? `<div class="fx-what">${fx.what}</div>
       <div class="fx-teams">${teamSide(fx.home ? P.club.name : fx.opp, 'home')}<i>v</i>${teamSide(fx.home ? fx.opp : P.club.name, 'away')}</div>` : ''}
       <div class="actions"><button id="nextBtn" class="primary">Play next match</button>
@@ -1731,9 +2001,9 @@ function renderTable() {
     const spot = europeanSpot(league, i + 1);
     if (spot === 'Champions League') return 'ucl';
     if (spot === 'Europa League') return 'uel';
-    const n = (TIERS[LEAGUE_COUNTRY[league]] || [])[2];
-    if (n && !SECOND_TIER.includes(league) && i >= rows.length - n) return 'rel';
-    if (n && SECOND_TIER.includes(league) && i < n) return 'pro';
+    const links = Object.values(TIERS), up = links.find(t => t[1] === league);
+    if (up && i < up[2]) return 'pro';
+    if (i >= rows.length - links.filter(t => t[0] === league).reduce((s, t) => s + t[2], 0)) return 'rel';
     return '';
   };
   const hasZone = k => rows.some((r, i) => zone(i) === k);
@@ -1860,7 +2130,8 @@ function finishSenior(stats) {
 
   let bdBoard = null, bdRank = null;
   if (!isCollege(c)) {
-    bdBoard = ballonDor(meEntry && c.str >= 70 && inEurope(c) ? meEntry : null, rank, stats.table.length);
+    bdBoard = ballonDor(meEntry && inEurope(c) ? meEntry : null, rank, stats.table.length,
+      { club: c.name, league: c.league, champion: (stats.table[0] || {}).name, cupYear: endYear % 4 === 2 ? 'World Cup' : endYear % 4 === 0 ? 'continental' : null });
     bdRank = bdBoard.findIndex(x => x.you) + 1;
     if (bdRank === 1) { win("Ballon d'Or"); ev.push("🥇 You won the Ballon d'Or!"); }
     else if (bdRank) ev.push(`🎖️ Finished ${ord(bdRank)} in the Ballon d'Or.`);
@@ -1924,7 +2195,7 @@ function finishSenior(stats) {
   if (P.loan) {
     const parent = P.loan.parent;
     P.loan = null;
-    P.contract = Math.max(0, (P.loanContract || 2) - 1);
+    P.contract = P.loanContract || 1;   // the season on loan is counted off with everyone else's below
     P.club = parent;
     P.squadOf = null;
     P.note = `↩️ Loan over — back at ${parent.name}.`;
@@ -1933,16 +2204,17 @@ function finishSenior(stats) {
     const before = c.league;
     const moves = applyPromotionRelegation(c.league, stats.table);
     if (c.league !== before) {
-      ev.push(SECOND_TIER.includes(c.league)
+      ev.push(tierOf(c.league) > tierOf(before)
         ? `⬇️ ${c.name} were relegated to the ${c.league}.`
         : `⬆️ ${c.name} won promotion to the ${c.league}!`);
-      if (!SECOND_TIER.includes(c.league)) win(`Promotion to the ${c.league}`);
+      if (tierOf(c.league) < tierOf(before)) win(`Promotion to the ${c.league}`);
     }
     const mine = moves.find(m => m.country === LEAGUE_COUNTRY[before]);
   }
 
   if (!P.loan && !isCollege(c)) P.contract = Math.max(0, (P.contract || 1) - 1);
 
+  const payNow = wage(P.club);
   // ---- a bad season can cost you your contract ----
   if (!P.loan && !isCollege(c) && !P.forcedRetire && apps >= 10) {
     const attacker = pos.g >= .25;
@@ -1971,27 +2243,37 @@ function finishSenior(stats) {
     P.leavingCollege = false;
     P.club = null;
     let pro = genOffers(avg);
-    if (!pro.length) pro = shuffle(CLUBS.filter(c => !isCollege(c) && Math.abs(c.str - P.ovr) <= 6)).slice(0, 3).map(club => ({ club, fee: 0 }));
+    if (!pro.length) pro = shuffle(CLUBS.filter(c => !isCollege(c) && Math.abs(c.str - P.ovr) <= 6)).slice(0, 3).map(club => withTerms({ club, fee: 0 }));
     P.offers = pro;
     P.mustMove = true;
   } else {
     P.offers = P.forcedRetire ? [] : genOffers(avg).concat(collegeOffers(avg));
     // contract up: the club either offers fresh terms or lets you walk
+    const own = P.club;   // back from a loan, it is your own club that talks terms
     if (!P.forcedRetire && !P.loan && !isCollege(c) && P.contract <= 0) {
-      const keen = P.seasons[P.seasons.length - 1].age < 20 || (P.trust || 55) >= 45 && (avg >= 6.4 || P.ovr >= c.str - 4);
+      const keen = P.seasons[P.seasons.length - 1].age < 20 || (P.trust || 55) >= 45 && (avg >= 6.4 || P.ovr >= own.str - 4);
       if (keen) {
-        P.offers = [withTerms({ club: c, fee: 0, renewal: true })].concat(P.offers);
+        // Saudi and American clubs keep paying their big names big money when the deal is renewed
+        const again = PAYDAY_LEAGUES.includes(own.league) ? Math.max(wageAt(own), Math.round(wage(own) * .8 / 100) * 100) : wageAt(own);
+        P.offers = [withTerms({ club: own, fee: 0, renewal: true, wage: again })].concat(P.offers);
         P.expiring = true;
       } else {
-        ev.push(`📄 Your contract at ${c.name} expired and they chose not to renew.`);
+        ev.push(`📄 Your contract at ${own.name} expired and they chose not to renew.`);
         P.released = true;
-        let pool = CLUBS.filter(x => x !== c && !isCollege(x) && x.str >= P.ovr - 12 && x.str <= P.ovr + 1);
-        if (pool.length < 3) pool = CLUBS.filter(x => x !== c && !isCollege(x) && x.str <= P.ovr + 3);
+        let pool = CLUBS.filter(x => x !== own && !isCollege(x) && x.str >= P.ovr - 12 && x.str <= P.ovr + 1);
+        if (pool.length < 3) pool = CLUBS.filter(x => x !== own && !isCollege(x) && x.str <= P.ovr + 3);
         P.offers = shuffle(pool).slice(0, 3).map(club => withTerms({ club, fee: 0 })).concat(collegeOffers(avg));
       }
+    } else if (!P.forcedRetire && !P.loan && !isCollege(c) && P.contract <= 2 && (P.trust || 55) >= 45 && avg >= 6.8 && wageAt(own) >= wage(own) * 1.3) {
+      // you have outgrown your wage, so the club wants to tie you down on better terms
+      P.offers = [withTerms({ club: own, fee: 0, renewal: true, early: true, years: P.contract + 2, wage: wageAt(own) })].concat(P.offers);
     }
   }
   if (P.forcedRetire) P.released = false;
+  else if (!isCollege(c)) {
+    const last = P.offers.findIndex(o => o.renewal) + 1;
+    P.offers.splice(last, 0, ...paydayOffers(P.club || c, payNow));
+  }
   render();
   // the ceremony rolls straight after the final whistle of the season
   if (typeof setTimeout === 'function') setTimeout(() => openCeremony(P.seasons.length - 1), 350);
@@ -2063,6 +2345,23 @@ function marketStanding(avg) {
   return { pull: output + rating + Math.min(silver, 6) + caps + minutes + ageAdj, output, rating, last };
 }
 
+// The last big contract: from 32 on, clubs in Saudi Arabia and MLS offer several times what you earn now
+const PAYDAY_LEAGUES = ['Saudi Pro League', 'MLS'];
+function paydayOffers(from, payNow) {
+  if (P.age < 32 || !P.club || PAYDAY_LEAGUES.includes(from.league) || P.loan) return [];
+  const made = PAYDAY_LEAGUES.map(league => {
+    const pool = CLUBS.filter(c => c.league === league).sort((a, b) => b.str - a.str).slice(0, 8);
+    return pick(pool);
+  });
+  // one of the two always calls; a big name hears from both
+  const both = P.peak >= 80 || Math.random() < .45;
+  return (both ? made : [pick(made)]).filter(Boolean).map(club => {
+    const times = +rnd(4, 5).toFixed(1);
+    return withTerms({ club, fee: 0, years: 2, payday: times, wage: Math.round(payNow * times / 100) * 100,
+      project: clubProject(club), bonus: Math.round(payNow * ri(10, 30)) });
+  });
+}
+
 function genOffers(avg, n = 3) {
   const st = marketStanding(avg);
   const form = clamp(st.pull, -6, 11);             // a standout season gets you looked at by far better clubs
@@ -2071,12 +2370,12 @@ function genOffers(avg, n = 3) {
   const near = w => CLUBS.filter(c => c !== P.club && !isCollege(c) && Math.abs(c.str - centre) <= w);
   let pool = near(5);
   for (let w = 8; pool.length < n && w <= 20; w += 5) pool = near(w);
-  if (P.age >= 31) pool = pool.concat(CLUBS.filter(c => c !== P.club && ['MLS', 'Saudi Pro League'].includes(c.league) && c.str <= P.ovr + 4));
+  if (P.age >= 32 && P.club && !PAYDAY_LEAGUES.includes(P.club.league)) pool = pool.filter(c => !PAYDAY_LEAGUES.includes(c.league));   // they come in separately, with bigger money
   // Moving up a weaker league into a far stronger one happens through its mid-table clubs, not its giants
   const myRank = LEAGUE_RANK.indexOf(P.club ? P.club.league : '');
   pool = pool.filter(club => {
     const jump = myRank < 0 ? 0 : myRank - LEAGUE_RANK.indexOf(club.league);
-    if (jump <= 4) return true;
+    if (jump <= (myRank > 45 ? 10 : 4)) return true;   // the lower divisions sit much closer together
     const rivals = CLUBS.filter(x => x.league === club.league).sort((a, b) => b.str - a.str);
     const seed = rivals.findIndex(x => x.name === club.name) + 1;
     // a genuinely outstanding season opens the door to that league's best, not just its mid-table
@@ -2170,6 +2469,7 @@ function takeOffer(i) {
     openClub();
     return;
   }
+  const from = P.club;
   P.nego = null;
   P.clause = o.clause || 0;
   P.squadOf = null;
@@ -2179,7 +2479,8 @@ function takeOffer(i) {
   if (o.academy) {
     P.note = `🎓 Switched academies — you're now with ${o.club.name}.`;
     P.club = o.club; P.squadOf = null; P.released = false; P.mustMove = false; P.offers = [];
-    return simSeason();
+    simSeason();
+    return celebrate({ kind: 'academy', club: o.club, from });
   }
   if (o.loan) {
     P.loan = { parent: P.club };
@@ -2194,16 +2495,21 @@ function takeOffer(i) {
     if (P.age >= 18) P.wentPro = true;
     P.loan = null;
     P.contract = o.years || 3;
-    P.note = `✍️ Signed for ${o.club.name}${o.fee ? ` in a ${money(o.fee)} transfer` : ' on a free transfer'}.`;
+    P.note = o.renewal ? `✍️ Signed a new ${o.years}-year deal with ${o.club.name} on €${o.wage.toLocaleString()}/wk.` : `✍️ Signed for ${o.club.name}${o.fee ? ` in a ${money(o.fee)} transfer` : ' on a free transfer'}.`;
   }
+  if (!o.loan) P.deal = o.college ? null : { club: o.club.name, wage: o.wage };
   P.club = o.club;
   P.roleProm = !!o.roleProm;
-  resetTrust(o.club, !!o.fee);
+  if (o.renewal) P.trustFloor = o.roleProm ? 62 : 0;   // a new deal does not wipe out what the manager thinks of you
+  else resetTrust(o.club, !!o.fee);
   P.released = false;
   P.mustMove = false;
   P.expiring = false;
   simSeason();
+  celebrate({ kind: o.loan ? 'loan' : o.college ? 'college' : o.renewal ? 'renewal' : 'transfer', club: o.club, from, years: o.years, wage: o.wage, fee: o.fee, bonus: o.bonus, clause: o.clause });
 }
+// the signing scene lives in signing.js
+function celebrate(s) { if (typeof showSigning === 'function') showSigning(s); }
 
 function retire() {
   P.retired = true;
@@ -2231,8 +2537,24 @@ const TIERS = {
   Greece: ['Greek Super League', 'Super League 2', 2],
   Brazil: ['Brasileirão', 'Brasileirão Série B', 4], Argentina: ['Argentine Primera', 'Primera Nacional', 2],
   'England tier 3': ['Championship', 'League One', 3], 'Germany tier 3': ['2. Bundesliga', '3. Liga', 3],
+  'England tier 4': ['League One', 'League Two', 4],
+  'Spain tier 3': ['Segunda División', 'Primera Federación G1', 2], 'Spain tier 3 (2)': ['Segunda División', 'Primera Federación G2', 2],
+  'Italy tier 3': ['Serie B', 'Serie C Girone C', 3], 'France tier 3': ['Ligue 2', 'Ligue 3', 2],
+  'Portugal tier 3': ['Liga Portugal 2', 'Liga 3', 2], 'Scotland tier 3': ['Scottish Championship', 'Scottish League One', 1],
+  'Brazil tier 3': ['Brasileirão Série B', 'Brasileirão Série C', 4],
+  Japan: ['J1 League', 'J2 League', 3], 'Japan tier 3': ['J2 League', 'J3 League', 3], 'South Korea': ['K League 1', 'K League 2', 2],
+  China: ['Chinese Super League', 'China League One', 2], 'Saudi Arabia': ['Saudi Pro League', 'Saudi First Division', 3],
+  Poland: ['Ekstraklasa', 'I liga', 3], Switzerland: ['Swiss Super League', 'Swiss Challenge League', 1],
+  Denmark: ['Danish Superliga', 'Danish 1st Division', 2], Norway: ['Eliteserien', 'Norwegian First Division', 2],
+  Sweden: ['Allsvenskan', 'Superettan', 2], Czechia: ['Czech First League', 'Czech National League', 1],
+  Croatia: ['Croatian HNL', 'Croatian First League', 1], Serbia: ['Serbian SuperLiga', 'Serbian First League', 2],
+  Romania: ['Liga I', 'Liga II', 2], Hungary: ['Hungarian NB I', 'Hungarian NB II', 2], Slovakia: ['Slovak Super Liga', 'Slovak 2. Liga', 1],
+  Ukraine: ['Ukrainian Premier League', 'Ukrainian First League', 2], Finland: ['Veikkausliiga', 'Ykkösliiga', 1],
+  Colombia: ['Categoría Primera A', 'Categoría Primera B', 2], Chile: ['Chilean Primera División', 'Primera B de Chile', 2],
 };
 
+// reserve sides can play in the lower divisions but never reach a top flight
+const RESERVE = /^Jong |^RSCA Futures$|^Club NXT$|^Inter U23$|^Klubi 04$|^Celta Fortuna$|^Bilbao Athletic$|^Atlético Madrileño$|^Deportivo Fabril$|^Tapatío$|Akatemia$|Castilla$|-2$| B$/;
 // Swap clubs between a country's two divisions at the end of the season
 function applyPromotionRelegation(playerLeague, playerTable) {
   const moves = [];
@@ -2246,7 +2568,7 @@ function applyPromotionRelegation(playerLeague, playerTable) {
       ? playerTable.map(r => clubByName(r.name)).filter(c => c && !moved.has(c.name))
       : (league === top ? topClubs : lowClubs).slice().sort((a, b) => (b.str + rnd(-5, 5)) - (a.str + rnd(-5, 5)));
     const down = order(top).slice(-n);
-    const up = order(low).slice(0, n);
+    const up = order(low).filter(c => tierOf(top) > 1 || !RESERVE.test(c.name)).slice(0, n);
     down.forEach(c => { c.league = low; moved.add(c.name); });
     up.forEach(c => { c.league = top; moved.add(c.name); });
     moves.push({ country, up: up.map(c => c.name), down: down.map(c => c.name) });
@@ -2297,24 +2619,24 @@ function simTournament(name, nation) {
 const AWARD_POS = ['ST', 'ST', 'CF', 'LW', 'RW', 'CAM', 'CM', 'CM', 'CDM', 'CB', 'CB', 'LB', 'RB', 'GK'];
 
 // A rival worth voting for: better clubs and better finishes produce better seasons
-function fakeStar(club, rank = 6, teams = 20) {
-  const pos = pick(AWARD_POS);
-  const ovr = clamp(club.str + ri(1, 9), 55, 94);
-  const apps = ri(27, 36);
+function fakeStar(club, rank = 6, teams = 20, who = {}) {
+  const pos = who.pos || pick(AWARD_POS);
+  const ovr = who.ovr || clamp(club.str + ri(1, 9), 55, 94);
+  const apps = who.apps || ri(27, 36);
   const mins90 = apps * rnd(.82, .97);
   const teamPull = clamp(1.2 - rank / teams * .5, .75, 1.2), ref = leagueAvgOf(club.league);
-  const goals = Math.max(0, Math.round(goalsPer90(ovr, pos, ref) * mins90 * teamPull * rnd(.7, 1.2)));
-  const assists = Math.max(0, Math.round(assistsPer90(ovr, pos, ref) * mins90 * teamPull * rnd(.65, 1.25)));
+  const goals = Math.max(0, Math.round(goalsPer90(ovr, pos, ref) * mins90 * teamPull * (who.form || 1) * rnd(.7, 1.2)));
+  const assists = Math.max(0, Math.round(assistsPer90(ovr, pos, ref) * mins90 * teamPull * (who.form || 1) * rnd(.65, 1.25)));
   const rating = +clamp(6.45 + (ovr - club.str) / 16 + ((goals * 1.2 + assists * .75) / apps)
     + (POS[pos].cs ? .3 : 0) + rnd(-.2, .25), 6, 9.2).toFixed(2);
-  const won = {
+  const won = who.trophies || {
     league: rank === 1 && Math.random() < .9,
     ucl: club.str >= 80 && Math.random() < .07,
     uel: club.str >= 72 && club.str < 84 && Math.random() < .05,
     cup: Math.random() < .14,
     intl: Math.random() < .05,
   };
-  return { name: `${pick(FIRST)} ${pick(LAST)}`, nat: fakeNation(club), club: club.name, league: club.league, pos, ovr, apps, goals, assists, rating, trophies: won };
+  return { name: who.name || `${pick(FIRST)} ${pick(LAST)}`, nat: who.nat || fakeNation(club), club: club.name, league: club.league, pos, ovr, apps, goals, assists, rating, trophies: won };
 }
 
 // Silverware is what separates a great season from a Ballon d'Or season
@@ -2343,18 +2665,60 @@ function leagueMVP(leagueName, table, meEntry) {
 // Ballon d'Or: the best 25 seasons on the planet
 // The Ballon d'Or is decided in Europe — play elsewhere and you are not on the ballot
 const inEurope = club => !!club && (LEAGUES[club.league] || {}).region === 'UEFA';
-function ballonDor(meEntry, meRank, meTeams) {
-  const elite = CLUBS.filter(c => !isCollege(c) && c.str >= 76 && inEurope(c));
-  const field = shuffle(elite).slice(0, 40).map(c => fakeStar(c, ri(1, 4), 20));
-  const all = (meEntry ? [{ ...meEntry, you: true }] : []).concat(field)
-    .map(c => ({
-      ...c,
-      score: awardScore(c, c.you ? meRank : ri(1, 4), c.you ? meTeams : 20)
-        + (c.you ? 0 : (clubByName(c.club) ? (clubByName(c.club).str - 76) * .8 : 0)) + rnd(-3, 3),
-    }))
+// The generation you are up against: a handful of superstars who are there every year, age and get replaced
+const topEurope = n => CLUBS.filter(c => !isCollege(c) && inEurope(c)).sort((a, b) => b.str - a.str).slice(0, n);
+const weighted = (list, w) => { let r = Math.random() * list.reduce((s, x) => s + w(x), 0); for (const x of list) { r -= w(x); if (r <= 0) return x; } return list[0]; };
+function newRival(age) {
+  const club = weighted(topEurope(10), c => Math.max(1, c.str - 76));
+  return { name: `${pick(FIRST)} ${pick(LAST)}`, nat: pick(BIG_EXPORTERS), pos: pick(['ST', 'ST', 'LW', 'RW', 'CF', 'CAM', 'CAM', 'CM']), age, best: ri(90, 96), club: club.name };
+}
+const rivalOvr = r => Math.round(r.best - Math.max(0, 23 - r.age) * 1.6 - Math.max(0, r.age - 31) * 1.8);
+function ageRivals() {
+  if (!P.rivals) P.rivals = Array.from({ length: 11 }, () => newRival(ri(19, 32)));
+  P.rivals.forEach((r, i) => {
+    r.age++;
+    if (r.age > 36 || rivalOvr(r) < 84) P.rivals[i] = newRival(ri(18, 21));
+    else if (Math.random() < .12 || !inEurope(clubByName(r.club))) r.club = newRival(20).club;
+  });
+}
+// Doing it in one of the big leagues counts for more than doing it in a small one
+const leagueWeight = league => clamp(.4 + (leagueAvgOf(league) - 63) / 13 * .6, .4, 1);
+
+function ballonDor(meEntry, meRank, meTeams, ctx = {}) {
+  ageRivals();
+  const past = P.seasons.filter(s => !s.youth).slice(-2);
+  let repeat = 0;   // wins in a row coming into this season
+  while (repeat < past.length && past[past.length - 1 - repeat].bdRank === 1) repeat++;
+  const top = topEurope(12), mine = meEntry ? meEntry.trophies : {};
+  // one set of winners for the whole continent, so silverware lines up from player to player
+  const champion = {};
+  [...new Set(topEurope(40).map(c => c.league))].forEach(l => {
+    champion[l] = l === ctx.league ? ctx.champion : weighted(CLUBS.filter(c => c.league === l).sort((a, b) => b.str - a.str).slice(0, 4), c => Math.pow(1.35, c.str - 75)).name;
+  });
+  const others = list => list.filter(c => c.name !== ctx.club);
+  const ucl = mine.ucl ? ctx.club : weighted(others(top), c => Math.pow(1.2, c.str - 78)).name;
+  const uel = mine.uel ? ctx.club : pick(others(topEurope(32).slice(10))).name;
+  const nation = mine.world || mine.intl ? P.nation.name : ctx.cupYear ? weighted(NATIONS.slice().sort((a, b) => b.str - a.str).slice(0, 10), n => Math.max(1, n.str - 76)).name : null;
+  const silver = (club, nat) => ({ league: champion[club.league] === club.name, ucl: ucl === club.name, uel: uel === club.name, cup: Math.random() < .2,
+    world: ctx.cupYear === 'World Cup' && nat === nation, intl: !!ctx.cupYear && ctx.cupYear !== 'World Cup' && nat === nation });
+  const star = (club, who) => {
+    const nat = who.nat || fakeNation(club), trophies = silver(club, nat), rank = trophies.league ? 1 : ri(2, 5);
+    const s = fakeStar(club, rank, 20, { ...who, nat, trophies, apps: ri(38, 50) });
+    s.rating = +clamp(s.rating + .25 + (trophies.league ? .1 : 0), 6, 9).toFixed(2);
+    return { ...s, rank };
+  };
+  const field = P.rivals.map(r => star(clubByName(r.club), { name: r.name, nat: r.nat, pos: r.pos, ovr: rivalOvr(r), form: rnd(.82, 1.25) })).map(s => ({ ...s, rival: true }))
+    .concat(top.concat(topEurope(34)).map(c => star(c, {})));
+  return (meEntry ? [{ ...meEntry, you: true, rank: meRank }] : []).concat(field)
+    .map(c => {
+      const w = leagueWeight(c.league), t = c.trophies || {};
+      const total = awardScore({ ...c, trophies: { ...t, league: false } }, c.rank, c.you ? meTeams : 20);
+      return { ...c, score: total * w + (t.league ? TROPHY_WEIGHT.league * w : 0) + (1 - w) * trophyPoints({ ...t, league: false })
+        // voters lean towards established superstars, and get tired of handing it to the same man
+        + clamp(((c.you ? P.ovr : c.ovr) - 86) * 1.1, -9, 8) + (c.rival ? 3 : 0) - (c.you ? repeat * 6 : 0) + rnd(-5, 5) };
+    })
     .sort((a, b) => b.score - a.score)
     .slice(0, 25);
-  return all;
 }
 
 let ceremonyStep = 0, ceremonySeason = null;
@@ -2447,6 +2811,13 @@ function ceremonySlides(s) {
   return slides;
 }
 
+const CEREMONY_ART = {
+  Champions: s => trophyFor((clubByName(s.club) || {}).league),
+  'Golden Boot': () => trophyFor('Golden Boot'), 'European Golden Boot': () => trophyFor('European Golden Boot'),
+  'League MVP': () => trophyFor('MVP'), International: s => s.intl.won ? trophyFor(s.intl.comp) : trophyArt('globe', 'bronze'),
+  'Team of the Season': () => trophyArt('star'), "Ballon d'Or": () => trophyFor("Ballon d'Or"),
+  'Your season': s => jersey(clubByName(s.club), P.name, SHIRT_NO[P.pos]),
+};
 function renderCeremony() {
   const s = P.seasons[ceremonySeason]; if (!s) return;
   const slides = ceremonySlides(s);
@@ -2471,7 +2842,7 @@ function renderCeremony() {
       <div class="cer-dots">${slides.map((x, k) => `<i class="${k === i ? 'on' : ''}" data-go="${k}"></i>`).join('')}</div>
       <div class="cer-tag">${s.label} · ${sl.tag}</div>
       <div class="cer-stage">
-        <div class="cer-icon">${sl.icon}</div>
+        <div class="cer-icon">${CEREMONY_ART[sl.tag] ? CEREMONY_ART[sl.tag](s) : sl.icon}</div>
         <h2 class="cer-title">${sl.title}</h2>
         ${sl.sub ? `<p class="cer-sub">${sl.sub}</p>` : ''}
         ${sl.note ? `<p class="cer-note">${sl.note}</p>` : ''}
@@ -2612,6 +2983,7 @@ function renderProfile() {
   el.innerHTML = `
     <div class="pb-id">
       <div class="ovr-card" style="${kitVars(c)}"><b>${P.ovr}</b><span>${P.pos}</span></div>
+      ${jersey(c, P.name, SHIRT_NO[P.pos])}
       <div class="pb-who">
         <h2>${esc(P.name)}</h2>
         <div class="meta"><span class="flag">${P.nation.flag}</span>${P.nation.name} · Age ${P.age} · ${where}</div>
@@ -2626,7 +2998,7 @@ function renderProfile() {
       ${chip('Manager', P.retired || P.stage === 'academy' || !c ? '—' : `${trustLabel(P.trust == null ? 55 : P.trust)}`)}
       ${P.captain && !P.retired ? chip('Role', 'Captain') : ''}
       ${(P.traits || []).length ? chip('Traits', (P.traits || []).map(k => TRAITS[k].label).join(', ')) : ''}
-      ${chip('Contract', P.retired || !c || P.stage === 'academy' ? '—' : P.loan ? 'On loan' : P.contract > 0 ? `${P.contract} yr${P.contract === 1 ? '' : 's'} left` : 'Expiring')}
+      ${chip('Contract', P.retired || !c || P.stage === 'academy' ? '—' : P.loan ? 'On loan' : P.contract > 0 ? `Until ${dealEnds()} (${P.contract} yr${P.contract === 1 ? '' : 's'})` : 'Expired')}
       ${chip('Earned', cash(t.earned))}
       ${chip('Apps', t.apps + sApps)}
       ${chip('Minutes', (t.mins + sMins).toLocaleString())}
@@ -2651,6 +3023,8 @@ function render() {
 }
 
 function renderPanel() {
+  // the big-money offers are quoted against what you earn right now, so they move if training raises your wage
+  if (!P.cur) P.offers.forEach(o => { if (o.payday && !o.negotiated) o.wage = Math.round(wage() * o.payday / 100) * 100; });
   const p = $('#seasonPanel'), pos = POS[P.pos];
   if (P.retired) { p.innerHTML = '<h3>Career over</h3><p class="muted">Thanks for playing.</p>'; return; }
   if (P.stage === 'academy-pick') { renderAcademyPick(p); return; }
@@ -2703,7 +3077,7 @@ function renderPanel() {
     const gold = won || bd === 1;
     html += `<div class="award-pop ${gold ? 'gold' : 'silver'}">
       <div class="shine"></div>
-      <div class="trophy">${bd === 1 ? '🥇' : won ? '🏅' : '🎖️'}</div>
+      <div class="trophy">${bd === 1 ? trophyFor("Ballon d'Or") : won ? trophyFor('MVP') : trophyArt('ball', 'silver')}</div>
       <div class="award-txt">
         <h3>${bd === 1 ? "Ballon d'Or winner!" : won ? `${last.club ? LEAGUE_COUNTRY[(clubByName(last.club) || {}).league] || '' : ''} League MVP` : `${ord(bd)} in the Ballon d'Or`}</h3>
         <p>${last.label} · ${last.goals} goals, ${last.assists} assists, ${last.avg} average rating${won && bd ? ` · ${ord(bd)} in the Ballon d'Or` : ''}</p>
@@ -2733,6 +3107,7 @@ function renderPanel() {
   }
 
   html += `<div class="next"><h4>${seasonLabel(P.year)} season · Age ${P.age}</h4>`;
+  if (P.stage === 'senior' && !isCollege(P.club) && !P.expiring && !P.released && !P.mustMove && !P.forcedRetire && P.contract > 0) html += `<p class="muted">Your contract: <b>€${wage().toLocaleString()}/wk</b> until summer ${dealEnds()}. It stays the same until you sign a new one.</p>`;
   if (P.expiring && !P.released) html += '<p class="muted">⏳ Your contract has run out — renew with your club or sign elsewhere.</p>';
   if (P.stage === 'academy') {
     if (P.offers.length) {
@@ -2756,11 +3131,11 @@ function renderPanel() {
     if (P.offers.length) {
       const kind = P.offers.some(o => o.loan) ? 'Loan clubs interested in you:' : 'Offers on the table — sign for one, or stay where you are:';
       html += `<p class="muted">${P.mustMove || P.released ? '' : kind}</p><div class="offers">${P.offers.map((o, i) => `
-        <button class="offer" data-i="${i}" style="${kitVars(o.club)}"><strong class="club-cell">${badge(o.club)}${o.club.name}${o.renewal ? ' <u class="tag">renewal</u>' : ''}</strong>
+        <button class="offer" data-i="${i}" style="${kitVars(o.club)}"><strong class="club-cell">${badge(o.club)}${o.club.name}${o.renewal ? ` <u class="tag">${o.early ? 'new deal' : 'renewal'}</u>` : ''}</strong>${o.college ? '' : jersey(o.club, P.name, SHIRT_NO[P.pos])}${o.payday ? `<u class="payday">${o.payday.toFixed(1)}x your current wage</u>` : ''}
         <span><span class="flag">${flagFor(LEAGUE_COUNTRY[o.club.league])}</span>${o.club.league} · Team rating ${o.club.str}</span>
         <span class="terms">${o.academy ? 'Academy scholarship' : o.loan ? 'Season-long loan · wage covered' : o.college
             ? 'Scholarship · amateur, no wage'
-            : `<b>€${o.wage.toLocaleString()}/wk</b> · ${o.years} yr deal${o.fee ? ` · fee ${money(o.fee)}` : ' · free transfer'}`}</span>
+            : `<b>€${o.wage.toLocaleString()}/wk</b> fixed for ${o.years} years, until ${P.year + o.years}${o.fee ? ` · fee ${money(o.fee)}` : ' · free transfer'}`}</span>
         ${o.project ? `<span class="terms muted">${o.project}</span>` : ''}
         ${o.bonus && !o.loan && !o.college && !o.academy ? `<span class="terms">Signing bonus ${cash(o.bonus)}</span>` : ''}
         ${o.fee && recordFee(o.club, o.fee) ? '<span class="terms">Club record fee</span>' : ''}
@@ -2800,7 +3175,7 @@ function renderPanel() {
 function renderTrophies() {
   const entries = Object.entries(P.trophies).sort((a, b) => b[1] - a[1]);
   $('#trophies').innerHTML = entries.length
-    ? entries.map(([n, c]) => `<div class="trophy"><span class="count">${c}×</span>${n}</div>`).join('')
+    ? cabinet(entries)
     : '<p class="muted">No trophies yet.</p>';
 }
 
@@ -2887,6 +3262,7 @@ function renderEnding() {
   const e = $('#ending');
   e.hidden = false;
   e.innerHTML = `<p class="muted">${esc(P.name)} ${flagFor(P.nation.name)} · ${POS[P.pos].label} · retired at ${P.age} after ${P.seasons.length} seasons</p>
+    ${jersey(clubByName(P.seasons.length ? P.seasons[P.seasons.length - 1].club : ''), P.name, SHIRT_NO[P.pos])}
     <div class="legacy">${legacy}</div>
     <div class="tiles">
       <div class="tile"><b>${P.peak}</b><span>Peak OVR</span></div>
@@ -2905,10 +3281,7 @@ function renderEnding() {
     <h4 class="end-h">Clubs</h4>
     <div class="st-table">${spells.map(s => `<div class="st-row"><span class="club-cell">${badge(clubByName(s.club))}${esc(s.club)}${s.youth ? ' (academy)' : ''}</span>
       <small>${yearOf(s.from)}${s.from === s.to ? '' : '–' + (+yearOf(s.to) + 1)} · ${s.apps} apps</small><b>${s.goals}G ${s.assists}A</b></div>`).join('')}</div>
-    ${trophies.length ? `<h4 class="end-h">Trophy cabinet</h4>
-    <div class="st-table">${trophies.map(([n, ct]) => `<div class="st-row"><span>${esc(n)}</span><b>×${ct}</b></div>`).join('')}</div>` : ''}
-    ${awards.length ? `<h4 class="end-h">Individual honours</h4>
-    <div class="st-table">${awards.map(([n, ct]) => `<div class="st-row"><span>${esc(n)}</span><b>×${ct}</b></div>`).join('')}</div>` : ''}
+    ${trophies.length || awards.length ? `<h4 class="end-h">Trophy cabinet</h4>${cabinet(trophies.concat(awards))}` : ''}
     ${best ? `<h4 class="end-h">Best season</h4><div class="st-table"><div class="st-row"><span>${best.label}</span>
       <small>${esc(best.club)} · ${best.apps} apps · ${best.avg || '—'} avg</small><b>${best.goals}G ${best.assists}A</b></div></div>` : ''}
     <button class="primary" onclick="location.href='index.html'">Start a new career</button>`;
