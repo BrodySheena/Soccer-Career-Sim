@@ -710,7 +710,7 @@ function toggleNationList() {
     const inp = $('#nationSearch');
     inp.value = ''; filterNations('');
     const s = list.querySelector('.sel'); if (s) s.scrollIntoView({ block: 'center' });
-    inp.focus();
+    if (matchMedia('(hover: hover)').matches) inp.focus();   // on a phone this would throw the keyboard over the list
   }
 }
 
@@ -863,6 +863,31 @@ function wireTabs() {
   };
 }
 
+// Phones show one half of the page at a time: the season, or the table and stats
+function showView(v) {
+  document.body.dataset.view = v;
+  document.querySelectorAll('#phoneNav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+}
+function wirePhoneNav() {
+  const nav = $('#phoneNav'); if (!nav) return;
+  showView('season');
+  nav.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    showView(b.dataset.view);
+    window.scrollTo(0, 0);
+  };
+}
+// When the season moves on, bring the new screen to the top on a phone instead of leaving you mid-scroll
+let lastStep = null;
+function followPanel() {
+  const step = [P.stage, P.club && P.club.name, P.seasons.length, P.cur ? `${P.cur.round}${P.cur.live ? 'live' : ''}` : ''].join('|');
+  const moved = lastStep !== null && lastStep !== step;
+  lastStep = step;
+  if (!moved || P.retired || !matchMedia('(max-width: 600px)').matches) return;
+  showView('season');
+  $('#seasonPanel').scrollIntoView({ block: 'start' });
+}
+
 function wireAwardModal() {
   const m = $('#awardModal'); if (!m) return;
   $('#awardClose').onclick = closeAwards;
@@ -897,6 +922,7 @@ function initCareer() {
   recalcOvr();
   P.peak = P.ovr;
   P.offers = genAcademyOffers();
+  wirePhoneNav();
   wireClubModal();
   wireAwardModal();
   wireTabs();
@@ -1641,6 +1667,11 @@ function playMatch() {
   if (!ms || !S.last) return afterMatch();
   S.live = { min: 0 };
   render();
+  runClock(ms);
+}
+
+function runClock(ms) {
+  const S = P.cur;
   playTimer = setInterval(() => {
     if (!P.cur || !P.cur.live) return stopClock();
     S.live.min += 1;
@@ -1652,7 +1683,15 @@ function afterMatch() {
   if (P.cur.round >= P.cur.calendar.length) finishSeason(); else render();
 }
 
-function setSpeed(v) { P.speed = v; renderPanel(); }
+function setSpeed(v) {
+  P.speed = v;
+  if (P.cur && P.cur.live) {            // changes the match being watched, not just the next one
+    if (!SPEEDS[v]) { stopClock(); return afterMatch(); }
+    clearInterval(playTimer);           // not stopClock(): that ends the match
+    runClock(SPEEDS[v]);
+  }
+  renderPanel();
+}
 function simRest() { stopClock(); while (P.cur.round < P.cur.calendar.length) playOne(); finishSeason(); }
 // Play up to the halfway point of the season and stop there
 function simHalf() {
@@ -1808,7 +1847,7 @@ function renderMatchday(p) {
     fx = { opp, home, what: `${P.club.league}, ${ord(myPos)} v ${ord(posOf(opp))}` };
   }
 
-  let match = `<p class="muted">Kick-off is here. You're rated ${P.ovr} against a squad rated ${Math.round(S.teamStr)} — the manager sees you as a ${S.role.toLowerCase()}.</p>`;
+  let match = `<p class="muted">Kick-off is here. You're rated ${P.ovr} against a squad rated ${Math.round(S.teamStr)} — the manager sees you as ${{ Academy: 'an academy prospect', Rotation: 'a rotation player', Fringe: 'a fringe player' }[S.role] || `a ${S.role.toLowerCase()}`}.</p>`;
   if (L) {
     const res = L.gf > L.ga ? 'W' : L.gf < L.ga ? 'L' : 'D';
     const you = L.status === 'injured' ? '🤕 Out injured' : L.status === 'suspended' ? '🚫 Suspended'
@@ -1873,7 +1912,9 @@ function renderMatchday(p) {
 }
 
 function wireSpeeds(p) {
-  p.querySelectorAll('.sp').forEach(b => b.onclick = () => setSpeed(+b.dataset.sp));
+  // a live match redraws many times a second, so act on the press itself: a tap would lose its button before it ended
+  const live = P.cur && P.cur.live;
+  p.querySelectorAll('.sp').forEach(b => b[live ? 'onpointerdown' : 'onclick'] = () => setSpeed(+b.dataset.sp));
 }
 
 function renderEurope() {
@@ -3020,6 +3061,7 @@ function render() {
   renderTrophies();
   renderHistory();
   if (P.retired) renderEnding();
+  followPanel();
 }
 
 function renderPanel() {
@@ -3046,7 +3088,7 @@ function renderPanel() {
       <ul class="events">${last.events.map(e => `<li>${e}</li>`).join('')}</ul>`;
   } else {
     html += `<h3>Welcome to ${P.club.name}</h3>
-      <p class="muted">You're a 17-year-old ${pos.label.toLowerCase()} from ${P.nation.name}, just signed to your first pro contract in the ${P.club.league}. Every season you'll play, develop, and decide where your career goes next.</p>`;
+      <p class="muted">You're a ${P.age}-year-old ${pos.label.toLowerCase()} from ${P.nation.name} and you've just joined the ${P.club.name} academy. Earn your first pro contract, then decide each season where your career goes next.</p>`;
   }
 
   if ((P.xp > 0 || Object.values(P.xpSpent || {}).some(v => v)) && P.attrs) {

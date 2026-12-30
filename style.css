@@ -678,3 +678,90 @@ label,.field-label{color:var(--text);font-size:.95rem}
 .sg-caption p{font-size:1.08rem;margin:6px 0 12px}
 .sg-skip{position:absolute;right:18px;top:16px;background:rgba(0,0,0,.45);color:#fff}
 @media(max-width:560px){.sg-paper{padding:24px 22px 20px}.sg-seal{right:18px;width:70px;height:82px}.sg-fig{height:58vh;bottom:22vh}.sg-roof i:nth-child(n+4){display:none}}
+
+
+/* ================= iPhone and other phones ================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,summary,input,.tab{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.modal-box,.dd-opts,.cer-list{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.phone-nav{display:none}
+
+/* a tap leaves :hover stuck on, so touch screens answer the press instead */
+@media(hover:none){
+  .primary:hover{background:#fff}.award-pop .primary:hover{background:#000}
+  .ghost:hover:not([disabled]){background:none}.offer:hover{background:var(--card2)}
+  .pos-btn:not(.active):hover{--c1:#161616;--c2:#161616}.small-btn:not(.ghost):hover{background:#282828}
+  .primary:active,.ghost:active,.offer:active,.xb:active,.sp:active,.small-btn:active{opacity:.7}
+}
+@media(max-width:820px),(max-height:500px){
+  html{color-scheme:dark;background:#000}
+  body:has(.modal:not([hidden])),body:has(#signing:not([hidden])){overflow:hidden}   /* page behind a pop-up stays put */
+  body{padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  input,.dd-search input{font-size:16px}             /* below 16px Safari zooms the page in */
+  input[type=range]{height:44px;margin:-6px 0}
+  .dd-opt{min-height:44px}.dd-opts{max-height:264px}
+  .modal-close{width:44px;height:44px;margin:-8px -10px -8px 0;font-size:1.3rem}
+  .sp{min-height:42px;min-width:50px;padding:0 12px}
+  .xb{min-height:42px;font-size:.9rem}
+  .small-btn,.ghost{min-height:44px}
+  .sg-skip{top:calc(12px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+}
+@media(max-width:600px){
+  .topbar{padding:12px 0 10px}
+  #career,main{gap:12px}
+
+  /* two halves, switched from the bottom bar */
+  .phone-nav{position:fixed;z-index:40;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;background:#131313;border-top:1px solid var(--line);padding:0 14px env(safe-area-inset-bottom)}
+  .phone-nav button{height:52px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font-weight:650;font-size:1rem}
+  .phone-nav button.on{color:#fff;border-top-color:#fff}
+  body:has(.phone-nav){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  body[data-view=season] .table-card,body[data-view=table] :is(#ending,#playerCard,#seasonPanel){display:none}
+  #seasonPanel{scroll-margin-top:calc(8px + env(safe-area-inset-top))}
+
+  /* player card */
+  .pb-who{padding:10px 0;min-width:0}.pb-id .jersey{flex:none}
+  .ovr-card{min-height:92px}.ovr-card b{font-size:2.6rem}
+  .pb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;padding:10px 12px}
+  .pb-stat{padding:0}.pb-stat span{font-size:.74rem}
+  .pb-stat b{display:block;font-size:.92rem;font-stretch:76%;line-height:1.2;white-space:normal}
+  .at span{font-size:.72rem}
+
+  /* offers read as rows, shirt on the right */
+  .offers{grid-template-columns:minmax(0,1fr)}
+  .offer{padding:18px 104px 14px 14px;min-height:112px;justify-content:center}
+  .offer .jersey{position:absolute;right:14px;top:50%;width:78px;height:80px;margin:-38px 0 0}
+  .offer em{margin-top:0;padding-top:4px}
+
+  /* matchday */
+  .stadium{height:76px;margin-bottom:8px;background-size:100% 66px,220px 66px}.stadium::after{inset:66px 0 0}
+  .fixture>*:not(.stadium){margin-inline:12px}
+  .fixture .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fixture .actions .primary{grid-column:1/-1;min-height:50px}
+  .fixture .actions .ghost{padding:8px 6px}.fixture .actions .ghost:nth-child(even):last-child{grid-column:1/-1}
+  .match-speed>span{display:none}.match-speed .speeds,.live-bar .speeds{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .sp{min-width:0;padding:0}.match-speed{justify-content:stretch}.live-bar{gap:8px}
+  #seasonPanel>.scoreboard:first-child{position:sticky;top:env(safe-area-inset-top);z-index:5}
+  .badge.big{width:34px;height:40px}.scoreboard .sb-team{padding:8px 6px 13px}
+  .pitch{aspect-ratio:68/80}
+  .shirt{font-size:.74rem}.shirt u{font-size:.7rem}.sub-off{font-size:.7rem}.shirt em{font-size:.7rem}
+  .next>.actions,.actions:has(>.primary:first-child){display:grid}
+
+  /* table and stats: every tab in view */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0;overflow:visible}
+  .tab,.tab.on{min-height:44px;border:0;border-radius:3px;background:var(--card2);padding:0 4px}
+  .tab.on{background:#fff;color:#000}
+
+  /* pop-ups come up from the bottom edge */
+  .modal{align-items:flex-end;padding:0}
+  .modal-box{max-width:none;max-height:calc(100dvh - 28px - env(safe-area-inset-top));border-radius:10px 10px 0 0;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+  .modal-head{position:sticky;top:0;z-index:3;margin:0 -14px 10px;padding:14px;background:var(--card)}
+  .cer .primary,#ending>.primary{width:100%;min-height:50px}
+  .lg summary{align-items:center}.lg summary>span{flex:none;font-size:.8rem}
+
+  .sg-fig{height:56dvh;bottom:23dvh}.sg-desk{padding-bottom:4dvh}.stay .sg-desk{padding-bottom:20dvh}
+  .sg-caption{bottom:calc(3.5dvh + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){
+  .lt{font-size:.82rem}.lt th,.lt td{padding-inline:3px}
+  .fixture .actions .ghost{font-size:.88rem}.world-facts{column-gap:16px}.world-facts b{font-size:1.5rem}
+}
