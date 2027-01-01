@@ -222,18 +222,18 @@ const FLAG_OVERRIDE = {
 const flagOf = (name, cc) => FLAG_OVERRIDE[name] ||
   String.fromCodePoint(...[...cc.toUpperCase()].map(ch => 127397 + ch.charCodeAt(0)));
 
-// Every FIFA member association (211), with a rough strength rating.
+// Every FIFA member association (211) and its overall: the level its squad plays at, and the level you need to be picked.
 const NATIONS = [
   // UEFA
-  ['Albania',70,'UEFA','al'],['Andorra',54,'UEFA','ad'],['Armenia',65,'UEFA','am'],['Austria',78,'UEFA','at'],['Azerbaijan',63,'UEFA','az'],['Belarus',65,'UEFA','by'],['Belgium',81,'UEFA','be'],['Bosnia and Herzegovina',72,'UEFA','ba'],['Bulgaria',67,'UEFA','bg'],['Croatia',82,'UEFA','hr'],['Cyprus',64,'UEFA','cy'],['Czechia',75,'UEFA','cz'],['Denmark',79,'UEFA','dk'],['England',87,'UEFA','gb'],['Estonia',61,'UEFA','ee'],['Faroe Islands',59,'UEFA','fo'],['Finland',69,'UEFA','fi'],['France',89,'UEFA','fr'],['Georgia',71,'UEFA','ge'],['Germany',85,'UEFA','de'],['Gibraltar',52,'UEFA','gi'],['Greece',74,'UEFA','gr'],['Hungary',75,'UEFA','hu'],['Iceland',70,'UEFA','is'],['Israel',68,'UEFA','il'],['Italy',83,'UEFA','it'],['Kazakhstan',63,'UEFA','kz'],['Kosovo',67,'UEFA','xk'],['Latvia',61,'UEFA','lv'],['Liechtenstein',52,'UEFA','li'],['Lithuania',61,'UEFA','lt'],['Luxembourg',65,'UEFA','lu'],['Malta',57,'UEFA','mt'],['Moldova',59,'UEFA','md'],['Montenegro',68,'UEFA','me'],['Netherlands',85,'UEFA','nl'],['North Macedonia',70,'UEFA','mk'],['Northern Ireland',67,'UEFA','gb'],['Norway',78,'UEFA','no'],['Poland',75,'UEFA','pl'],['Portugal',86,'UEFA','pt'],['Republic of Ireland',71,'UEFA','ie'],['Romania',72,'UEFA','ro'],['Russia',72,'UEFA','ru'],['San Marino',48,'UEFA','sm'],['Scotland',73,'UEFA','gb'],['Serbia',76,'UEFA','rs'],['Slovakia',73,'UEFA','sk'],['Slovenia',72,'UEFA','si'],['Spain',89,'UEFA','es'],['Sweden',76,'UEFA','se'],['Switzerland',79,'UEFA','ch'],['Turkey',78,'UEFA','tr'],['Ukraine',76,'UEFA','ua'],['Wales',74,'UEFA','gb'],
+  ['Albania',72,'UEFA','al'],['Andorra',54,'UEFA','ad'],['Armenia',65,'UEFA','am'],['Austria',78,'UEFA','at'],['Azerbaijan',63,'UEFA','az'],['Belarus',65,'UEFA','by'],['Belgium',81,'UEFA','be'],['Bosnia and Herzegovina',72,'UEFA','ba'],['Bulgaria',67,'UEFA','bg'],['Croatia',80,'UEFA','hr'],['Cyprus',64,'UEFA','cy'],['Czechia',75,'UEFA','cz'],['Denmark',78,'UEFA','dk'],['England',85,'UEFA','gb'],['Estonia',61,'UEFA','ee'],['Faroe Islands',59,'UEFA','fo'],['Finland',69,'UEFA','fi'],['France',86,'UEFA','fr'],['Georgia',73,'UEFA','ge'],['Germany',84,'UEFA','de'],['Gibraltar',52,'UEFA','gi'],['Greece',75,'UEFA','gr'],['Hungary',74,'UEFA','hu'],['Iceland',70,'UEFA','is'],['Israel',68,'UEFA','il'],['Italy',83,'UEFA','it'],['Kazakhstan',63,'UEFA','kz'],['Kosovo',67,'UEFA','xk'],['Latvia',61,'UEFA','lv'],['Liechtenstein',52,'UEFA','li'],['Lithuania',61,'UEFA','lt'],['Luxembourg',65,'UEFA','lu'],['Malta',57,'UEFA','mt'],['Moldova',59,'UEFA','md'],['Montenegro',68,'UEFA','me'],['Netherlands',83,'UEFA','nl'],['North Macedonia',70,'UEFA','mk'],['Northern Ireland',68,'UEFA','gb'],['Norway',79,'UEFA','no'],['Poland',75,'UEFA','pl'],['Portugal',85,'UEFA','pt'],['Republic of Ireland',72,'UEFA','ie'],['Romania',72,'UEFA','ro'],['Russia',74,'UEFA','ru'],['San Marino',48,'UEFA','sm'],['Scotland',75,'UEFA','gb'],['Serbia',76,'UEFA','rs'],['Slovakia',73,'UEFA','sk'],['Slovenia',72,'UEFA','si'],['Spain',86,'UEFA','es'],['Sweden',77,'UEFA','se'],['Switzerland',78,'UEFA','ch'],['Turkey',79,'UEFA','tr'],['Ukraine',76,'UEFA','ua'],['Wales',73,'UEFA','gb'],
   // CONMEBOL
-  ['Argentina',88,'CONMEBOL','ar'],['Bolivia',68,'CONMEBOL','bo'],['Brazil',87,'CONMEBOL','br'],['Chile',72,'CONMEBOL','cl'],['Colombia',80,'CONMEBOL','co'],['Ecuador',77,'CONMEBOL','ec'],['Paraguay',74,'CONMEBOL','py'],['Peru',73,'CONMEBOL','pe'],['Uruguay',80,'CONMEBOL','uy'],['Venezuela',72,'CONMEBOL','ve'],
+  ['Argentina',85,'CONMEBOL','ar'],['Bolivia',68,'CONMEBOL','bo'],['Brazil',84,'CONMEBOL','br'],['Chile',72,'CONMEBOL','cl'],['Colombia',79,'CONMEBOL','co'],['Ecuador',77,'CONMEBOL','ec'],['Paraguay',75,'CONMEBOL','py'],['Peru',71,'CONMEBOL','pe'],['Uruguay',79,'CONMEBOL','uy'],['Venezuela',72,'CONMEBOL','ve'],
   // CONCACAF
-  ['Anguilla',46,'CONCACAF','ai'],['Antigua and Barbuda',56,'CONCACAF','ag'],['Aruba',52,'CONCACAF','aw'],['Bahamas',51,'CONCACAF','bs'],['Barbados',55,'CONCACAF','bb'],['Belize',55,'CONCACAF','bz'],['Bermuda',57,'CONCACAF','bm'],['British Virgin Islands',48,'CONCACAF','vg'],['Canada',75,'CONCACAF','ca'],['Cayman Islands',50,'CONCACAF','ky'],['Costa Rica',68,'CONCACAF','cr'],['Cuba',60,'CONCACAF','cu'],['Curaçao',63,'CONCACAF','cw'],['Dominica',52,'CONCACAF','dm'],['Dominican Republic',61,'CONCACAF','do'],['El Salvador',63,'CONCACAF','sv'],['Grenada',56,'CONCACAF','gd'],['Guatemala',63,'CONCACAF','gt'],['Guyana',59,'CONCACAF','gy'],['Haiti',64,'CONCACAF','ht'],['Honduras',65,'CONCACAF','hn'],['Jamaica',66,'CONCACAF','jm'],['Mexico',77,'CONCACAF','mx'],['Montserrat',50,'CONCACAF','ms'],['Nicaragua',60,'CONCACAF','ni'],['Panama',72,'CONCACAF','pa'],['Puerto Rico',56,'CONCACAF','pr'],['Saint Kitts and Nevis',56,'CONCACAF','kn'],['Saint Lucia',54,'CONCACAF','lc'],['Saint Vincent and the Grenadines',54,'CONCACAF','vc'],['Suriname',62,'CONCACAF','sr'],['Trinidad and Tobago',63,'CONCACAF','tt'],['Turks and Caicos Islands',48,'CONCACAF','tc'],['US Virgin Islands',47,'CONCACAF','vi'],['USA',77,'CONCACAF','us'],
+  ['Anguilla',46,'CONCACAF','ai'],['Antigua and Barbuda',56,'CONCACAF','ag'],['Aruba',52,'CONCACAF','aw'],['Bahamas',51,'CONCACAF','bs'],['Barbados',55,'CONCACAF','bb'],['Belize',55,'CONCACAF','bz'],['Bermuda',57,'CONCACAF','bm'],['British Virgin Islands',48,'CONCACAF','vg'],['Canada',75,'CONCACAF','ca'],['Cayman Islands',50,'CONCACAF','ky'],['Costa Rica',69,'CONCACAF','cr'],['Cuba',60,'CONCACAF','cu'],['Curaçao',63,'CONCACAF','cw'],['Dominica',52,'CONCACAF','dm'],['Dominican Republic',61,'CONCACAF','do'],['El Salvador',63,'CONCACAF','sv'],['Grenada',56,'CONCACAF','gd'],['Guatemala',63,'CONCACAF','gt'],['Guyana',59,'CONCACAF','gy'],['Haiti',64,'CONCACAF','ht'],['Honduras',65,'CONCACAF','hn'],['Jamaica',66,'CONCACAF','jm'],['Mexico',76,'CONCACAF','mx'],['Montserrat',50,'CONCACAF','ms'],['Nicaragua',60,'CONCACAF','ni'],['Panama',70,'CONCACAF','pa'],['Puerto Rico',56,'CONCACAF','pr'],['Saint Kitts and Nevis',56,'CONCACAF','kn'],['Saint Lucia',54,'CONCACAF','lc'],['Saint Vincent and the Grenadines',54,'CONCACAF','vc'],['Suriname',62,'CONCACAF','sr'],['Trinidad and Tobago',63,'CONCACAF','tt'],['Turks and Caicos Islands',48,'CONCACAF','tc'],['US Virgin Islands',47,'CONCACAF','vi'],['USA',76,'CONCACAF','us'],
   // CAF
-  ['Algeria',76,'CAF','dz'],['Angola',68,'CAF','ao'],['Benin',67,'CAF','bj'],['Botswana',61,'CAF','bw'],['Burkina Faso',71,'CAF','bf'],['Burundi',62,'CAF','bi'],['Cameroon',73,'CAF','cm'],['Cape Verde',70,'CAF','cv'],['Central African Republic',60,'CAF','cf'],['Chad',56,'CAF','td'],['Comoros',64,'CAF','km'],['Congo',65,'CAF','cg'],['DR Congo',72,'CAF','cd'],['Djibouti',52,'CAF','dj'],['Egypt',76,'CAF','eg'],['Equatorial Guinea',67,'CAF','gq'],['Eritrea',53,'CAF','er'],['Eswatini',57,'CAF','sz'],['Ethiopia',61,'CAF','et'],['Gabon',68,'CAF','ga'],['Gambia',67,'CAF','gm'],['Ghana',72,'CAF','gh'],['Guinea',70,'CAF','gn'],['Guinea-Bissau',65,'CAF','gw'],['Ivory Coast',76,'CAF','ci'],['Kenya',65,'CAF','ke'],['Lesotho',59,'CAF','ls'],['Liberia',60,'CAF','lr'],['Libya',64,'CAF','ly'],['Madagascar',66,'CAF','mg'],['Malawi',63,'CAF','mw'],['Mali',74,'CAF','ml'],['Mauritania',64,'CAF','mr'],['Mauritius',54,'CAF','mu'],['Morocco',81,'CAF','ma'],['Mozambique',66,'CAF','mz'],['Namibia',65,'CAF','na'],['Niger',62,'CAF','ne'],['Nigeria',76,'CAF','ng'],['Rwanda',62,'CAF','rw'],['São Tomé and Príncipe',53,'CAF','st'],['Senegal',78,'CAF','sn'],['Seychelles',52,'CAF','sc'],['Sierra Leone',63,'CAF','sl'],['Somalia',53,'CAF','so'],['South Africa',71,'CAF','za'],['South Sudan',55,'CAF','ss'],['Sudan',64,'CAF','sd'],['Tanzania',65,'CAF','tz'],['Togo',64,'CAF','tg'],['Tunisia',74,'CAF','tn'],['Uganda',67,'CAF','ug'],['Zambia',68,'CAF','zm'],['Zimbabwe',64,'CAF','zw'],
+  ['Algeria',75,'CAF','dz'],['Angola',68,'CAF','ao'],['Benin',67,'CAF','bj'],['Botswana',61,'CAF','bw'],['Burkina Faso',71,'CAF','bf'],['Burundi',62,'CAF','bi'],['Cameroon',73,'CAF','cm'],['Cape Verde',70,'CAF','cv'],['Central African Republic',60,'CAF','cf'],['Chad',56,'CAF','td'],['Comoros',64,'CAF','km'],['Congo',65,'CAF','cg'],['DR Congo',73,'CAF','cd'],['Djibouti',52,'CAF','dj'],['Egypt',75,'CAF','eg'],['Equatorial Guinea',67,'CAF','gq'],['Eritrea',53,'CAF','er'],['Eswatini',57,'CAF','sz'],['Ethiopia',61,'CAF','et'],['Gabon',68,'CAF','ga'],['Gambia',67,'CAF','gm'],['Ghana',74,'CAF','gh'],['Guinea',70,'CAF','gn'],['Guinea-Bissau',65,'CAF','gw'],['Ivory Coast',77,'CAF','ci'],['Kenya',65,'CAF','ke'],['Lesotho',59,'CAF','ls'],['Liberia',60,'CAF','lr'],['Libya',64,'CAF','ly'],['Madagascar',66,'CAF','mg'],['Malawi',63,'CAF','mw'],['Mali',73,'CAF','ml'],['Mauritania',64,'CAF','mr'],['Mauritius',54,'CAF','mu'],['Morocco',80,'CAF','ma'],['Mozambique',66,'CAF','mz'],['Namibia',65,'CAF','na'],['Niger',62,'CAF','ne'],['Nigeria',76,'CAF','ng'],['Rwanda',62,'CAF','rw'],['São Tomé and Príncipe',53,'CAF','st'],['Senegal',78,'CAF','sn'],['Seychelles',52,'CAF','sc'],['Sierra Leone',63,'CAF','sl'],['Somalia',53,'CAF','so'],['South Africa',70,'CAF','za'],['South Sudan',55,'CAF','ss'],['Sudan',64,'CAF','sd'],['Tanzania',65,'CAF','tz'],['Togo',64,'CAF','tg'],['Tunisia',72,'CAF','tn'],['Uganda',67,'CAF','ug'],['Zambia',68,'CAF','zm'],['Zimbabwe',64,'CAF','zw'],
   // AFC
-  ['Afghanistan',56,'AFC','af'],['Australia',74,'AFC','au'],['Bahrain',65,'AFC','bh'],['Bangladesh',53,'AFC','bd'],['Bhutan',49,'AFC','bt'],['Brunei',50,'AFC','bn'],['Cambodia',53,'AFC','kh'],['China',65,'AFC','cn'],['Chinese Taipei',55,'AFC','tw'],['Guam',50,'AFC','gu'],['Hong Kong',59,'AFC','hk'],['India',61,'AFC','in'],['Indonesia',61,'AFC','id'],['Iran',77,'AFC','ir'],['Iraq',70,'AFC','iq'],['Japan',79,'AFC','jp'],['Jordan',69,'AFC','jo'],['Kuwait',60,'AFC','kw'],['Kyrgyzstan',63,'AFC','kg'],['Laos',52,'AFC','la'],['Lebanon',62,'AFC','lb'],['Macau',49,'AFC','mo'],['Malaysia',60,'AFC','my'],['Maldives',55,'AFC','mv'],['Mongolia',52,'AFC','mn'],['Myanmar',57,'AFC','mm'],['Nepal',54,'AFC','np'],['North Korea',63,'AFC','kp'],['Oman',67,'AFC','om'],['Pakistan',51,'AFC','pk'],['Palestine',64,'AFC','ps'],['Philippines',58,'AFC','ph'],['Qatar',71,'AFC','qa'],['Saudi Arabia',71,'AFC','sa'],['Singapore',57,'AFC','sg'],['South Korea',76,'AFC','kr'],['Sri Lanka',51,'AFC','lk'],['Syria',65,'AFC','sy'],['Tajikistan',62,'AFC','tj'],['Thailand',62,'AFC','th'],['Timor-Leste',48,'AFC','tl'],['Turkmenistan',59,'AFC','tm'],['United Arab Emirates',69,'AFC','ae'],['Uzbekistan',71,'AFC','uz'],['Vietnam',63,'AFC','vn'],['Yemen',55,'AFC','ye'],
+  ['Afghanistan',56,'AFC','af'],['Australia',73,'AFC','au'],['Bahrain',65,'AFC','bh'],['Bangladesh',53,'AFC','bd'],['Bhutan',49,'AFC','bt'],['Brunei',50,'AFC','bn'],['Cambodia',53,'AFC','kh'],['China',65,'AFC','cn'],['Chinese Taipei',55,'AFC','tw'],['Guam',50,'AFC','gu'],['Hong Kong',59,'AFC','hk'],['India',61,'AFC','in'],['Indonesia',61,'AFC','id'],['Iran',73,'AFC','ir'],['Iraq',68,'AFC','iq'],['Japan',77,'AFC','jp'],['Jordan',69,'AFC','jo'],['Kuwait',60,'AFC','kw'],['Kyrgyzstan',63,'AFC','kg'],['Laos',52,'AFC','la'],['Lebanon',62,'AFC','lb'],['Macau',49,'AFC','mo'],['Malaysia',60,'AFC','my'],['Maldives',55,'AFC','mv'],['Mongolia',52,'AFC','mn'],['Myanmar',57,'AFC','mm'],['Nepal',54,'AFC','np'],['North Korea',63,'AFC','kp'],['Oman',67,'AFC','om'],['Pakistan',51,'AFC','pk'],['Palestine',64,'AFC','ps'],['Philippines',58,'AFC','ph'],['Qatar',68,'AFC','qa'],['Saudi Arabia',70,'AFC','sa'],['Singapore',57,'AFC','sg'],['South Korea',76,'AFC','kr'],['Sri Lanka',51,'AFC','lk'],['Syria',65,'AFC','sy'],['Tajikistan',62,'AFC','tj'],['Thailand',62,'AFC','th'],['Timor-Leste',48,'AFC','tl'],['Turkmenistan',59,'AFC','tm'],['United Arab Emirates',69,'AFC','ae'],['Uzbekistan',70,'AFC','uz'],['Vietnam',63,'AFC','vn'],['Yemen',55,'AFC','ye'],
   // OFC
   ['American Samoa',44,'OFC','as'],['Cook Islands',46,'OFC','ck'],['Fiji',57,'OFC','fj'],['New Caledonia',56,'OFC','nc'],['New Zealand',68,'OFC','nz'],['Papua New Guinea',53,'OFC','pg'],['Samoa',48,'OFC','ws'],['Solomon Islands',55,'OFC','sb'],['Tahiti',55,'OFC','pf'],['Tonga',46,'OFC','to'],['Vanuatu',53,'OFC','vu'],
 ].map(([name, str, confed, cc]) => ({ name, str, confed, flag: flagOf(name, cc) }));
@@ -310,6 +310,7 @@ function crest(name) {
 const noLogo = new Set();
 function badge(club, cls = '') {
   if (!club) return '';
+  if (club.nation) return `<span class="badge nat ${cls}">${club.flag}</span>`;
   const file = slug(club.name);
   return `<span class="badge ${cls}">${crest(club.name)}${noLogo.has(file) ? '' : `<img src="logos/${file}.png" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="noLogo.add('${file}');this.remove()">`}</span>`;
 }
@@ -363,10 +364,13 @@ function trophyFor(name) {
   if (/Golden Boot/.test(name)) return trophyArt('boot', /European/.test(name) ? 'silver' : 'gold');
   if (/MVP/.test(name)) return trophyArt('medal');
   if (name === 'Golden Boy') return trophyArt('star');
+  if (/Golden Ball/.test(name)) return trophyArt('ball', 'silver');
   if (name === 'World Cup') return trophyArt('globe');
+  if (name === 'Nations League') return trophyArt('cup', 'bronze');
   if (Object.values(CONFED_CUP).includes(name)) return trophyArt('globe', 'silver');
   if (name === 'Champions League') return trophyArt('tall', 'silver');
   if (name === 'Europa League') return trophyArt('tall', 'bronze');
+  if (name === 'Conference League') return trophyArt('cup', 'silver');
   if (/^Promotion/.test(name)) return trophyArt('shield', 'silver');
   if (/U18|Youth/.test(name)) return trophyArt('cup', 'bronze');
   if (LEAGUES[name]) return trophyArt('league', SECOND_TIER.includes(name) ? 'silver' : 'gold');
@@ -395,10 +399,10 @@ function stand(club, plain) {
 
 // a club's two colours as CSS variables, for kits and stripes
 const kitVars = club => { const [a, b] = (club && CLUB_COLORS[club.name]) || ['#3a3a3a']; return `--c1:${a};--c2:${b || a}`; };
-const teamSide = (name, cls) => { const c = clubByName(name); return `<div class="sb-team ${cls}" style="${kitVars(c)}">${badge(c, 'big')}<span>${esc(name)}</span></div>`; };
+const teamSide = (name, cls) => { const c = teamOf(name); return `<div class="sb-team ${cls}" style="${kitVars(c)}">${badge(c, 'big')}<span>${esc(name)}</span></div>`; };
 function scoreboard(L, home, away, top) {
-  const [h, a] = L.home ? [P.club.name, L.opp] : [L.opp, P.club.name];
-  return `<div class="scoreboard"><div class="sb-top">${top}</div>
+  const us = L.me || P.club.name, [h, a] = L.home ? [us, L.opp] : [L.opp, us];
+  return `<div class="scoreboard ${L.theme ? `cup-${L.theme}` : ''}"><div class="sb-top">${top}</div>
     ${teamSide(h, 'home')}<div class="sb-score"><b>${home}</b><i></i><b>${away}</b></div>${teamSide(a, 'away')}</div>`;
 }
 
@@ -443,7 +447,7 @@ function pickTrait(k) {
 
 // Switching position: you keep the attributes, but it takes time to look natural there
 const POS_SWITCH = {
-  GK: [], CB: ['LB', 'RB', 'CDM'], LB: ['CB', 'LM', 'LWB'], RB: ['CB', 'RM', 'RWB'], LWB: ['LB', 'LM'], RWB: ['RB', 'RM'],
+  GK: [], CB: ['LB', 'RB', 'CDM'], LB: ['CB', 'LM'], RB: ['CB', 'RM'],
   CDM: ['CB', 'CM'], CM: ['CDM', 'CAM'], CAM: ['CM', 'LW', 'RW', 'CF'], LM: ['LW', 'LB'], RM: ['RW', 'RB'],
   LW: ['LM', 'CAM', 'ST', 'RW'], RW: ['RM', 'CAM', 'ST', 'LW'], CF: ['ST', 'CAM'], ST: ['CF', 'LW', 'RW'],
 };
@@ -676,10 +680,11 @@ function renderNationPicker() {
     <div class="dd-list" id="nationList" hidden>
       <div class="dd-search"><input id="nationSearch" type="text" placeholder="Search countries..." autocomplete="off"></div>
       <div class="dd-opts" id="nationOpts" role="listbox">
-        ${sorted.map(n => `<button type="button" class="dd-opt ${n.name === chosenNation.name ? 'sel' : ''}" role="option" data-nation="${esc(n.name)}"><span class="flag">${n.flag}</span>${esc(n.name)}</button>`).join('')}
+        ${sorted.map(n => `<button type="button" class="dd-opt ${n.name === chosenNation.name ? 'sel' : ''}" role="option" data-nation="${esc(n.name)}"><span class="flag">${n.flag}</span>${esc(n.name)}<b class="dd-ovr">${n.str}</b></button>`).join('')}
       </div>
       <p class="dd-empty" hidden>No countries match.</p>
-    </div>`;
+    </div>
+    <p class="dd-note">${esc(chosenNation.name)} ${/s$/.test(chosenNation.name) ? 'are' : 'is'} rated ${chosenNation.str}. Reach that overall to play for them.</p>`;
   $('#nationToggle').onclick = e => { e.stopPropagation(); toggleNationList(); };
   $('#nationOpts').onclick = e => {
     const o = e.target.closest('.dd-opt'); if (!o) return;
@@ -792,7 +797,7 @@ function clubTarget(club) {
   const seed = rivals.findIndex(c => c.name === club.name) + 1 || Math.round(n / 2);
   if (seed <= 2) return { text: 'win the league', place: 1 };
   if (seed <= 4) return { text: 'finish in the top four', place: 4 };
-  if (seed <= Math.ceil(n * .35)) return { text: 'qualify for Europe', place: Math.ceil(n * .3) };
+  if (seed <= Math.ceil(n * .35)) return { text: euroLeague(club.league) ? 'qualify for Europe' : `finish in the top ${Math.ceil(n * .3)}`, place: Math.ceil(n * .3) };
   if (seed <= Math.ceil(n * .7)) return { text: 'finish mid-table', place: Math.ceil(n * .6) };
   return { text: 'stay up', place: n - 3 };
 }
@@ -851,15 +856,13 @@ function startCareer() {
   setup.addEventListener('animationend', () => { location.href = 'career.html?' + params; }, { once: true });
 }
 
+const PANES = { table: '#tableCard', europe: '#euroPane', nation: '#natPane', boot: '#bootPane', history: '#historyPane', stats: '#statsPane', trophies: '#trophyPane' };
 function wireTabs() {
   const bar = document.querySelector('.tabs'); if (!bar) return;
   bar.onclick = e => {
     const b = e.target.closest('.tab'); if (!b) return;
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-    ['table', 'europe', 'boot', 'history', 'stats', 'trophies'].forEach(k => {
-      const pane = $(k === 'table' ? '#tableCard' : k === 'europe' ? '#euroPane' : k === 'boot' ? '#bootPane' : k === 'history' ? '#historyPane' : k === 'stats' ? '#statsPane' : '#trophyPane');
-      if (pane) pane.hidden = b.dataset.tab !== k;
-    });
+    Object.entries(PANES).forEach(([k, id]) => { const pane = $(id); if (pane) pane.hidden = b.dataset.tab !== k; });
   };
 }
 
@@ -898,6 +901,8 @@ function wireAwardModal() {
 function wireClubModal() {
   const m = $('#clubModal'); if (!m) return;
   $('#clubClose').onclick = closeClub;
+  const cm = $('#cupModal');
+  if (cm) { $('#cupClose').onclick = closeBracket; cm.onclick = e => { if (e.target === cm) closeBracket(); }; document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBracket(); }); }
   m.onclick = e => { if (e.target.id === 'clubModal') closeClub(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeClub(); });
 }
@@ -922,6 +927,7 @@ function initCareer() {
   recalcOvr();
   P.peak = P.ovr;
   P.offers = genAcademyOffers();
+  setQualifiers();
   wirePhoneNav();
   wireClubModal();
   wireAwardModal();
@@ -1073,6 +1079,7 @@ function finishAcademy(stats) {
   ty.motm += stats.motm; ty.yel += stats.yel; ty.red += stats.red;
   recalcOvr();
   const prevOvr = P.seasons.length ? P.seasons[P.seasons.length - 1].ovr : P.ovr;
+  setQualifiers();
   P.seasons.push({ saves: stats.saves, conceded: stats.conceded, hat: stats.hat, leagueGoals: stats.leagueGoals, value: +value().toFixed(1), valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, youth: true, role: 'Academy', ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps: 0, ig: 0, honours, events: ev, table: stats.table });
   P.age++; P.year++;
 
@@ -1155,9 +1162,9 @@ function formationFor(club, includePos) {
 }
 
 // Pick the starting XI: best available player for each slot, with you in your own slot
-function buildXI(formation, youStart) {
+function buildXI(formation, youStart, list) {
   const rows = FORMATIONS[formation];
-  const avail = (P.squadList || []).slice().sort((a, b) => b.ovr - a.ovr);
+  const avail = (list || P.squadList || []).slice().sort((a, b) => b.ovr - a.ovr);
   const taken = new Set();
   let mePlaced = !youStart;
   return rows.map(row => row.map(slot => {
@@ -1185,19 +1192,26 @@ function startSeason() {
   squad();
   const valueStart = isCollege(P.club) || P.stage === 'academy' ? 0 : value();
   const rounds = buildSchedule(teams.map(t => t.name), youth ? SEASON_LENGTH.youth : SEASON_LENGTH.senior);
-  const euro = !youth && P.euro && !isCollege(c) ? drawEurope(P.euro, c) : null;
-  const euroSlots = euro ? [2, 5, 8, 11, 14, 17, 20, 23] : [];
+  const comps = youth ? null : Object.fromEntries(Object.keys(EURO).map(k => [k, drawComp(k)]));
+  const euro = comps && comps[euroKeyOf(c.name)] || null;
+  const nat = youth ? null : natSeason();
+  // everything that happens after a given league round: Europe midweek, internationals in their windows
+  const after = {}, tail = [];
+  const add = (i, e) => (after[i] = after[i] || []).push(e);
+  if (comps) europeCalendar(add);
+  if (nat) natCalendar({ nat }, add, e => tail.push(e));
   const cup = youth || isCollege(c) ? null : drawCup(c);
   const cupSlots = cup ? [4, 9, 16, 22, 28, 34] : [];
   const calendar = [];
   rounds.forEach((r, i) => {
     calendar.push({ t: 'L', i });
-    if (euroSlots.includes(i)) calendar.push({ t: 'E' });
     if (cupSlots.includes(i)) calendar.push({ t: 'C' });
+    calendar.push(...(after[i] || []));
   });
+  calendar.push(...tail);
   P.cur = {
     leagueAvg: teams.reduce((s, t) => s + t.str, 0) / teams.length,
-    valueStart, euro, cup, calendar,
+    valueStart, euro, comps, nat, cup, calendar, played: 0,
     youth, gap, teamStr, teams, role: roleFor(gap, youth),
     mateAvg: mateAverage(),
     rounds,
@@ -1211,6 +1225,8 @@ function startSeason() {
   };
   P.interest = [];
   viewSeason = null;
+  euroView = null;
+  settle();
   render();
 }
 
@@ -1294,14 +1310,17 @@ function selectionOdds(gap, youth, S) {
 }
 
 // ---------- one fixture, from your point of view ----------
-function playerMatch(oppName, oppStr, home, comp) {
-  const S = P.cur, me = P.club.name, pos = POS[P.pos];
-  const myStr = S.teamStr;
-  const leagueAvg = S.leagueAvg;
-  const odds = selectionOdds(S.gap, S.youth, S);
+function playerMatch(oppName, oppStr, home, comp, ctx = {}) {
+  const S = P.cur, pos = POS[P.pos], nat = ctx.nat ? S.nat : null;
+  const A = nat || S;                                       // whose numbers this match goes into: club or country
+  const me = nat ? P.nation.name : P.club.name;
+  const myStr = nat ? P.nation.str : S.teamStr, myGap = nat ? P.ovr - myStr : S.gap, mateAvg = nat ? natMates() : S.mateAvg;
+  const leagueAvg = nat ? (myStr + Math.max(oppStr, myStr - 14)) / 2 : S.leagueAvg;
+  const captain = nat ? intl().captain : P.captain;
+  const odds = nat ? natOdds(S, ctx.friendly) : selectionOdds(S.gap, S.youth, S);
   let status = 'bench', mins = 0;
   if (S.injured > 0) { S.injured--; status = 'injured'; S.fatigue = Math.max(0, (S.fatigue || 0) - 14); }
-  else if (S.suspended > 0) { S.suspended--; status = 'suspended'; S.fatigue = Math.max(0, (S.fatigue || 0) - 10); }
+  else if (A.suspended > 0) { A.suspended--; status = 'suspended'; S.fatigue = Math.max(0, (S.fatigue || 0) - 10); }
   else {
     const r = Math.random();
     // a heavy run of games means more substitutions and more rest days
@@ -1311,8 +1330,9 @@ function playerMatch(oppName, oppStr, home, comp) {
   }
   S.fatigue = clamp((S.fatigue || 0) + (mins ? mins / 9 * (1 - traitAdd('fit')) : 0) - (mins ? 0 : 5), 0, 40);
   S.run = status === 'start' ? (S.run || 0) + 1 : 0;
-  const boost = status === 'start' ? clamp(S.gap, -4, 10) * .22 + clamp(P.ovr - (S.mateAvg == null ? myStr : S.mateAvg), 0, 14) * .18 : 0;
-  const d = ((myStr + boost) - oppStr) / 10 + (home ? .12 : -.12);
+  const boost = status === 'start' ? clamp(myGap, -4, 10) * .22 + clamp(P.ovr - (mateAvg == null ? myStr : mateAvg), 0, 14) * .18 : 0;
+  let d = ((myStr + boost) - oppStr) / 10 + (ctx.neutral ? 0 : home ? .12 : -.12);
+  if (nat) d = natGulf(d); else if (comp) d = cupGulf(d);
   const lam = 1.32 * Math.exp(d * .85) + .22;             // goals your side is expected to score
   const gf = poisson(lam), ga = poisson(1.32 * Math.exp(-d * .85));
 
@@ -1323,22 +1343,22 @@ function playerMatch(oppName, oppStr, home, comp) {
   const flow = clamp(Math.pow(lam / 1.54, .3), .8, 1.18);
   // being clearly better than your own team-mates puts the ball at your feet more often
   // (a squad's best ten average a couple of points above the club rating, so level with them is no edge at all)
-  const mates = (S.mateAvg == null ? myStr + 2.2 : S.mateAvg) - 2.2;
+  const mates = (mateAvg == null ? myStr + 2.2 : mateAvg) - 2.2;
   const edgePull = clamp(1 + (P.ovr - mates) / 80, .88, 1.12);
   const shoBoost = P.attrs ? clamp(P.attrs.sho / Math.max(P.ovr, 1), .92, 1.04) : 1;
   const pasBoost = P.attrs ? clamp(P.attrs.pas / Math.max(P.ovr, 1), .92, 1.04) : 1;
   // chance that any given goal of yours is scored (or set up) by you
   const expected = Math.max(lam, .8);
-  const gMul = clamp(flow * edgePull * shoBoost * traitMul('g'), .5, 1.6) * adaptPull() * cooling(S.goals, 16, 38);
-  const aMul = clamp(flow * edgePull * pasBoost * traitMul('a'), .5, 1.6) * adaptPull() * cooling(S.assists, 8, 20);
+  const gMul = clamp(flow * edgePull * shoBoost * traitMul('g'), .5, 1.6) * adaptPull() * (nat ? cooling(A.goals, 8, 16) : cooling(S.goals, 16, 38));
+  const aMul = clamp(flow * edgePull * pasBoost * traitMul('a'), .5, 1.6) * adaptPull() * (nat ? cooling(A.assists, 5, 11) : cooling(S.assists, 8, 20));
   const gShare = clamp(goalsPer90(P.ovr, P.pos, ref) * gMul / expected, 0, .65);
   const aShare = clamp(assistsPer90(P.ovr, P.pos, ref) * aMul / expected, 0, .45);
 
   const events = [];
   const minute = () => ri(status === 'sub' ? 90 - mins + 1 : 1, status === 'start' ? mins : 90);
 
-  const formation = formationFor(P.club, status === 'start' ? P.pos : null);
-  const xi = buildXI(formation, status === 'start');
+  const formation = formationFor({ name: me }, status === 'start' ? P.pos : null);
+  const xi = buildXI(formation, status === 'start', nat ? natSquadList() : P.squadList);
   const flat = xi.flat();
   flat.forEach(pl => { pl.g = 0; pl.as = 0; pl.yel = 0; pl.red = 0; pl.off = null; pl.goalMins = []; pl.assistMins = []; });
   // off the bench you are not in the eleven, but you can still score
@@ -1368,7 +1388,7 @@ function playerMatch(oppName, oppStr, home, comp) {
     if (youOn && mePl && x < gShare) {
       scorer = mePl;
       if (Math.random() < .6) assist = weighted(m, 'a');
-    } else if (youOn && mePl && x < gShare + aShare && S.assists + mePl.as < MAX_ASSISTS) {
+    } else if (youOn && mePl && x < gShare + aShare && A.assists + mePl.as < MAX_ASSISTS) {
       scorer = weighted(m, 'g');
       assist = mePl;
     } else {
@@ -1392,9 +1412,9 @@ function playerMatch(oppName, oppStr, home, comp) {
       const faced = ga + poisson(clamp(2.4 + (oppStr - myStr) / 9, .6, 7) * share);
       const skill = P.attrs ? clamp((P.attrs.def + P.attrs.phy + P.attrs.dri) / 3 / Math.max(P.ovr, 1), .85, 1.15) : 1;
       saves = Math.max(0, Math.round((faced - ga) * skill));
-      S.saves = (S.saves || 0) + saves;
-      S.faced = (S.faced || 0) + faced;
-      S.conceded = (S.conceded || 0) + ga;
+      A.saves = (A.saves || 0) + saves;
+      A.faced = (A.faced || 0) + faced;
+      A.conceded = (A.conceded || 0) + ga;
       shots = 0;
     }
     if (Math.random() < (POS[P.pos].cs || P.pos === 'CDM' ? .16 : .09) * share * 1.6) {
@@ -1402,14 +1422,14 @@ function playerMatch(oppName, oppStr, home, comp) {
       events.push({ m: mePl ? mePl.yelAt : minute(), kind: 'card', side: 'us', text: '🟨 <b>You</b> are booked', me: true });
     }
     if (Math.random() < .0022 * share * 2) {
-      red = 1; S.suspended = ri(1, 3);
+      red = 1; A.suspended = ri(1, 3);
       if (mePl) { mePl.red = 1; mePl.redAt = minute(); }
-      events.push({ m: mePl ? mePl.redAt : minute(), kind: 'card', side: 'us', text: `🟥 <b>You</b> are sent off — ${S.suspended} match ban`, me: true });
+      events.push({ m: mePl ? mePl.redAt : minute(), kind: 'card', side: 'us', text: `🟥 <b>You</b> are sent off — ${A.suspended} match ban`, me: true });
     }
   }
   shuffle(outfield).slice(0, ri(0, 2)).forEach(pl => { pl.yel = 1; pl.yelAt = ri(10, 88); });
 
-  if (!played && status === 'bench') nudgeTrust(P.age < 20 ? -.12 : -.6);   // nobody holds it against a teenager
+  if (!nat && !played && status === 'bench') nudgeTrust(P.age < 20 ? -.12 : -.6);   // nobody holds it against a teenager
   const cs = !!POS[P.pos].cs && ga === 0 && mins >= 60;
   let rating = null, motm = false;
   if (played) {
@@ -1418,7 +1438,7 @@ function playerMatch(oppName, oppStr, home, comp) {
       rating = 6.2 + clamp((P.ovr - leagueAvg) / 16, -.8, .7)
         + saves * .22 + (cs ? .75 : 0) - Math.max(0, ga - 1) * .3
         + (gf > ga ? .15 : gf < ga ? -.2 : 0) - yel * .25 - red * 1.8
-        + traitAdd('rate') + (P.captain ? .1 : 0) + rnd(-.3, .3);
+        + traitAdd('rate') + (captain ? .1 : 0) + rnd(-.3, .3);
       // a quiet afternoon with nothing to do is a 6-point-something, however good you are
       if (saves <= 3 && !cs) rating = Math.min(rating, 6.6);
       else if (saves <= 3) rating = Math.min(rating, 7.1);
@@ -1429,7 +1449,7 @@ function playerMatch(oppName, oppStr, home, comp) {
       + (g ? 1.0 + (g - 1) * .8 : 0) + as * .62 + (cs ? .5 : 0)
       + (gf > ga ? .2 : gf < ga ? -.2 : 0) - yel * .2 - red * 1.6
       + (POS[P.pos].cs ? .1 - Math.max(0, ga - 1) * .25 : 0) + rnd(-.45, .4)
-      + formPull(S) * .07 + traitAdd('rate') + (P.captain ? .1 : 0) - clamp(P.posAdapt || 0, 0, 2) * .12;
+      + formPull(S) * .07 + traitAdd('rate') + (captain ? .1 : 0) - clamp(P.posAdapt || 0, 0, 2) * .12;
     // a quiet game is a quiet game, however good you are
     // a forward who didn't score or create anything had a quiet afternoon, however highly rated he is
     if (!g && !as && !POS[P.pos].cs) {
@@ -1441,15 +1461,16 @@ function playerMatch(oppName, oppStr, home, comp) {
     rating = +clamp(rating, 4.3, 10).toFixed(1);
     }
     motm = rating >= (P.pos === 'GK' ? 7.9 : 8.2) && mins >= 60 && gf >= ga;
-    S.apps++; S.mins += mins; S.goals += g; S.assists += as; S.shots += shots;
-    if (g >= 3) S.hat = (S.hat || 0) + 1;
+    A.apps++; A.mins += mins; A.goals += g; A.assists += as; A.shots += shots;
+    if (g >= 3) A.hat = (A.hat || 0) + 1;
     const isCup = S.cup && comp === S.cup.comp;
-    if (isCup) { S.cupGoals = (S.cupGoals || 0) + g; S.cupApps = (S.cupApps || 0) + 1; S.cupAssists = (S.cupAssists || 0) + as; }
+    if (nat) { /* counted by recordCap */ }
+    else if (isCup) { S.cupGoals = (S.cupGoals || 0) + g; S.cupApps = (S.cupApps || 0) + 1; S.cupAssists = (S.cupAssists || 0) + as; }
     else if (comp) { S.euroGoals = (S.euroGoals || 0) + g; S.euroApps = (S.euroApps || 0) + 1; S.euroAssists = (S.euroAssists || 0) + as; }
     else { S.leagueGoals = (S.leagueGoals || 0) + g; }
-    S.yel += yel; S.red += red; if (cs) S.cs++; if (status === 'start') S.starts++;
-    if (motm) S.motm++;
-    S.ratings.push(rating);
+    A.yel += yel; A.red += red; if (cs) A.cs++; if (status === 'start') A.starts++;
+    if (motm) A.motm++;
+    A.ratings.push(rating);
     // injury risk rises with minutes, fatigue and age, and falls with physicality
     const phyGuard = P.attrs ? clamp(P.attrs.phy / Math.max(P.ovr, 1), .85, 1.15) : 1;
     const risk = .0075 * (.45 + share) * (1 + (S.fatigue || 0) / 34) * (1 + Math.max(0, P.age - 29) * .12) / phyGuard;
@@ -1462,10 +1483,10 @@ function playerMatch(oppName, oppStr, home, comp) {
       events.push({ m: minute(), kind: 'inj', side: 'us', text: `🤕 <b>You</b> limp off — out for about ${out} match${out > 1 ? 'es' : ''}`, me: true });
     }
     // five bookings in a season earns a one-match ban
-    if (yel) { S.yelRun = (S.yelRun || 0) + 1; if (S.yelRun % 5 === 0) { S.suspended = Math.max(S.suspended, 1); events.push({ m: minute(), kind: 'card', side: 'us', text: '🟨 Fifth booking of the season — one-match ban', me: true }); } }
+    if (yel && !nat) { S.yelRun = (S.yelRun || 0) + 1; if (S.yelRun % 5 === 0) { S.suspended = Math.max(S.suspended, 1); events.push({ m: minute(), kind: 'card', side: 'us', text: '🟨 Fifth booking of the season — one-match ban', me: true }); } }
     S.pform.push(rating); if (S.pform.length > 5) S.pform.shift();
     const mg = P.manager || {};
-    nudgeTrust(clamp((rating - 6.95) * 1.8, -4.5, 3.2) + g * 1.1 + as * .6 - red * 6
+    if (!nat) nudgeTrust(clamp((rating - 6.95) * 1.8, -4.5, 3.2) + g * 1.1 + as * .6 - red * 6
       - (mg.style === 'disciplinarian' ? (yel * .8 + red * 3) : 0)
       + (mg.style === 'youth' && P.age <= 22 ? .7 : 0)
       + (mg.style === 'attacking' ? (g + as) * .4 : 0));
@@ -1492,14 +1513,15 @@ function playerMatch(oppName, oppStr, home, comp) {
   else if (rating >= 8 && !motm) notes.push('👏 A standout performance.');
   else if (rating != null && rating < 5.5 && mins >= 60) notes.push('😬 A rough afternoon — the manager was not impressed.');
   const careerGoals = tot.goals + S.goals, careerApps = tot.apps + S.apps;
-  [10, 25, 50, 100, 150, 200].forEach(n => { if (careerGoals === n) notes.push(`🎯 Career goal number ${n}.`); });
-  [50, 100, 200, 300, 400].forEach(n => { if (careerApps === n) notes.push(`📅 Career appearance number ${n}.`); });
+  if (!nat) [10, 25, 50, 100, 150, 200].forEach(n => { if (careerGoals === n) notes.push(`🎯 Career goal number ${n}.`); });
+  if (!nat) [50, 100, 200, 300, 400].forEach(n => { if (careerApps === n) notes.push(`📅 Career appearance number ${n}.`); });
 
-  S.last = { opp: oppName, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating,
+  if (nat && played) recordCap({ opp: oppName, gf, ga, g, as, rating, motm, cs, yel, red, saves, mins, start: status === 'start', comp, friendly: ctx.friendly, year: P.year + 1, notes });
+  S.last = { me, nat: !!nat, theme: ctx.theme || '', opp: oppName, home, gf, ga, status, mins, g, as, shots, yel, red, cs, motm, rating,
     md: S.round + 1, comp, notes, formation, xi,
     events: events.sort((x, y) => x.m - y.m), ...matchStats(myStr, oppStr, gf, ga) };
-  S.form.push(gf > ga ? 'W' : gf < ga ? 'L' : 'D');
-  if (S.form.length > 6) S.form.shift();
+  A.form.push(gf > ga ? 'W' : gf < ga ? 'L' : 'D');
+  if (A.form.length > 6) A.form.shift();
   return { gf, ga };
 }
 
@@ -1532,7 +1554,19 @@ function bootBoard(list, mine) {
 }
 
 // ---------- the season calendar: league fixtures with European nights slotted in ----------
-function playOne() {
+// is there a match for you at this point of the calendar?
+function hasFixture(S, e) {
+  if (e.t === 'L') return S.rounds[e.i].some(m => m.includes(P.club.name));
+  if (e.t === 'C') return !!S.cup && !S.cup.done;
+  return !!(e.t === 'E' ? euroFixture(S, e) : natFixture(S, e));
+}
+// matches you have no part in still get played, in the background
+function settle() {
+  const S = P.cur;
+  while (S.round < S.calendar.length && !hasFixture(S, S.calendar[S.round])) playEntry();
+}
+function playOne() { P.cur.played++; playEntry(); settle(); }
+function playEntry() {
   const S = P.cur, me = P.club.name;
   updateInterest();
   const entry = S.calendar[S.round];
@@ -1555,32 +1589,8 @@ function playOne() {
     return;
   }
 
-  if (entry.t === 'E') {
-    if (S.euroBoot) tickBoot(S.euroBoot, 1.7);   // fewer European nights, so each one counts for more
-    const E = S.euro;
-    const fx = E.idx < 8 ? E.opps[E.idx] : E.ko[E.idx - 8];
-    const oppClub = clubByName(fx.name) || { str: 76 };
-    const res = playerMatch(fx.name, oppClub.str, fx.home, E.comp);
-    if (E.idx < 8) {
-      E.pts += res.gf > res.ga ? 3 : res.gf === res.ga ? 1 : 0;
-      E.gd += res.gf - res.ga;
-      E.results.push({ opp: fx.name, gf: res.gf, ga: res.ga, home: fx.home });
-      E.idx++;
-      if (E.idx === 8) finishLeaguePhase(E);
-    } else {
-      const through = res.gf > res.ga || (res.gf === res.ga && Math.random() < .5);
-      E.rounds.push(`${through ? 'beat' : 'lost to'} ${fx.name} in the ${fx.stage.toLowerCase()}`);
-      if (!through) {
-        E.done = true; E.exit = fx.stage.toLowerCase();
-        S.calendar = S.calendar.filter((x, i) => i <= S.round || x.t !== 'E');
-      } else if (fx.stage === 'Final') {
-        E.done = true; E.won = true;
-      }
-      E.idx++;
-    }
-    S.round++;
-    return;
-  }
+  if (entry.t === 'E') { playEurope(S, entry); S.round++; return; }
+  if (entry.t === 'N' || entry.t === 'T') { playNational(S, entry); S.round++; return; }
 
   tickBoot(S.boot);
   const strOf = Object.fromEntries(S.teams.map(t => [t.name, t.str]));
@@ -1598,47 +1608,6 @@ function playOne() {
     recordResult(S.table, h, a, poisson(1.32 * Math.exp(d * .85) + .22), poisson(1.32 * Math.exp(-d * .85)));
   });
   S.round++;
-}
-
-// ---------- European draw and league phase ----------
-function drawEurope(comp, club) {
-  const cut = comp === 'Champions League' ? 76 : 70;
-  const inEurope = x => x !== club && (LEAGUES[x.league].region || '') === 'UEFA' && !SECOND_TIER.includes(x.league);
-  // the Champions League takes the continent's best; the Europa League the tier below
-  let pool = comp === 'Champions League'
-    ? CLUBS.filter(x => inEurope(x) && x.str >= 73)
-    : CLUBS.filter(x => inEurope(x) && x.str >= 68 && x.str < 80);
-  if (pool.length < 20) pool = CLUBS.filter(x => inEurope(x) && x.str >= cut - 8);
-  const field = shuffle(pool).slice(0, 35);
-  const opps = shuffle(field).slice(0, 8).map((o, i) => ({ name: o.name, home: i % 2 === 0 }));
-  return { comp, cut, field: field.map(f => ({ name: f.name, str: f.str })), opps, idx: 0, pts: 0, gd: 0,
-    results: [], rounds: [], ko: [], done: false, phasePos: null, stage: 'League phase' };
-}
-
-function finishLeaguePhase(E) {
-  const rivals = E.field.map(x => ({ name: x.name, pts: Math.round(clamp(11 + (x.str - E.cut) * .6 + rnd(-7, 7), 0, 24)) }));
-  E.standings = rivals.concat([{ name: P.club.name, pts: E.pts, you: true }])
-    .sort((a, b) => b.pts - a.pts || (a.you ? -1 : 1));
-  E.phasePos = E.standings.findIndex(r => r.you) + 1;
-  if (E.phasePos > 24) { E.done = true; E.exit = 'league phase'; return; }
-  const stages = E.phasePos <= 8
-    ? ['Round of 16', 'Quarter-final', 'Semi-final', 'Final']
-    : ['Knockout play-off', 'Round of 16', 'Quarter-final', 'Semi-final', 'Final'];
-  const seeded = E.field.slice().sort((a, b) => b.str - a.str);
-  const depth = [16, 12, 8, 5, 3];
-  const used = new Set();
-  E.ko = stages.map((stage, i) => {
-    const n = depth[Math.max(0, depth.length - stages.length + i)];
-    const avail = seeded.slice(0, Math.max(n, used.size + 1)).filter(x => !used.has(x.name));
-    const opp = pick(avail.length ? avail : seeded.filter(x => !used.has(x.name))) || seeded[0];
-    used.add(opp.name);
-    return { stage, name: opp.name, home: i % 2 === 1 };
-  });
-  E.stage = 'Knockouts';
-  // spread the knockout ties through the rest of the season
-  const S = P.cur, remain = S.calendar.length - S.round;
-  const step = Math.max(1, Math.floor(remain / (stages.length + 1)));
-  stages.forEach((s, k) => S.calendar.splice(Math.min(S.calendar.length, S.round + step * (k + 1) + k), 0, { t: 'E' }));
 }
 
 // Team-level match stats, so the scoreline has some texture around it
@@ -1692,12 +1661,18 @@ function setSpeed(v) {
   }
   renderPanel();
 }
-function simRest() { stopClock(); while (P.cur.round < P.cur.calendar.length) playOne(); finishSeason(); }
+// Sim to the end of the club season, but stop at a summer tournament you're playing in
+function simRest() {
+  stopClock();
+  const S = P.cur, inCup = S.calendar[S.round].t === 'T';
+  do playOne(); while (S.round < S.calendar.length && (inCup || S.calendar[S.round].t !== 'T'));
+  if (S.round >= S.calendar.length) finishSeason(); else render();
+}
+const halfway = S => S.calendar.findIndex(e => e.t === 'L' && e.i >= Math.floor(S.rounds.length / 2));
 // Play up to the halfway point of the season and stop there
 function simHalf() {
   stopClock();
-  const half = Math.floor(P.cur.calendar.length / 2);
-  while (P.cur.round < half) playOne();
+  while (P.cur.round < halfway(P.cur)) playOne();
   render();
 }
 
@@ -1715,7 +1690,7 @@ function finishSeason() {
   const stats = {
     apps: S.apps, starts: S.starts, mins: S.mins, goals: S.goals, assists: S.assists, cs: S.cs,
     shots: S.shots, yel: S.yel, red: S.red, motm: S.motm, avg, rank, role: S.role,
-    injuries: S.injuries, table, valueStart: S.valueStart, euro: S.euro,
+    injuries: S.injuries, table, valueStart: S.valueStart, euro: S.euro, comps: S.comps, nat: S.nat,
     saves: S.saves || 0, faced: S.faced || 0, conceded: S.conceded || 0,
     hat: S.hat || 0, leagueGoals: S.leagueGoals || 0, euroGoals: S.euroGoals || 0, euroApps: S.euroApps || 0, euroAssists: S.euroAssists || 0,
     cup: S.cup, cupGoals: S.cupGoals || 0, cupApps: S.cupApps || 0, cupAssists: S.cupAssists || 0,
@@ -1748,7 +1723,7 @@ function pitchHTML(L, min) {
   const liveBest = flat.filter(pl => pl.played).map(pl => ({ pl, r: liveRating(pl, at) }))
     .sort((x, y) => y.r - x.r)[0];
   const rows = L.xi.slice().reverse(); // forwards at the top, keeper at the bottom
-  return `<div class="pitch" style="${kitVars(P.club)}">
+  return `<div class="pitch" style="${kitVars(L.me ? teamOf(L.me) : P.club)}">
     <div class="pitch-tag">${L.formation}</div>
     ${rows.map(row => `<div class="pl-row">${row.map(pl => {
       const r = liveRating(pl, at);
@@ -1767,21 +1742,6 @@ function pitchHTML(L, min) {
       </div>`;
     }).join('')}</div>`).join('')}
   </div>`;
-}
-
-// A running summary of your European campaign
-function euroBox(E) {
-  if (!E) return '';
-  const played = Math.min(E.idx, 8);
-  const head = `🇪🇺 <b>${E.comp}</b>`;
-  if (E.idx < 8) {
-    const form = E.results.map(r => r.gf > r.ga ? 'W' : r.gf < r.ga ? 'D' === '' ? 'D' : (r.gf === r.ga ? 'D' : 'L') : 'D').join('');
-    return `<p class="euro-box">${head} · league phase ${played}/8 · <b>${E.pts} pts</b>${form ? ` · ${form}` : ''}</p>`;
-  }
-  const line = E.done
-    ? (E.won ? `🏆 Champions! Won the ${E.comp}.` : `Out at the ${E.exit}.`)
-    : `${ord(E.phasePos)} of 36 after the league phase · ${E.ko[E.idx - 8] ? `${E.ko[E.idx - 8].stage} next` : 'knockouts'}`;
-  return `<p class="euro-box">${head} · ${E.pts} pts · ${line}</p>`;
 }
 
 // Team stats, scaled to how far the match has run
@@ -1814,7 +1774,7 @@ function renderMatchday(p) {
     const them = shown.filter(e => e.kind === 'goal' && e.side === 'them').length;
     const clock = Math.min(S.live.min, 90);
     const fresh = clock < 90 ? shown.filter(e => e.kind === 'goal' && clock - e.m <= 5).pop() : null;
-    const scoredBy = fresh && clubByName(fresh.side === 'us' ? P.club.name : L.opp);
+    const scoredBy = fresh && teamOf(fresh.side === 'us' ? L.me || P.club.name : L.opp);
     return void (p.innerHTML = `${scoreboard(L, L.home ? us : them, L.home ? them : us, fresh ? `<span class="goal-flash" style="${kitVars(scoredBy)}">GOAL</span><span class="clock">${clock}'</span>` : `<span>${L.comp || P.club.league}</span><span class="clock">${clock >= 90 ? 'Full time' : `${clock}'`}</span>`)}
       <div class="live-bar">
         <div class="muted">${L.status === 'start' ? `You started · on for ${Math.min(clock, L.mins)}'` : L.status === 'sub' ? (clock >= 90 - L.mins ? `You came on (${Math.max(0, clock - (90 - L.mins))}' played)` : 'You are on the bench') : L.status === 'injured' ? '🤕 Out injured' : L.status === 'suspended' ? '🚫 Suspended' : 'Unused substitute'}</div>${speedBar}
@@ -1825,8 +1785,7 @@ function renderMatchday(p) {
 
   // ---- between matches ----
   const nextEntry = S.calendar[S.round];
-  const nextEuro = nextEntry && nextEntry.t === 'E';
-  const nextFx = !nextEuro && nextEntry && S.rounds[nextEntry.i]
+  const nextFx = nextEntry && nextEntry.t === 'L'
     ? S.rounds[nextEntry.i].find(([h, a]) => h === P.club.name || a === P.club.name) : null;
   const myPos = posOf(P.club.name), myRow = tbl.find(r => r.name === P.club.name);
   const leader = tbl[0], gapTop = leader.pts - myRow.pts, down = tbl[tbl.length - 3];
@@ -1836,9 +1795,11 @@ function renderMatchday(p) {
     : `<p class="race">${ord(myPos)} in the table · ${gapTop} behind ${leader.name} · ${Math.max(0, myRow.pts - down.pts)} clear of trouble.</p>`;
   // the next fixture, whichever competition it is in
   let fx = null;
-  if (nextEuro && S.euro) {
-    const E = S.euro, t = E.idx < 8 ? E.opps[E.idx] : E.ko[E.idx - 8];
-    if (t) fx = { opp: t.name, home: t.home, what: `${E.comp}, ${E.idx < 8 ? `league phase game ${E.idx + 1} of 8` : t.stage.toLowerCase()}` };
+  const natNext = nextEntry && (nextEntry.t === 'N' || nextEntry.t === 'T');
+  if (nextEntry && nextEntry.t === 'E') {
+    fx = euroFixture(S, nextEntry);
+  } else if (natNext) {
+    fx = natFixture(S, nextEntry);
   } else if (nextEntry && nextEntry.t === 'C' && S.cup && !S.cup.done) {
     const t = S.cup.ties[S.cup.idx];
     fx = { opp: t.name, home: t.home, what: `${S.cup.comp}, ${t.stage}` };
@@ -1847,6 +1808,8 @@ function renderMatchday(p) {
     fx = { opp, home, what: `${P.club.league}, ${ord(myPos)} v ${ord(posOf(opp))}` };
   }
 
+  const us = natNext ? P.nation.name : P.club.name, form = natNext ? S.nat.form : S.form;
+  const nOdds = natNext ? natOdds(S, fx && fx.friendly) : odds, banned = natNext ? S.nat.suspended : S.suspended;
   let match = `<p class="muted">Kick-off is here. You're rated ${P.ovr} against a squad rated ${Math.round(S.teamStr)} — the manager sees you as ${{ Academy: 'an academy prospect', Rotation: 'a rotation player', Fringe: 'a fringe player' }[S.role] || `a ${S.role.toLowerCase()}`}.</p>`;
   if (L) {
     const res = L.gf > L.ga ? 'W' : L.gf < L.ga ? 'L' : 'D';
@@ -1866,30 +1829,33 @@ function renderMatchday(p) {
       ${(L.notes || []).length ? `<ul class="events">${L.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}</div></div>`;
   }
 
-  const m = P.manager, tgt = clubTarget(P.club), cal = S.calendar.length;
+  const m = P.manager, tgt = clubTarget(P.club), half = halfway(S), inCup = nextEntry && nextEntry.t === 'T';
+  const cupAhead = !inCup && S.nat && S.nat.called && S.nat.cup && S.nat.qualified !== false ? S.nat.cup : null;
   const fit = Math.round(100 - clamp((S.fatigue || 0) / 40, 0, 1) * 32);
   const info = [
     tgt && !S.youth && ['Board target', tgt.text],
     m && !S.youth && ['Manager', `${esc(m.name)}, who ${m.note}`],
     S.cup && [S.cup.comp, S.cup.won ? 'Winners 🏆' : S.cup.done ? `Out in the ${S.cup.exit}` : `Into the ${CUP_ROUNDS[Math.min(S.cup.idx, 5)]}`],
+    S.euro && [S.euro.comp, S.euro.won ? 'Winners 🏆' : S.euro.done ? `Out in the ${S.euro.exit}` : S.euro.phasePos ? `${ord(S.euro.phasePos)} of 36, in the knockouts` : `${S.euro.pts} points from ${S.euro.idx} games`],
+    S.nat && [P.nation.name, S.nat.called ? `In the squad${intl().captain ? ', captain' : ''}, ${intl().caps} cap${intl().caps === 1 ? '' : 's'}` : `Rated ${P.nation.str}, you need ${P.nation.str - P.ovr} more for a call-up`],
     (P.interest || []).length && ['Scouts watching', P.interest.map(x => esc(x.name)).join(', ')],
   ].filter(Boolean);
-  p.innerHTML = `<div class="panel-head"><h3>${name}</h3><span>${seasonLabel(P.year)}, match ${Math.min(S.round + 1, cal)} of ${cal}${S.youth ? '' : `, ${S.role.toLowerCase()}`}</span></div>
-    <div class="fixture">
-      ${fx ? `<div class="stadium" style="${stand(clubByName(fx.home ? P.club.name : fx.opp))}"></div>` : ''}
+  p.innerHTML = `<div class="panel-head"><h3>${natNext ? esc(P.nation.name) : name}</h3><span>${seasonLabel(P.year)}, match ${S.played + 1}${S.youth || natNext ? '' : `, ${S.role.toLowerCase()}`}</span></div>
+    <div class="fixture ${fx && fx.theme ? `cup-${fx.theme}` : ''}">
+      ${fx ? `<div class="stadium" style="${stand(teamOf(fx.home ? us : fx.opp))}"></div>` : ''}
       ${fx ? `<div class="fx-what">${fx.what}</div>
-      <div class="fx-teams">${teamSide(fx.home ? P.club.name : fx.opp, 'home')}<i>v</i>${teamSide(fx.home ? fx.opp : P.club.name, 'away')}</div>` : ''}
+      <div class="fx-teams">${teamSide(fx.home ? us : fx.opp, 'home')}<i>v</i>${teamSide(fx.home ? fx.opp : us, 'away')}</div>` : ''}
       <div class="actions"><button id="nextBtn" class="primary">Play next match</button>
-        ${S.round < Math.floor(cal / 2) ? '<button id="halfBtn" class="ghost">Sim to mid-season</button>' : ''}
-        <button id="restBtn" class="ghost">Sim to end of season</button>
+        ${S.round < half ? '<button id="halfBtn" class="ghost">Sim to mid-season</button>' : ''}
+        <button id="restBtn" class="ghost">${inCup ? 'Sim the tournament' : cupAhead ? `Sim to the ${cupAhead}` : 'Sim to end of season'}</button>
         <button id="clubBtn" class="ghost">Squad &amp; club</button></div>
       <div class="match-speed"><span class="muted">Match speed</span>${speedBar}</div>
     </div>
     <div class="status">
-      <div><span>Form</span><b class="form-run">${S.form.length ? S.form.map(f => `<i class="res-${f}">${f}</i>`).join('') : 'No games yet'}</b></div>
+      <div><span>Form</span><b class="form-run">${form.length ? form.map(f => `<i class="res-${f}">${f}</i>`).join('') : 'No games yet'}</b></div>
       <div><span>Your form</span><b>${formLabel(S)}</b></div>
-      <div><span>Fitness</span><b>${S.injured ? `Injured, ${S.injured} left` : S.suspended ? `Banned, ${S.suspended} left` : `${fit}%`}</b><em style="--w:${S.injured ? 0 : fit}%"></em></div>
-      <div><span>Chance of starting</span><b>${S.injured || S.suspended ? 'Out' : `${Math.round(odds.start * 100)}%`}</b><em style="--w:${S.injured || S.suspended ? 0 : Math.round(odds.start * 100)}%"></em></div>
+      <div><span>Fitness</span><b>${S.injured ? `Injured, ${S.injured} left` : banned ? `Banned, ${banned} left` : `${fit}%`}</b><em style="--w:${S.injured ? 0 : fit}%"></em></div>
+      <div><span>Chance of starting</span><b>${S.injured || banned ? 'Out' : `${Math.round(nOdds.start * 100)}%`}</b><em style="--w:${S.injured || banned ? 0 : Math.round(nOdds.start * 100)}%"></em></div>
     </div>
     ${match}
     <div class="tiles">
@@ -1902,7 +1868,6 @@ function renderMatchday(p) {
       <div class="tile"><b>${S.motm}</b><span>Man of the match</span></div>
     </div>
     ${race}
-    ${euroBox(S.euro)}
     ${info.length ? `<dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}`;
   $('#nextBtn').onclick = playMatch;
   const hb = $('#halfBtn'); if (hb) hb.onclick = simHalf;
@@ -1915,38 +1880,6 @@ function wireSpeeds(p) {
   // a live match redraws many times a second, so act on the press itself: a tap would lose its button before it ended
   const live = P.cur && P.cur.live;
   p.querySelectorAll('.sp').forEach(b => b[live ? 'onpointerdown' : 'onclick'] = () => setSpeed(+b.dataset.sp));
-}
-
-function renderEurope() {
-  const box = $('#euroPane'); if (!box) return;
-  const past = viewSeason != null ? P.seasons[viewSeason] : P.seasons[P.seasons.length - 1];
-  const E = P.cur && P.cur.euro ? P.cur.euro : null;
-  const hist = !E && past && past.euro ? past.euro : null;
-  if (!E && !hist) { box.innerHTML = '<p class="muted">No European football this season. Finish high enough in the league to qualify.</p>'; return; }
-  if (!E) {
-    box.innerHTML = `<h4>${hist.comp} · ${past.label}</h4>
-      <p class="muted">${hist.pts} pts in the league phase${hist.phasePos ? `, ${ord(hist.phasePos)} of 36` : ''}.</p>
-      ${hist.rounds && hist.rounds.length ? `<ul class="events">${hist.rounds.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
-      <p class="${hist.won ? 'euro-win' : 'muted'}">${hist.won ? `🏆 Won the ${hist.comp}!` : `Out at the ${hist.exit || 'league phase'}.`}</p>`;
-    return;
-  }
-  const standings = E.standings || null;
-  const rows = standings
-    ? standings.map((r, i) => `<tr class="${r.you ? 'me' : ''} ${i < 8 ? 'z-ucl' : i < 24 ? 'z-uel' : ''}"><td>${i + 1}</td><td><span class="club-cell">${badge(clubByName(r.name))}${r.name}</span></td><td><b>${r.pts}</b></td></tr>`).join('')
-    : '';
-  box.innerHTML = `<h4>🇪🇺 ${E.comp}</h4>
-    <p class="muted">League phase · ${Math.min(E.idx, 8)} of 8 played · <b>${E.pts} pts</b>${E.phasePos ? ` · ${ord(E.phasePos)} of 36` : ''}</p>
-    ${E.results.length ? `<div class="euro-res">${E.results.map(r => `<div class="${r.gf > r.ga ? 'w' : r.gf < r.ga ? 'l' : 'd'}"><span>${r.home ? 'H' : 'A'}</span>${r.opp}<b>${r.gf}–${r.ga}</b></div>`).join('')}</div>` : '<p class="muted">Fixtures drawn — first game to come.</p>'}
-    ${!E.results.length ? `<div class="euro-res">${E.opps.map(o => `<div><span>${o.home ? 'H' : 'A'}</span>${o.name}<b>–</b></div>`).join('')}</div>` : ''}
-    ${standings ? `<h4>League phase table</h4><div class="lt-wrap"><table class="lt"><thead><tr><th>#</th><th>Club</th><th>Pts</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="lt-key"><span><i class="k-ucl"></i>Straight to the round of 16</span><span><i class="k-uel"></i>Knockout play-off</span></div>` : ''}
-    ${E.ko && E.ko.length ? `<h4>Knockout bracket</h4><div class="bracket">${E.ko.map((k, i) => {
-      const res = E.rounds[i];
-      const done = res != null;
-      const wonTie = done && res.startsWith('beat');
-      return `<div class="br ${done ? (wonTie ? 'win' : 'out') : 'todo'}"><span>${k.stage}</span><b>${k.home ? 'vs' : 'at'} ${k.name}</b><em>${done ? (wonTie ? 'through' : 'eliminated') : 'to play'}</em></div>`;
-    }).join('')}</div>` : ''}
-    ${E.won ? `<p class="euro-win">🏆 Champions of Europe!</p>` : ''}`;
 }
 
 function renderBoot() {
@@ -1994,7 +1927,7 @@ function renderStats() {
     ['League', t.apps - euroApps - cupApps, leagueG, t.assists - euroA - cupA],
     ['Domestic cup', cupApps, cupG, cupA],
     ['Europe', euroApps, euroG, euroA],
-    ['International', t.caps, t.intlGoals, '—'],
+    ['International', t.caps, t.intlGoals, intl().assists],
   ];
 
   // best seasons
@@ -2042,6 +1975,7 @@ function renderTable() {
     const spot = europeanSpot(league, i + 1);
     if (spot === 'Champions League') return 'ucl';
     if (spot === 'Europa League') return 'uel';
+    if (spot === 'Conference League') return 'uecl';
     const links = Object.values(TIERS), up = links.find(t => t[1] === league);
     if (up && i < up[2]) return 'pro';
     if (i >= rows.length - links.filter(t => t[0] === league).reduce((s, t) => s + t[2], 0)) return 'rel';
@@ -2055,6 +1989,7 @@ function renderTable() {
     <div class="lt-key">
       ${hasZone('ucl') ? '<span><i class="k-ucl"></i>Champions League</span>' : ''}
       ${hasZone('uel') ? '<span><i class="k-uel"></i>Europa League</span>' : ''}
+      ${hasZone('uecl') ? '<span><i class="k-uecl"></i>Conference League</span>' : ''}
       ${hasZone('pro') ? '<span><i class="k-pro"></i>Promotion</span>' : ''}
       ${hasZone('rel') ? '<span><i class="k-rel"></i>Relegation</span>' : ''}
     </div>
@@ -2133,35 +2068,19 @@ function finishSenior(stats) {
     else ev.push(`🇪🇺 ${label}.`);
   }
   // next season's qualification
-  const spot = europeanSpot(c.league, rank);
-  P.euro = spot;
-  if (spot) ev.push(`🎟️ ${ord(rank)} place means ${spot} football next season.`);
+  setQualifiers(c.league, stats.table, C && C.won ? c.name : null);
+  const spot = euroCompOf(c.name);
+  if (spot) ev.push(`🎟️ ${europeanSpot(c.league, rank) === spot ? `${ord(rank)} place` : 'Your season'} means ${spot} football for ${c.name} next season.`);
 
   // ---- international football ----
   const n = P.nation, endYear = P.year + 1;
-  let caps = 0, ig = 0, intlWon = null, intlRun = null;
-  const calledUp = P.age >= 18 && P.ovr >= n.str - 10;
-  if (calledUp) {
-    if (!P.debut) { P.debut = true; ev.push(`🎽 Earned your first senior cap for ${n.name}!`); }
-    const t = endYear % 4 === 2 ? 'World Cup' : endYear % 4 === 0 ? CONFED_CUP[n.confed] : null;
-    caps = ri(6, 10);                                   // qualifiers and friendlies
-    ig = Math.round(caps * goalsPer90(P.ovr, P.pos, 74) * rnd(.6, 1.3));
-    if (t) {
-      const run = simTournament(t, n);
-      intlRun = run;
-      caps += run.games;
-      ig += Math.round(run.games * goalsPer90(P.ovr, P.pos, 76) * rnd(.6, 1.4));
-      if (run.won) { win(t); intlWon = t; ev.push(`🌍 ${n.name} won the ${endYear} ${t} — you're a champion!`); }
-      else ev.push(`🌍 ${endYear} ${t} with ${n.name}: out in the ${run.exit}.`);
-    }
-    if (caps) ev.push(`🎽 ${caps} caps for ${n.name} this year${ig ? `, ${ig} goal${ig === 1 ? '' : 's'}` : ''}.`);
-  } else if (P.age >= 18 && P.ovr >= n.str - 16) {
-  }
+  const abroad = natYear({ nat: stats.nat }, win, ev), intlWon = abroad.title, intlRun = abroad.run;
+  const caps = abroad.caps, ig = abroad.goals, tour = stats.nat.tour;
 
   // ---- individual awards ----
   const myTrophies = {
     league: rank === 1, ucl: contWon && e && e.comp === 'Champions League',
-    uel: contWon && e && e.comp === 'Europa League', cup: honours.includes(L.cup),
+    uel: contWon && e && e.comp === 'Europa League', uecl: contWon && e && e.comp === 'Conference League', cup: honours.includes(L.cup),
     world: intlWon === 'World Cup', intl: !!intlWon && intlWon !== 'World Cup',
   };
   const meEntry = apps >= 8 ? { name: P.name, nat: P.nation, club: c.name, league: c.league, pos: P.pos, apps, goals, assists, rating: avg, trophies: myTrophies, you: true } : null;
@@ -2172,7 +2091,7 @@ function finishSenior(stats) {
   let bdBoard = null, bdRank = null;
   if (!isCollege(c)) {
     bdBoard = ballonDor(meEntry && inEurope(c) ? meEntry : null, rank, stats.table.length,
-      { club: c.name, league: c.league, champion: (stats.table[0] || {}).name, cupYear: endYear % 4 === 2 ? 'World Cup' : endYear % 4 === 0 ? 'continental' : null });
+      { club: c.name, league: c.league, champion: (stats.table[0] || {}).name, cupYear: endYear % 4 === 2 ? 'World Cup' : endYear % 4 === 0 ? 'continental' : null, ucl: stats.comps.ucl.champion, uel: stats.comps.uel.champion, uecl: stats.comps.uecl.champion, nation: tour && tour.champion });
     bdRank = bdBoard.findIndex(x => x.you) + 1;
     if (bdRank === 1) { win("Ballon d'Or"); ev.push("🥇 You won the Ballon d'Or!"); }
     else if (bdRank) ev.push(`🎖️ Finished ${ord(bdRank)} in the Ballon d'Or.`);
@@ -2183,7 +2102,7 @@ function finishSenior(stats) {
   // record
   const t = P.totals;
   ({ apps, goals, assists, mins } = stats);
-  t.apps += apps; t.mins += mins; t.goals += goals; t.assists += assists; t.cs += cs; t.caps += caps; t.intlGoals += ig;
+  t.apps += apps; t.mins += mins; t.goals += goals; t.assists += assists; t.cs += cs;
   t.motm += stats.motm; t.yel += stats.yel; t.red += stats.red; t.saves = (t.saves || 0) + (stats.saves || 0);
   const paid = wage() * 52; t.earned += paid;
   if (P.pendingBonus) { t.earned += P.pendingBonus; P.pendingBonus = 0; }
@@ -2215,10 +2134,11 @@ function finishSenior(stats) {
 
   recalcOvr();
   const prevOvr = P.seasons.length ? P.seasons[P.seasons.length - 1].ovr : P.ovr;
-  P.seasons.push({ saves: stats.saves, conceded: stats.conceded, hat: stats.hat, leagueGoals: stats.leagueGoals, cupRun: stats.cup && { comp: stats.cup.comp, won: stats.cup.won, exit: stats.cup.exit, log: stats.cup.log }, cupGoals: stats.cupGoals, cupApps: stats.cupApps, cupAssists: stats.cupAssists, euroGoals: stats.euroGoals, euroApps: stats.euroApps, euroAssists: stats.euroAssists, intl: intlRun && { comp: endYear % 4 === 2 ? 'World Cup' : CONFED_CUP[n.confed], nation: n.name, won: intlRun.won, exit: intlRun.exit, log: intlRun.log }, boot: stats.boot, euroBoot: stats.euroBoot, euro: stats.euro && { comp: stats.euro.comp, pts: stats.euro.pts, phasePos: stats.euro.phasePos, won: stats.euro.won, exit: stats.euro.exit, rounds: stats.euro.rounds }, mvp, mvpBoard: mvpBoard.slice(0, 10), tos: buildTOS(mvpBoard, c), value: +value().toFixed(1), bdBoard, bdRank, valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
+  P.seasons.push({ saves: stats.saves, conceded: stats.conceded, hat: stats.hat, leagueGoals: stats.leagueGoals, cupRun: stats.cup && { comp: stats.cup.comp, won: stats.cup.won, exit: stats.cup.exit, log: stats.cup.log }, cupGoals: stats.cupGoals, cupApps: stats.cupApps, cupAssists: stats.cupAssists, euroGoals: stats.euroGoals, euroApps: stats.euroApps, euroAssists: stats.euroAssists, comps: stats.comps, nat: stats.nat, intl: intlRun && { comp: tour.name, nation: n.name, won: intlRun.won, exit: intlRun.exit, log: intlRun.log }, boot: stats.boot, euroBoot: stats.euroBoot, euro: stats.euro && { comp: stats.euro.comp, pts: stats.euro.pts, phasePos: stats.euro.phasePos, won: stats.euro.won, exit: stats.euro.exit, rounds: stats.euro.rounds }, mvp, mvpBoard: mvpBoard.slice(0, 10), tos: buildTOS(mvpBoard, c), value: +value().toFixed(1), bdBoard, bdRank, valueStart: stats.valueStart, label: seasonLabel(P.year), age: P.age, club: c.name, role, ovr: P.ovr, change: P.ovr - prevOvr, apps, starts: stats.starts, mins, goals, assists, cs, shots: stats.shots, yel: stats.yel, red: stats.red, motm: stats.motm, avg, caps, ig, honours, events: ev, table: stats.table });
 
   P.clubYears = (P.clubYears || 0) + 1;
   const gone = evolveSquad();
+  ageNatSquad();
 
   if (isCollege(c)) {
     P.collegeYears = (P.collegeYears || 0) + 1;
@@ -2339,7 +2259,7 @@ function collegeOffers(avg) {
 function clubProject(club) {
   if (!club || isCollege(club)) return null;
   const t = clubTarget(club);
-  const spot = europeanSpot(club.league, 1) ? '' : '';
+  const comp = euroCompOf(club.name), spot = comp ? ` · in the ${comp}` : '';
   const squad = CLUBS.filter(x => x.league === club.league).sort((a, b) => b.str - a.str);
   const seed = squad.findIndex(x => x.name === club.name) + 1;
   const edge = P.ovr - club.str;
@@ -2557,15 +2477,7 @@ function retire() {
   render();
 }
 
-// ---------- Europe: Champions League & Europa League (36-team league phase) ----------
 const TOP5 = ['Premier League', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1'];
-
-// Where this season's finish puts you next year
-function europeanSpot(league, rank) {
-  if (SECOND_TIER.includes(league) || (LEAGUES[league].region || '') !== 'UEFA') return null;
-  if (TOP5.includes(league)) return rank <= 4 ? 'Champions League' : rank <= 6 ? 'Europa League' : null;
-  return rank === 1 ? 'Champions League' : rank <= 3 ? 'Europa League' : null;
-}
 
 // ---------- promotion & relegation ----------
 const TIERS = {
@@ -2607,6 +2519,7 @@ function applyPromotionRelegation(playerLeague, playerTable) {
     // the player's own division uses the real table; the other is judged on strength and luck
     const order = league => league === playerLeague && playerTable
       ? playerTable.map(r => clubByName(r.name)).filter(c => c && !moved.has(c.name))
+      : P.orders && P.orders[league] ? P.orders[league].map(clubByName).filter(c => c && c.league === league && !moved.has(c.name))
       : (league === top ? topClubs : lowClubs).slice().sort((a, b) => (b.str + rnd(-5, 5)) - (a.str + rnd(-5, 5)));
     const down = order(top).slice(-n);
     const up = order(low).filter(c => tierOf(top) > 1 || !RESERVE.test(c.name)).slice(0, n);
@@ -2615,45 +2528,6 @@ function applyPromotionRelegation(playerLeague, playerTable) {
     moves.push({ country, up: up.map(c => c.name), down: down.map(c => c.name) });
   });
   return moves;
-}
-
-// ---------- international tournaments ----------
-function simTournament(name, nation) {
-  const worldwide = name === 'World Cup';
-  const field = NATIONS.filter(x => x !== nation && (worldwide || x.confed === nation.confed))
-    .sort((a, b) => b.str - a.str).slice(0, worldwide ? 47 : 23);
-  const me = nation.str + (P.ovr - nation.str) * .15;
-  const log = [];
-  let games = 0;
-  // group stage
-  let pts = 0;
-  shuffle(field).slice(0, 3).forEach(opp => {
-    games++;
-    const d = (me - opp.str) / 8;
-    const gf = poisson(1.25 * Math.exp(d * .8) + .2), ga = poisson(1.25 * Math.exp(-d * .8));
-    pts += gf > ga ? 3 : gf === ga ? 1 : 0;
-    log.push(`${nation.name} ${gf}–${ga} ${opp.name}`);
-  });
-  if (pts < 4) return { games, log, exit: 'group stage', won: false, pts };
-  const stages = worldwide ? ['round of 32', 'round of 16', 'quarter-final', 'semi-final', 'final']
-    : ['round of 16', 'quarter-final', 'semi-final', 'final'];
-  const seeded = field.slice().sort((a, b) => b.str - a.str);
-  const used = new Set();
-  for (let si = 0; si < stages.length; si++) {
-    const stage = stages[si];
-    games++;
-    // the deeper you go, the better the opposition
-    const depth = Math.max(2, Math.round(seeded.length / Math.pow(2, si + 1)));
-    const opp = pick(seeded.slice(0, depth).filter(x => !used.has(x.name))) || pick(seeded.filter(x => !used.has(x.name))) || seeded[0];
-    used.add(opp.name);
-    const d = (me - opp.str) / 8;
-    const gf = poisson(1.1 * Math.exp(d * .8) + .2), ga = poisson(1.1 * Math.exp(-d * .8));
-    const through = gf > ga || (gf === ga && Math.random() < .5);
-    log.push(`${stage}: ${nation.name} ${gf}–${ga} ${opp.name}${gf === ga ? ' (pens)' : ''}`);
-    if (!through) return { games, log, exit: stage, won: false, pts };
-    if (stage === 'final') return { games, log, exit: null, won: true, pts };
-  }
-  return { games, log, exit: 'final', won: false, pts };
 }
 
 // ---------- end-of-season awards ----------
@@ -2681,9 +2555,9 @@ function fakeStar(club, rank = 6, teams = 20, who = {}) {
 }
 
 // Silverware is what separates a great season from a Ballon d'Or season
-const TROPHY_WEIGHT = { league: 16, ucl: 26, uel: 10, cup: 5, world: 22, intl: 11 };
+const TROPHY_WEIGHT = { league: 16, ucl: 26, uel: 10, uecl: 5, cup: 5, world: 22, intl: 11 };
 const trophyPoints = t => (t.league ? TROPHY_WEIGHT.league : 0) + (t.ucl ? TROPHY_WEIGHT.ucl : 0)
-  + (t.uel ? TROPHY_WEIGHT.uel : 0) + (t.cup ? TROPHY_WEIGHT.cup : 0)
+  + (t.uel ? TROPHY_WEIGHT.uel : 0) + (t.uecl ? TROPHY_WEIGHT.uecl : 0) + (t.cup ? TROPHY_WEIGHT.cup : 0)
   + (t.world ? TROPHY_WEIGHT.world : 0) + (t.intl ? TROPHY_WEIGHT.intl : 0);
 
 const awardScore = (c, rank, teams) =>
@@ -2737,10 +2611,9 @@ function ballonDor(meEntry, meRank, meTeams, ctx = {}) {
     champion[l] = l === ctx.league ? ctx.champion : weighted(CLUBS.filter(c => c.league === l).sort((a, b) => b.str - a.str).slice(0, 4), c => Math.pow(1.35, c.str - 75)).name;
   });
   const others = list => list.filter(c => c.name !== ctx.club);
-  const ucl = mine.ucl ? ctx.club : weighted(others(top), c => Math.pow(1.2, c.str - 78)).name;
-  const uel = mine.uel ? ctx.club : pick(others(topEurope(32).slice(10))).name;
-  const nation = mine.world || mine.intl ? P.nation.name : ctx.cupYear ? weighted(NATIONS.slice().sort((a, b) => b.str - a.str).slice(0, 10), n => Math.max(1, n.str - 76)).name : null;
-  const silver = (club, nat) => ({ league: champion[club.league] === club.name, ucl: ucl === club.name, uel: uel === club.name, cup: Math.random() < .2,
+  // the real winners of this season's cups, so the awards match what you saw in the brackets
+  const { ucl, uel, uecl, nation } = ctx;
+  const silver = (club, nat) => ({ league: champion[club.league] === club.name, ucl: ucl === club.name, uel: uel === club.name, uecl: uecl === club.name, cup: Math.random() < .2,
     world: ctx.cupYear === 'World Cup' && nat === nation, intl: !!ctx.cupYear && ctx.cupYear !== 'World Cup' && nat === nation });
   const star = (club, who) => {
     const nat = who.nat || fakeNation(club), trophies = silver(club, nat), rank = trophies.league ? 1 : ri(2, 5);
@@ -3056,6 +2929,7 @@ function render() {
   renderPanel();
   renderTable();
   renderEurope();
+  renderNation();
   renderBoot();
   renderStats();
   renderTrophies();
@@ -3224,6 +3098,7 @@ function renderTrophies() {
 let openSeason = null;
 
 function renderHistory() {
+  if (careerView === 'nat') { $('#history').innerHTML = careerSwitch() + natCareerHTML(); wireCareerSwitch(); return; }
   const cs = POS[P.pos].cs;
   const rowClass = r => r >= 7 ? 'hi' : r >= 6 ? 'mid' : 'lo';
   const rows = P.seasons.map((s, i) => i).reverse().map(i => {
@@ -3261,7 +3136,8 @@ function renderHistory() {
       </div>` : ''}
     </div>`;
   }).join('');
-  $('#history').innerHTML = `<div class="sr-head"><span>Senior &amp; youth career</span><i>Apps</i><i>⚽</i><i>👟</i><i>★</i></div>${rows || '<p class="muted">No seasons played yet.</p>'}`;
+  $('#history').innerHTML = `${careerSwitch()}<div class="sr-head"><span>Senior &amp; youth career</span><i>Apps</i><i>⚽</i><i>👟</i><i>★</i></div>${rows || '<p class="muted">No seasons played yet.</p>'}`;
+  wireCareerSwitch();
   $('#history').querySelectorAll('.sr-main').forEach(b => b.onclick = () => {
     openSeason = openSeason === +b.dataset.s ? null : +b.dataset.s;
     renderHistory();
@@ -3270,10 +3146,9 @@ function renderHistory() {
   $('#history').querySelectorAll('.sr-cer').forEach(b => b.onclick = () => openCeremony(+b.dataset.c));
   $('#history').querySelectorAll('.sr-tbl').forEach(b => b.onclick = () => {
     viewSeason = +b.dataset.t;
-    renderTable();
+    renderTable(); renderEurope(); renderNation();
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'table'));
-    ['#euroPane', '#bootPane', '#historyPane', '#statsPane', '#trophyPane'].forEach(s => { if ($(s)) $(s).hidden = true; });
-    $('#tableCard').hidden = false;
+    Object.entries(PANES).forEach(([k, id]) => { if ($(id)) $(id).hidden = k !== 'table'; });
   });
 }
 

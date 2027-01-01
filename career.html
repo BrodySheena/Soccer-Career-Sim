@@ -25,6 +25,7 @@
         <div class="tabs">
           <button class="tab on" data-tab="table">Table</button>
           <button class="tab" data-tab="europe">Europe</button>
+          <button class="tab" data-tab="nation">Nation</button>
           <button class="tab" data-tab="boot">Golden boot</button>
           <button class="tab" data-tab="history">Career</button>
           <button class="tab" data-tab="stats">Stats</button>
@@ -32,6 +33,7 @@
         </div>
         <div id="tableCard" class="tab-pane"></div>
         <div id="euroPane" class="tab-pane" hidden></div>
+        <div id="natPane" class="tab-pane" hidden></div>
         <div id="bootPane" class="tab-pane" hidden></div>
         <div id="historyPane" class="tab-pane" hidden><div id="history" class="cs-list"></div></div>
         <div id="statsPane" class="tab-pane" hidden></div>
@@ -51,6 +53,12 @@
       <div id="clubBody"></div>
     </div>
   </div>
+  <div id="cupModal" class="modal" hidden>
+    <div class="modal-box card cup-box">
+      <div class="modal-head"><h2>Bracket</h2><button type="button" class="modal-close" id="cupClose" aria-label="Close">✕</button></div>
+      <div id="cupBody"></div>
+    </div>
+  </div>
 </main>
 <nav class="phone-nav" id="phoneNav" aria-label="Sections">
   <button type="button" class="on" data-view="season">Season</button>
@@ -58,6 +66,7 @@
 </nav>
 <div id="signing" hidden></div>
 <script src="signing.js"></script>
+<script src="world.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
